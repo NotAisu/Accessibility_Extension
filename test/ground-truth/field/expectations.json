@@ -2,6 +2,82 @@
   "source": "Realistic labelled files from several sources; each case names its source, commit and licence in its note.",
   "cases": [
     {
+      "file": "1337hero_faster-chat/frontend/src/components/admin/CustomizeTab.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/1337hero/faster-chat/blob/f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de/frontend/src/components/admin/CustomizeTab.jsx (licence in 1337hero_faster-chat/LICENSE, MIT). The Check reported line 90 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 90: Unassociated <label> 'Logo Icon' visually labels the icon button group without programmatic association (no fieldset/legend or role=\"group\" with aria-labelledby), F68, H71; 4.1.2 fails at line 105: Icon picker <button> conveys selected state (isSelected) only via CSS classes without aria-pressed or aria-checked, failing Name, Role, Value. Close calls left unlabelled: 4.1.3 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 90
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "file": "1337hero_faster-chat/frontend/src/components/admin/MemoryAdminSection.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/1337hero/faster-chat/blob/f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de/frontend/src/components/admin/MemoryAdminSection.jsx (licence in 1337hero_faster-chat/LICENSE, MIT). The Check reported line 40 jsx-a11y-x/label-has-associated-control, line 55 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 55, 58: <label> 'Extraction Model' on line 55 has no htmlFor/id association and does not wrap the <select> on line 58, F68; 4.1.2 fails at line 58: <select> form control has no accessible name (no associated label, aria-label, or aria-labelledby), F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 55
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 58
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "1337hero_faster-chat/frontend/src/components/chat/VoiceSettings.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/1337hero/faster-chat/blob/f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de/frontend/src/components/chat/VoiceSettings.jsx (licence in 1337hero_faster-chat/LICENSE, MIT). The Check reported line 26 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 26, 28: <label> 'Select Voice' on line 26 is not programmatically associated with the <select> on line 28 (missing htmlFor/id), F68; 4.1.2 fails at line 28: <select> form control has no accessible name (no associated label, aria-label, or aria-labelledby), F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 26
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 28
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "file": "1337hero_faster-chat/frontend/src/components/settings/FontSelector.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/1337hero/faster-chat/blob/f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de/frontend/src/components/settings/FontSelector.jsx (licence in 1337hero_faster-chat/LICENSE, MIT). The Check reported line 67 jsx-a11y-x/label-has-associated-control, line 82 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 67, 82: Unassociated <label> elements 'Chat Font' (line 67) and 'Chat Font Size' (line 82) visually label button groups without programmatic grouping (fieldset/legend or role=\"group\" with aria-labelledby), F68, H71; 4.1.2 fails at line 7, 42: Selection buttons in FontCard (line 7) and FontSizeToggle (line 42) indicate active/selected state only via CSS classes and a visual icon without aria-pressed or aria-checked.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 67
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 82
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 7
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 42
+        }
+      ]
+    },
+    {
       "file": "activepieces_activepieces/packages/web/src/app/builder/flow-canvas/nodes/note-node/note-drag-overlay.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/app/builder/flow-canvas/nodes/note-node/note-drag-overlay.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 54 jsx-a11y-x/click-events-have-key-events, line 54 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 54: The clickable note-creation overlay div has no tabIndex or keyboard event handler (F54).; 4.1.2 fails at line 54: The clickable note-creation overlay div lacks a semantic role and accessible name (F59)..",
@@ -122,6 +198,330 @@
         {
           "criterion": "4.1.2",
           "line": 39
+        }
+      ]
+    },
+    {
+      "file": "AKAspanion_ui-neumorphism/src/components/carousel/Carousel.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/AKAspanion/ui-neumorphism/blob/1a0f1a288278f0ca8a95f6759c639711aad2242c/src/components/carousel/Carousel.jsx (licence in AKAspanion_ui-neumorphism/LICENSE, MIT). The Check reported line 90 jsx-a11y-x/click-events-have-key-events, line 90 jsx-a11y-x/no-static-element-interactions, line 107 jsx-a11y-x/click-events-have-key-events, line 107 jsx-a11y-x/no-static-element-interactions, line 119 jsx-a11y-x/click-events-have-key-events, line 119 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 90, 107, 119: Carousel next arrow (line 90), previous arrow (line 107), and slide delimiter controls (line 119) are clickable <div> elements with onClick but no tabIndex or keyboard event handlers, F54; 4.1.2 fails at line 90, 107, 119: Interactive carousel controls on lines 90, 107, and 119 use static <div> elements without role=\"button\", accessible names, or selected state, F59, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 90
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 107
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 119
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 90
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 107
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 119
+        }
+      ]
+    },
+    {
+      "file": "AKAspanion_ui-neumorphism/src/components/chip/Chip.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/AKAspanion/ui-neumorphism/blob/1a0f1a288278f0ca8a95f6759c639711aad2242c/src/components/chip/Chip.jsx (licence in AKAspanion_ui-neumorphism/LICENSE, MIT). The Check reported line 80 jsx-a11y-x/click-events-have-key-events, line 80 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 80: Chip close control is a <span> with onClick but no tabIndex or keyboard event handlers, F54; 4.1.2 fails at line 80: Chip close control uses a static <span> without role=\"button\" or a descriptive accessible name, F59, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 80
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "aman162000_kanban-board/components/Board/Board.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/aman162000/kanban-board/blob/a4008be7eee5b70cac1e221eec9b367274502215/components/Board/Board.jsx (licence in aman162000_kanban-board/LICENSE, MIT). The Check reported line 39 jsx-a11y-x/click-events-have-key-events, line 39 jsx-a11y-x/no-noninteractive-element-interactions, line 50 jsx-a11y-x/click-events-have-key-events, line 50 jsx-a11y-x/no-static-element-interactions, line 63 jsx-a11y-x/click-events-have-key-events, line 63 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 39, 50, 63: Interactive <p> (lines 39, 63) and <div> (line 50) elements have only onClick handlers with no keyboard event handlers or focusability, F54; 4.1.2 fails at line 28, 39, 50, 63: Board title <input> (line 28) has no accessible name (F68, ACT e086e5), and clickable <p>/<div> controls (lines 39, 50, 63) lack interactive roles and accessible names where icon-only (F59, F68, ACT 4e8ab6).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 39
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 50
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 63
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 28
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 39
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 50
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "aman162000_kanban-board/components/Card/Card.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/aman162000/kanban-board/blob/a4008be7eee5b70cac1e221eec9b367274502215/components/Card/Card.jsx (licence in aman162000_kanban-board/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 4.1.2 fails at line 42: The clickable MoreHorizontal SVG icon acts as a control but has no button role and no accessible name. F59 (scripted element used as a control without a role), close to ACT 97a4e1 (control without a name).. Close calls left unlabelled: 2.1.1 at line 42, 44 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "aman162000_kanban-board/components/Card/CardDetails/CardDetails.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/aman162000/kanban-board/blob/a4008be7eee5b70cac1e221eec9b367274502215/components/Card/CardDetails/CardDetails.jsx (licence in aman162000_kanban-board/LICENSE, MIT). The Check reported line 130 jsx-a11y-x/click-events-have-key-events, line 130 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 130, 156, 218: Clickable <h5> (line 130) and icon components <X> (line 156) and <Trash> (line 218) have only onClick handlers with no keyboard event handlers or focusability, F54; 4.1.2 fails at line 31, 130, 156, 202, 218: Unlabeled <input> elements (lines 31, 202) lack accessible names (F68, ACT e086e5), and clickable <h5>/<X>/<Trash> controls (lines 130, 156, 218) lack interactive roles and accessible names (F59, F68, ACT 4e8ab6). Close calls left unlabelled: 4.1.2 at line 185 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 130
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 156
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 218
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 31
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 130
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 156
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 202
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 218
+        }
+      ]
+    },
+    {
+      "file": "aman162000_kanban-board/components/Editable/Editable.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/aman162000/kanban-board/blob/a4008be7eee5b70cac1e221eec9b367274502215/components/Editable/Editable.jsx (licence in aman162000_kanban-board/LICENSE, MIT). The Check reported line 45 jsx-a11y-x/click-events-have-key-events, line 45 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 34, 45: Clickable <X> icon (line 34) and <p> trigger (line 45) have only onClick handlers with no keyboard event handlers or focusability, F54; 4.1.2 fails at line 34, 45: Clickable <X> icon (line 34) and <p> trigger (line 45) lack interactive roles (and <X> lacks an accessible name), F59, F68, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 34
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 45
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 34
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "file": "aman162000_kanban-board/components/Label/Label.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/aman162000/kanban-board/blob/a4008be7eee5b70cac1e221eec9b367274502215/components/Label/Label.jsx (licence in aman162000_kanban-board/LICENSE, MIT). The Check reported line 68 jsx-a11y-x/click-events-have-key-events, line 68 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 25, 68: Clickable <X> close icon (line 25) and color-swatch <span> elements (line 68) have only onClick handlers with no keyboard event handlers or focusability, F54; 4.1.2 fails at line 25, 68: Clickable <X> icon (line 25) and color-swatch <span> controls (line 68) lack interactive roles and accessible names, F59, F68, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 25
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 68
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 25
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "file": "aman162000_kanban-board/components/Navbar/Navbar.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/aman162000/kanban-board/blob/a4008be7eee5b70cac1e221eec9b367274502215/components/Navbar/Navbar.jsx (licence in aman162000_kanban-board/LICENSE, MIT). The Check reported line 15 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 15: <label for='checkbox'> uses invalid JSX attribute 'for' instead of 'htmlFor' and contains no text content describing the theme toggle checkbox, F68; 4.1.2 fails at line 8, 15: Checkbox <input id='checkbox'> (line 8) has no accessible name because its <label> (line 15) uses 'for' instead of 'htmlFor' and contains only empty icon <i> elements and a <div>, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 15
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 8
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "amitmerchant1990_linksnatch/src/components/AppHeader.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amitmerchant1990/linksnatch/blob/857f96ab53c868d5cea88b7f344f1594daa1ff4b/src/components/AppHeader.jsx (licence in amitmerchant1990_linksnatch/LICENSE, MIT). The Check reported line 113 jsx-a11y-x/anchor-has-content. Labels agreed by two independent labellers: 2.4.4 fails at line 113: the theme dropdown toggle link contains only two SVG icons, with no title, aria-label or text. The link has no name, so its purpose cannot be determined. F89, ACT c487ae; 4.1.2 fails at line 113: the focusable link (href=\"javascript:;\") holds only untitled SVGs, so it has no accessible name. F89, ACT c487ae. Close calls left unlabelled: 2.5.3 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.4.4",
+          "line": 113
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "file": "amitmerchant1990_linksnatch/src/components/LinkContainer.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amitmerchant1990/linksnatch/blob/857f96ab53c868d5cea88b7f344f1594daa1ff4b/src/components/LinkContainer.jsx (licence in amitmerchant1990_linksnatch/LICENSE, MIT). The Check reported line 10 jsx-a11y-x/alt-text, line 21 jsx-a11y-x/click-events-have-key-events, line 21 jsx-a11y-x/no-static-element-interactions, line 27 jsx-a11y-x/click-events-have-key-events, line 27 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 1.1.1 fails at line 10: favicon img has no alt attribute, so it has no accessible name and is not marked decorative (alt=\"\"); F65, ACT 23a2a8; 2.1.1 fails at line 21, 27: a without href is not focusable, and the copy and delete actions run only on onClick, with no tabindex or keyboard handler; F54, F42; 4.1.2 fails at line 21, 27: a without href works as a button but exposes no button role and cannot take focus; the title is its only name; F59, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 10
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 21
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 27
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 21
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "amponce_archive-movie-browser/src/components/AddToChannel.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amponce/archive-movie-browser/blob/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895/src/components/AddToChannel.jsx (licence in amponce_archive-movie-browser/LICENSE, MIT). The Check reported line 103 jsx-a11y-x/click-events-have-key-events, line 103 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The onClick on line 103 only calls stopPropagation to stop clicks reaching the parent card. It is not a function that needs a keyboard equivalent. The real controls are native buttons, a form and an input, all keyboard operable, and Escape closes the menu, so F54 does not apply; 4.1.2 passes: The div on line 103 is a container, not a control, so it needs no role or name. The buttons get names from aria-label or their text, the toggle exposes aria-expanded, the input has aria-label and the status span uses role=status. F59 and F68 do not apply, and ACT 97a4e1 and e086e5 pass.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "amponce_archive-movie-browser/src/components/FavouriteButton.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amponce/archive-movie-browser/blob/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895/src/components/FavouriteButton.jsx (licence in amponce_archive-movie-browser/LICENSE, MIT). The Check reported line 27 jsx-a11y-x/click-events-have-key-events, line 27 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The onClick on the line 27 div only calls e.stopPropagation(), so a click doesn't reach a parent card link. It has no function of its own. The real action is the native <button> on line 28, which works with the keyboard. Neither F54 nor F42 applies.; 4.1.2 passes: The line 27 div is a wrapper that stops event propagation, not a widget, so it needs no role (F59 does not apply). The button has a name from aria-label and its state from aria-pressed (ACT 97a4e1 passes). The link on line 34 has text (ACT c487ae passes)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "amponce_archive-movie-browser/src/components/halloween/NightSheet.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amponce/archive-movie-browser/blob/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895/src/components/halloween/NightSheet.jsx (licence in amponce_archive-movie-browser/LICENSE, MIT). The Check reported line 34 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: Line 34 is a native modal <dialog> opened with showModal(). It has the dialog role and gets its name from aria-labelledby pointing at the h2 on line 47. Its handlers only support the dialog: onCancel handles Escape, onKeyDown wraps Tab and onClick closes it from the backdrop. They don't make the dialog itself a control that needs a different role, state or value. The close button gets its name from aria-label, and the img on line 43 is decorative. ACT rules 6a7281 (aria-* attributes) and 4e8ab6 (required states and properties) are satisfied, and F59/F68 don't apply. Clicking the backdrop has keyboard equivalents in Escape and the Close button, so 2.1.1 is met..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "amponce_archive-movie-browser/src/components/halloween/Shelf.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amponce/archive-movie-browser/blob/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895/src/components/halloween/Shelf.jsx (licence in amponce_archive-movie-browser/LICENSE, MIT). The Check reported line 114 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The div on line 114 is not focusable and is not a control. Its onKeyDown catches key presses that bubble up from the Spine buttons inside it, so arrow keys, Home and End can move focus between them (one Tab stop for the whole shelf). Those buttons are native <button>s with a role, a name from aria-label and aria-haspopup=\"dialog\", so nothing fails under F59, F68, ACT 97a4e1 or ACT e086e5. A container that only passes key events on does not need a role..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "amponce_archive-movie-browser/src/components/SearchBox.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amponce/archive-movie-browser/blob/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895/src/components/SearchBox.jsx (licence in amponce_archive-movie-browser/LICENSE, MIT). The Check reported line 230 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 passes: The li on line 230 is a role=option inside a role=listbox, which the combobox input controls with aria-controls and aria-activedescendant. The input's onKeyDown (lines 166-182) handles ArrowUp, ArrowDown, Enter and Escape, so every option can be reached and picked from the keyboard while focus stays in the input. onClick on the option only adds a mouse path, so F54 (pointer-only handler) does not apply..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "amponce_archive-movie-browser/src/components/SettingsModal.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/amponce/archive-movie-browser/blob/8c6b72848fc7b1d7d8d3927d9c8a456519b7a895/src/components/SettingsModal.jsx (licence in amponce_archive-movie-browser/LICENSE, MIT). The Check reported line 117 jsx-a11y-x/label-has-associated-control, line 89 jsx-a11y-x/click-events-have-key-events, line 89 jsx-a11y-x/no-noninteractive-element-interactions, line 141 allyproof/password-autocomplete. Labels agreed by two independent labellers: 1.3.1 passes: The label on line 117 has no control, but it is just a text caption above a status box and loses no structure or relationship (no F2, F68 or ACT a1b64e applies). The label on line 134 is tied to the input with htmlFor/id.; 2.1.1 passes: The onClick on the native dialog (line 89) only closes it when the backdrop is clicked. The keyboard can do the same with Escape (native dialog close fires onClose) and the Close buttons on lines 104 and 179. No F54 or F42.; 3.3.8 passes: Line 141 is an optional TMDB API key field, not a login step. autocomplete=off does not stop pasting or password managers, so no cognitive function test is forced.; 4.1.2 passes: The native dialog has the dialog role and is named by aria-labelledby. A click handler on it does not change its role (ACT e086e5 and 97a4e1 pass). The icon button is named by aria-label=\"Close\" and the input by its label.. Close calls left unlabelled: 4.1.3 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "3.3.8",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
         }
       ]
     },
@@ -763,6 +1163,139 @@
       ]
     },
     {
+      "file": "ant-design_ant-design-landing/site/edit/template/components/ListComponents/ChildComp.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/edit/template/components/ListComponents/ChildComp.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 206 jsx-a11y-x/click-events-have-key-events, line 206 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 206: The <a> has no href and only an onClick handler, so it can't get keyboard focus and has no key handler. The 'add child' action can only be done with a mouse (F54, F42); 4.1.2 fails at line 206: Without an href the <a> has no link role, and it is given no role or tabindex. It is a scripted control whose role isn't exposed (F59). It does get the name 'plus' from the PlusOutlined icon's aria-label.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 206
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 206
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design-landing/site/edit/template/components/ListComponents/PropsComp.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/edit/template/components/ListComponents/PropsComp.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 275 jsx-a11y-x/click-events-have-key-events, line 275 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 275: <a> with onClick but no href is not in the tab order and has no key handler, so the add-item action works with a mouse only. F54 (mouse-only event handler), F42 (script-emulated link not keyboard operable); 4.1.2 fails at line 275: <a> without href has no link role, and nothing gives it a button role or name. It acts as a button but exposes a generic role, so assistive tech isn't told it can be activated. F59 (script makes a span/anchor a control without role), ACT 4e8ab6 (role has required states missing / element with interactive behaviour lacks role).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 275
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 275
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design-landing/site/edit/template/components/NavController/HistoryButton.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/edit/template/components/NavController/HistoryButton.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 75 jsx-a11y-x/click-events-have-key-events, line 75 jsx-a11y-x/no-static-element-interactions, line 80 jsx-a11y-x/click-events-have-key-events, line 80 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 75, 80: The undo and redo controls are <a> elements with no href and only an onClick handler. They are not in the tab order and do not respond to Enter or Space, so they cannot be used from the keyboard (F54, mouse-only event handler, G202 not met). The global shortcut in onKeyDown does not give a full keyboard alternative: it reads the misspelled e.ctrKey, so Ctrl+Z never fires outside macOS; 4.1.2 fails at line 75, 80: Script makes a clickable <a> without href act as a control, but it exposes no link or button role (F59; ACT 97a4e1 needs a button role with a name). The Tooltip title is not an accessible name, so both controls only get the icon's generic 'rollback' label.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 75
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 80
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 75
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design-landing/site/edit/template/components/NavController/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/edit/template/components/NavController/index.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 205 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 fails at line 205: <a> has no href or tabindex and only an onClick handler, so it cannot be focused or used from the keyboard. Neither the antd Tooltip nor the Popconfirm that wraps it adds keyboard support. F54, F42; 4.1.2 fails at line 205: <a> without href serves as an icon-only button but has no button role, and the Tooltip title does not give it an accessible name. The custom Icon on line 198 has no label either. F59, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 205
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 205
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design-landing/site/edit/template/components/NavController/NewFileButton.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/edit/template/components/NavController/NewFileButton.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 150 jsx-a11y-x/click-events-have-key-events, line 150 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 150: <a> without href that only has onClick: it can't take focus and has no key handler, so the new-file action can't be done by keyboard. F54 (function only reachable through a pointing-device event handler), F42 (link emulated with script); 4.1.2 fails at line 150: Line 150: <a> without href has no link or button role but is scripted as a control, F59 / F42. Line 111: icon-only antd Button whose custom Icon component has no aria-label and no text, so the button has no accessible name, F68, ACT 97a4e1. The Button on line 122 gets the name 'delete' from the aria-label of the antd DeleteOutlined icon, so it passes. Close calls left unlabelled: 4.1.2 at line 111 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 150
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design-landing/site/edit/template/components/SideMenu.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/edit/template/components/SideMenu.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 235 jsx-a11y-x/click-events-have-key-events, line 235 jsx-a11y-x/no-noninteractive-element-interactions, line 243 jsx-a11y-x/click-events-have-key-events, line 243 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 229, 235, 243: the li elements at 235 and 243 have only onClick: they are not focusable and have no key handler, so the language switch and lock/unlock cannot be used from the keyboard (F42 for the language navigation at 235); the add-block drawer at 229 opens only on onMouseEnter, F54; 4.1.2 fails at line 235, 243: the clickable li controls keep the listitem role and expose no button or link role, F59 (script turns a non-interactive element into a control without giving it a role); ACT 97a4e1 does not apply because no button role exists. Close calls left unlabelled: 1.1.1 judged by one labeller only (fails); 1.2.2 judged by one labeller only (unsure); 2.2.2 judged by one labeller only (unsure); 2.4.4 judged by one labeller only (unsure); 4.1.2 at line 229 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 229
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 235
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 243
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 235
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 243
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design-landing/site/templates/template/BottomBar.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ant-design/ant-design-landing/blob/54f4360f0df75dd53e2febcd90b1b095801efb41/site/templates/template/BottomBar.jsx (licence in ant-design_ant-design-landing/LICENSE, MIT). The Check reported line 31 jsx-a11y-x/click-events-have-key-events, line 31 jsx-a11y-x/no-static-element-interactions, line 35 jsx-a11y-x/click-events-have-key-events, line 35 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 31, 35: div.bar-icon (the toggle) and the li ('back to home page') respond only to onClick. They have no tabIndex and no key handler, so a keyboard user cannot reach or use them. F54 (only pointing-device event handlers), F42; 4.1.2 fails at line 31, 35: a div and an li are used as controls with no button or link role, and the li still exposes listitem. div.bar-icon contains only an empty <i className=\"arrow\"/>, so it has no accessible name and no expanded or collapsed state. F59, F68, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 31
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 35
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 31
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 35
+        }
+      ]
+    },
+    {
       "file": "ant-design_ant-design/components/checkbox/Checkbox.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/ant-design/ant-design/blob/933dfcf58fb056525b9a549b6d819b7ed84159f0/components/checkbox/Checkbox.tsx (licence in ant-design_ant-design/LICENSE, MIT). The Check reported line 250 jsx-a11y-x/click-events-have-key-events, line 250 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: label at line 250 wraps a native checkbox input via RcCheckbox for keyboard interaction while onLabelClick only deduplicates bubbled clicks, avoiding F54; 4.1.2 passes: label at line 250 is a native semantic label wrapping the checkbox control rather than a custom widget, avoiding F59.",
@@ -1003,6 +1536,85 @@
       ]
     },
     {
+      "file": "Bklieger_Claude-React-Jumpstart/my-app/src/components/LLMModel.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Bklieger/Claude-React-Jumpstart/blob/ec7a179082892b92e97458fd9ba17fe3cb2f3323/my-app/src/components/LLMModel.jsx (licence in Bklieger_Claude-React-Jumpstart/LICENSE, MIT). The Check reported line 99 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 99, 100: <label> 'Input Text:' on line 99 is not programmatically associated with <Input> on line 100 (missing htmlFor/id), F68; 4.1.2 fails at line 100: <Input> form control lacks a programmatically associated label or aria-label/aria-labelledby (relies only on placeholder), F68.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 99
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 100
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "brillout_vite-plugin-ssr/examples/base-url-cdn/renderer/PageShell.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/brillout/vite-plugin-ssr/blob/c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d/examples/base-url-cdn/renderer/PageShell.jsx (licence in brillout_vite-plugin-ssr/LICENSE, MIT). The Check reported line 76 jsx-a11y-x/anchor-has-content, line 77 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 77: img has no alt attribute and no spread props, and it is the only content of a link, so this functional image has no text alternative, F65, ACT 23a2a8; 2.4.4 fails at line 76: the link's only content is an img without alt, so it has no accessible name and its purpose cannot be determined, F89, ACT c487ae; 4.1.2 fails at line 76: the link has no accessible name because its only content is an img without alt, F89, ACT c487ae.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 77
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 76
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 76
+        }
+      ]
+    },
+    {
+      "file": "brillout_vite-plugin-ssr/examples/base-url-server/renderer/PageShell.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/brillout/vite-plugin-ssr/blob/c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d/examples/base-url-server/renderer/PageShell.jsx (licence in brillout_vite-plugin-ssr/LICENSE, MIT). The Check reported line 78 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 78: img with a static logo src has no alt attribute or other text alternative, and it is the only content of a link, F65, ACT 23a2a8. Close calls left unlabelled: 2.4.4 unsure (fails / unsure); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "file": "brillout_vite-plugin-ssr/examples/base-url/renderer/PageShell.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/brillout/vite-plugin-ssr/blob/c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d/examples/base-url/renderer/PageShell.jsx (licence in brillout_vite-plugin-ssr/LICENSE, MIT). The Check reported line 78 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 78: The logo <img> inside the Home link has no alt attribute, so the image has no text alternative and is not marked decorative. It is the link's only content, so it is functional and needs an alt that names the link's purpose. F65, F89, ACT 23a2a8. Close calls left unlabelled: 2.4.4 unsure (fails / unsure); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "file": "brillout_vite-plugin-ssr/examples/custom-preload-v1/renderer/PageLayout.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/brillout/vite-plugin-ssr/blob/c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d/examples/custom-preload-v1/renderer/PageLayout.jsx (licence in brillout_vite-plugin-ssr/LICENSE, MIT). The Check reported line 84 jsx-a11y-x/anchor-has-content, line 85 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 85: img has no alt attribute or other accessible name. It is the only content of a link, so it carries meaning and is not decorative. F65, ACT 23a2a8 (image has accessible name); 2.4.4 fails at line 84: the logo link's only content is an img without alt, so nothing tells the user where the link goes. F89, ACT c487ae (link has accessible name); 4.1.2 fails at line 84: the link has no accessible name because its only content is an img without alt. F89, ACT c487ae (link has accessible name).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 85
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 84
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 84
+        }
+      ]
+    },
+    {
       "file": "carbon-design-system_carbon-components-svelte/docs/src/pages/framed/ContentSwitcher/ContentSwitcherSelectedId.svelte",
       "languageId": "svelte",
       "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/docs/src/pages/framed/ContentSwitcher/ContentSwitcherSelectedId.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: All Checkbox components provide explicit labelText props.; 2.1.1 passes: Uses interactive Checkbox, Button, and ContentSwitcher/Switch components with no mouse-only handlers.; 4.1.2 passes: All Checkbox, Button, and Switch controls provide non-empty accessible names (ACT 97a4e1, ACT e086e5)..",
@@ -1224,6 +1836,321 @@
         {
           "criterion": "2.1.1",
           "present": false
+        }
+      ]
+    },
+    {
+      "file": "chatscope_chat-ui-kit-react/src/components/ContentEditable/ContentEditable.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/chatscope/chat-ui-kit-react/blob/8c690cd3ced687551cf9f8eb9000e0a60f302af4/src/components/ContentEditable/ContentEditable.jsx (licence in chatscope_chat-ui-kit-react/LICENSE, MIT). The Check reported line 121 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 fails at line 121: div made editable with keyboard and input handlers but no role and no accessible name; custom widget with no programmatic role, F68 / ARIA name-role-value.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "chatscope_chat-ui-kit-react/src/components/ExpansionPanel/ExpansionPanel.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/chatscope/chat-ui-kit-react/blob/8c690cd3ced687551cf9f8eb9000e0a60f302af4/src/components/ExpansionPanel/ExpansionPanel.jsx (licence in chatscope_chat-ui-kit-react/LICENSE, MIT). The Check reported line 46 jsx-a11y-x/click-events-have-key-events, line 46 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 46: onClick on a non-focusable div with no keyboard handler or role, so the toggle is mouse-only, F54 / ACT 6a1b4d; 4.1.2 fails at line 46: div with onClick acts as an interactive button/disclosure without an appropriate role or aria attributes, F59 / ACT 6a1b4d.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 46
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "CreateThrive_react-firebase-admin/src/components/ConfirmationModal/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/CreateThrive/react-firebase-admin/blob/0464be8b1181e7411416d31715c33f3135a81e44/src/components/ConfirmationModal/index.jsx (licence in CreateThrive_react-firebase-admin/LICENSE, MIT). The Check reported line 21 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 passes: Backdrop <div className=\"modal-background\"> on line 21 only provides mouse outside-click dismissal; keyboard users have an equivalent native Cancel <button> on line 38.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "CreateThrive_react-firebase-admin/src/components/Navigation/Aside/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/CreateThrive/react-firebase-admin/blob/0464be8b1181e7411416d31715c33f3135a81e44/src/components/Navigation/Aside/index.jsx (licence in CreateThrive_react-firebase-admin/LICENSE, MIT). The Check reported line 17 jsx-a11y-x/click-events-have-key-events, line 17 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 17: Submenu toggle uses an <a> without href, tabIndex, or keyboard event handlers, so it cannot be focused or activated by keyboard, F54; 4.1.2 fails at line 17: Submenu toggle uses an <a> without href (generic role rather than button) and lacks aria-expanded for its open/closed state, F59, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 17
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "CreateThrive_react-firebase-admin/src/components/Navigation/NavBar/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/CreateThrive/react-firebase-admin/blob/0464be8b1181e7411416d31715c33f3135a81e44/src/components/Navigation/NavBar/index.jsx (licence in CreateThrive_react-firebase-admin/LICENSE, MIT). The Check reported line 45 jsx-a11y-x/click-events-have-key-events, line 45 jsx-a11y-x/no-static-element-interactions, line 62 jsx-a11y-x/click-events-have-key-events, line 62 jsx-a11y-x/no-static-element-interactions, line 98 jsx-a11y-x/click-events-have-key-events, line 98 jsx-a11y-x/no-static-element-interactions, line 133 jsx-a11y-x/click-events-have-key-events, line 133 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 45, 62, 98, 133: Interactive controls on lines 45, 62, 98, and 133 use <a> without href, tabIndex, or keyboard handlers, making them unreachable and inoperable via keyboard, F54; 4.1.2 fails at line 45, 62, 98, 133: Interactive <a> elements without href on lines 45, 62, 98, and 133 lack interactive roles (button), and icon-only controls on lines 45 and 62 also lack accessible names, F59, F68, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 45
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 62
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 98
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 133
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 45
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 62
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 98
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "file": "CreateThrive_react-firebase-admin/src/components/Table/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/CreateThrive/react-firebase-admin/blob/0464be8b1181e7411416d31715c33f3135a81e44/src/components/Table/index.jsx (licence in CreateThrive_react-firebase-admin/LICENSE, MIT). The Check reported line 123 allyproof/button-name, line 133 allyproof/button-name. Labels agreed by two independent labellers: 4.1.2 fails at line 105, 123, 133: Page-size <select> (line 105) has no accessible name (F68, ACT e086e5); previous-page (line 123) and next-page (line 133) icon-only <button> elements have aria-hidden icons and no accessible name (F68, ACT 97a4e1).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 105
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 123
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "file": "CreateThrive_react-firebase-admin/src/components/UserForm/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/CreateThrive/react-firebase-admin/blob/0464be8b1181e7411416d31715c33f3135a81e44/src/components/UserForm/index.jsx (licence in CreateThrive_react-firebase-admin/LICENSE, MIT). The Check reported line 180 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 75, 95, 124, 154, 174, 180, 197, 311, 325, 340: Form <label> elements are not programmatically associated with their inputs (missing htmlFor/id), and the wrapping <label> on line 180 contains no label text, F68; 4.1.2 fails at line 80, 100, 131, 161, 181, 313, 329, 344: Form <input> controls lack accessible names because their <label> elements are unassociated (and the checkbox wrapper <label> on line 180 has no text), F68, ACT e086e5. Close calls left unlabelled: 1.3.1 at line 80, 100, 131, 161, 181, 313, 329, 344 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 75
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 95
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 124
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 154
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 174
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 180
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 197
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 311
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 325
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 340
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 80
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 100
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 131
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 161
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 181
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 313
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 329
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 344
+        }
+      ]
+    },
+    {
+      "file": "CreateThrive_react-firebase-admin/src/pages/Users/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/CreateThrive/react-firebase-admin/blob/0464be8b1181e7411416d31715c33f3135a81e44/src/pages/Users/index.jsx (licence in CreateThrive_react-firebase-admin/LICENSE, MIT). The Check reported line 140 allyproof/button-name. Labels agreed by two independent labellers: 4.1.2 fails at line 131, 140, 215: Icon-only edit <Link> (line 131, ACT c487ae), icon-only delete <button> (line 140, ACT 97a4e1), and search <input> (line 215, ACT e086e5) all lack accessible names, F68.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 131
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 140
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "file": "creativetimofficial_material-tailwind-dashboard-react/src/pages/auth/sign-in.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/creativetimofficial/material-tailwind-dashboard-react/blob/721f312c444ee7caa300963a042915c6bdcc883b/src/pages/auth/sign-in.jsx (licence in creativetimofficial_material-tailwind-dashboard-react/LICENSE, MIT). The Check reported line 116 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 116: decorative-looking pattern img with no alt attribute, F65 / ACT 23a2a8. Close calls left unlabelled: 1.3.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 116
+        }
+      ]
+    },
+    {
+      "file": "creativetimofficial_material-tailwind-dashboard-react/src/pages/auth/sign-up.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/creativetimofficial/material-tailwind-dashboard-react/blob/721f312c444ee7caa300963a042915c6bdcc883b/src/pages/auth/sign-up.jsx (licence in creativetimofficial_material-tailwind-dashboard-react/LICENSE, MIT). The Check reported line 15 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 15: img with no alt attribute, F65 / ACT 23a2a8. Close calls left unlabelled: 1.3.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "creativetimofficial_material-tailwind-dashboard-react/src/widgets/layout/configurator.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/creativetimofficial/material-tailwind-dashboard-react/blob/721f312c444ee7caa300963a042915c6bdcc883b/src/widgets/layout/configurator.jsx (licence in creativetimofficial_material-tailwind-dashboard-react/LICENSE, MIT). The Check reported line 96 jsx-a11y-x/click-events-have-key-events, line 96 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 96: span with onClick (colour swatch) is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 96: span with onClick functions as a button or radio control but lacks role and accessible name, F59 / ACT 97a4e1. Close calls left unlabelled: 4.1.2 at line 81, 142 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 96
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "file": "creativetimofficial_material-tailwind-kit-react/src/pages/home.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/creativetimofficial/material-tailwind-kit-react/blob/ced26a63621bfc90f0f6687a3e81107b87f5cbea/src/pages/home.jsx (licence in creativetimofficial_material-tailwind-kit-react/LICENSE, MIT). The Check reported line 85 jsx-a11y-x/img-redundant-alt. Labels agreed by two independent labellers: 1.1.1 fails at line 85: alt 'Card Image' only names the element type and not the photo content, so it is not a text alternative for the image, G94 / F65-style non-descriptive alt. Close calls left unlabelled: 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 85
+        }
+      ]
+    },
+    {
+      "file": "creativetimofficial_material-tailwind-kit-react/src/pages/sign-in.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/creativetimofficial/material-tailwind-kit-react/blob/ced26a63621bfc90f0f6687a3e81107b87f5cbea/src/pages/sign-in.jsx (licence in creativetimofficial_material-tailwind-kit-react/LICENSE, MIT). The Check reported line 115 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 115: img (pattern.png) with no alt attribute, F65 / ACT 23a2a8. Close calls left unlabelled: 1.3.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "file": "creativetimofficial_material-tailwind-kit-react/src/pages/sign-up.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/creativetimofficial/material-tailwind-kit-react/blob/ced26a63621bfc90f0f6687a3e81107b87f5cbea/src/pages/sign-up.jsx (licence in creativetimofficial_material-tailwind-kit-react/LICENSE, MIT). The Check reported line 14 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 14: img (pattern.png) with no alt attribute, F65 / ACT 23a2a8. Close calls left unlabelled: 1.3.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "denniskigen_react-weather/src/components/search.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/denniskigen/react-weather/blob/34a1287be3712556c35be9e5dd112006acc2b1e6/src/components/search.jsx (licence in denniskigen_react-weather/LICENSE, MIT). The Check reported line 24 jsx-a11y-x/no-interactive-element-to-noninteractive-role. Labels agreed by two independent labellers: 4.1.2 fails at line 24: role=\"search\" set on an input type=search overrides its native searchbox role with a role not allowed on input, so the control has a wrong role, ARIA use (role not permitted on element) / F... name-role-value. Close calls left unlabelled: 2.4.7 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "denniskigen_react-weather/src/components/theme-toggle.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/denniskigen/react-weather/blob/34a1287be3712556c35be9e5dd112006acc2b1e6/src/components/theme-toggle.jsx (licence in denniskigen_react-weather/LICENSE, MIT). The Check reported line 10 jsx-a11y-x/role-has-required-aria-props. Labels agreed by two independent labellers: 4.1.2 fails at line 10: role=\"switch\" with no aria-checked state, required ARIA state missing, ARIA4 / ARIA switch requires aria-checked. Close calls left unlabelled: 2.1.1 at line 14, 15, 20, 21 found by one labeller only; 4.1.2 at line 14, 20 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "file": "denniskigen_react-weather/src/components/units-toggle.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/denniskigen/react-weather/blob/34a1287be3712556c35be9e5dd112006acc2b1e6/src/components/units-toggle.jsx (licence in denniskigen_react-weather/LICENSE, MIT). The Check reported line 62 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 fails at line 62: li role=menuitem with onClick and no keyboard handler or focusability, F54 / ACT 6a1b4d; 4.1.2 fails at line 26: aria-expanded hard-coded to false while the menu state toggles, state not exposed, ARIA4.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 62
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 26
         }
       ]
     },
@@ -1650,6 +2577,155 @@
         {
           "criterion": "3.1.1",
           "present": false
+        }
+      ]
+    },
+    {
+      "file": "Felix-au_CursorX-Interactive-Cursor-Effects/src/components/CodeModal.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Felix-au/CursorX-Interactive-Cursor-Effects/blob/ec54a5ccb7745d6bec44238d2b1a49771d58b1a4/src/components/CodeModal.jsx (licence in Felix-au_CursorX-Interactive-Cursor-Effects/LICENSE, MIT). The Check reported line 128 jsx-a11y-x/click-events-have-key-events, line 128 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: Backdrop <div className=\"cm-overlay\"> on line 128 only dismisses on outside click; keyboard users can close the modal via Escape (lines 61-69) or the Close modal <button> (line 162); 4.1.2 passes: Overlay div on line 128 is a modal backdrop rather than a required control; dialog has role=\"dialog\", aria-modal=\"true\", aria-labelledby, and all buttons/tabs have valid roles, states, and accessible names.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "Felix-au_CursorX-Interactive-Cursor-Effects/src/components/CursorSlide.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Felix-au/CursorX-Interactive-Cursor-Effects/blob/ec54a5ccb7745d6bec44238d2b1a49771d58b1a4/src/components/CursorSlide.jsx (licence in Felix-au_CursorX-Interactive-Cursor-Effects/LICENSE, MIT). The Check reported line 75 jsx-a11y-x/click-events-have-key-events, line 75 jsx-a11y-x/no-static-element-interactions, line 82 jsx-a11y-x/click-events-have-key-events, line 82 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 75, 82: CustomSelect trigger (line 75) and option items (line 82) are <div> elements with onClick handlers and no tabIndex or keyboard event handlers, F54; 4.1.2 fails at line 75, 82, 137, 153, 160, 253, 262: CustomSelect trigger (line 75) and options (line 82) use static <div> elements without roles/states (F59, ACT 4e8ab6); form inputs on lines 137, 153, 160, 253, and 262 lack programmatically associated labels or accessible names (F68, ACT e086e5).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 75
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 82
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 75
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 82
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 137
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 153
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 160
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 253
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 262
+        }
+      ]
+    },
+    {
+      "file": "foyzulkarim_mernboilerplate-antd/client-pro/src/components/NoticeIcon/NoticeList.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/foyzulkarim/mernboilerplate-antd/blob/8c27bb88afb812aad092a42f24d9ff2286ee1c0a/client-pro/src/components/NoticeIcon/NoticeList.jsx (licence in foyzulkarim_mernboilerplate-antd/LICENSE, MIT). The Check reported line 77 jsx-a11y-x/click-events-have-key-events, line 77 jsx-a11y-x/no-static-element-interactions, line 82 jsx-a11y-x/click-events-have-key-events, line 82 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 77, 82: divs with onClick (clear and viewMore actions) are not focusable and have no keyboard handlers, F54 / ACT 6a1b4d; 4.1.2 fails at line 77, 82: div elements with onClick act as action buttons but lack role=\"button\" and accessible state, F59 / ACT 97a4e1. Close calls left unlabelled: 2.1.1 at line 48 found by one labeller only; 4.1.2 at line 48 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 77
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 82
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 77
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "file": "foyzulkarim_mernboilerplate-antd/client-pro/src/components/RightContent/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/foyzulkarim/mernboilerplate-antd/blob/8c27bb88afb812aad092a42f24d9ff2286ee1c0a/client-pro/src/components/RightContent/index.jsx (licence in foyzulkarim_mernboilerplate-antd/LICENSE, MIT). The Check reported line 51 jsx-a11y-x/click-events-have-key-events, line 51 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 51: span with onClick (help link opening a window) is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 51: span with onClick acts as a link or button but lacks role and accessible name, F59 / ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 51
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "foyzulkarim_mernboilerplate-antd/client-pro/src/pages/account/center/components/AvatarList/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/foyzulkarim/mernboilerplate-antd/blob/8c27bb88afb812aad092a42f24d9ff2286ee1c0a/client-pro/src/pages/account/center/components/AvatarList/index.jsx (licence in foyzulkarim_mernboilerplate-antd/LICENSE, MIT). The Check reported line 16 jsx-a11y-x/click-events-have-key-events, line 16 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 16: li with onClick is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 16: noninteractive li element has onClick interaction but lacks appropriate interactive role and name, F59 / ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 16
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "foyzulkarim_mernboilerplate-antd/client-pro/src/pages/dashboard/analysis/components/Charts/Pie/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/foyzulkarim/mernboilerplate-antd/blob/8c27bb88afb812aad092a42f24d9ff2286ee1c0a/client-pro/src/pages/dashboard/analysis/components/Charts/Pie/index.jsx (licence in foyzulkarim_mernboilerplate-antd/LICENSE, MIT). The Check reported line 248 jsx-a11y-x/click-events-have-key-events, line 248 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 248: legend li with onClick toggles a series but is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 248: legend li item acts as a toggle button or checkbox without role or accessible state, F59 / ACT 97a4e1. Close calls left unlabelled: 1.4.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 248
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 248
+        }
+      ]
+    },
+    {
+      "file": "foyzulkarim_mernboilerplate-antd/client-pro/src/pages/TableList/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/foyzulkarim/mernboilerplate-antd/blob/8c27bb88afb812aad092a42f24d9ff2286ee1c0a/client-pro/src/pages/TableList/index.jsx (licence in foyzulkarim_mernboilerplate-antd/LICENSE, MIT). The Check reported line 115 jsx-a11y-x/click-events-have-key-events, line 115 jsx-a11y-x/no-static-element-interactions, line 221 jsx-a11y-x/click-events-have-key-events, line 221 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 115, 221: a elements without href carry onClick, so they are not keyboard focusable and have no key handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 115, 221: anchor elements without href attribute act as command buttons without role=\"button\", F59 / ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 115
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 221
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 115
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 221
         }
       ]
     },
@@ -3074,6 +4150,17 @@
       "expect": []
     },
     {
+      "file": "HamishMW_portfolio/app/components/carousel/carousel.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/HamishMW/portfolio/blob/b7444bc16216f38c64f4afb8d2f53b8c4cbb2bda/app/components/carousel/carousel.jsx (licence in HamishMW_portfolio/LICENSE, MIT). The Check reported line 368 jsx-a11y-x/no-aria-hidden-on-focusable. Labels agreed by two independent labellers: 4.1.2 passes: <canvas aria-hidden> on line 368 has no tabIndex and no focusable descendants (ACT 6cfa84 passes), and its wrapper <div role=\"img\" aria-label={currentImageAlt}> provides the accessible name; all navigation buttons have proper accessible names and states.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
       "file": "highlight_highlight/frontend/src/components/Header/UserDropdown/UserDropdown.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/components/Header/UserDropdown/UserDropdown.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 53 jsx-a11y-x/click-events-have-key-events, line 53 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 81: clickable div for Logout has no keyboard handler and is not focusable, F54, F42; 4.1.2 fails at line 81: div used as an interactive Logout control lacks a button or menuitem role, F59, F42.",
@@ -3160,6 +4247,52 @@
         {
           "criterion": "4.1.2",
           "present": false
+        }
+      ]
+    },
+    {
+      "file": "horizon-ui_horizon-tailwind-react/src/components/navbar/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/horizon-ui/horizon-tailwind-react/blob/8f17779f2b45419112f32541bb555817dabc5b7c/src/components/navbar/index.jsx (licence in horizon-ui_horizon-tailwind-react/LICENSE, MIT). The Check reported line 61 jsx-a11y-x/click-events-have-key-events, line 61 jsx-a11y-x/no-static-element-interactions, line 160 jsx-a11y-x/click-events-have-key-events, line 160 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 61, 160: span and div with onClick (sidebar toggle and dark mode toggle) are not focusable and have no keyboard handlers, F54 / ACT 6a1b4d; 4.1.2 fails at line 61, 160: span and div with onClick act as toggle buttons without role=\"button\" or accessible names, F59 / ACT 97a4e1. Close calls left unlabelled: 2.4.7 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 61
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 160
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 61
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "file": "horizon-ui_horizon-tailwind-react/src/components/navbar/RTL.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/horizon-ui/horizon-tailwind-react/blob/8f17779f2b45419112f32541bb555817dabc5b7c/src/components/navbar/RTL.jsx (licence in horizon-ui_horizon-tailwind-react/LICENSE, MIT). The Check reported line 61 jsx-a11y-x/click-events-have-key-events, line 61 jsx-a11y-x/no-static-element-interactions, line 160 jsx-a11y-x/click-events-have-key-events, line 160 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 61, 160: span and div with onClick (sidebar toggle and dark mode toggle) are not focusable and have no keyboard handlers, F54 / ACT 6a1b4d; 4.1.2 fails at line 61, 160: span and div with onClick act as toggle buttons without role=\"button\" or accessible names, F59 / ACT 97a4e1. Close calls left unlabelled: 2.4.7 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 61
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 160
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 61
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 160
         }
       ]
     },
@@ -3448,6 +4581,204 @@
       ]
     },
     {
+      "file": "itsDaiton_business-website-template/src/components/Navbar.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsDaiton/business-website-template/blob/adf37c84bdede9f0022ddf7ac1985dc380cb0106/src/components/Navbar.jsx (licence in itsDaiton_business-website-template/LICENSE, MIT). The Check reported line 25 jsx-a11y-x/click-events-have-key-events, line 25 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 25: img with onClick (menu toggle) is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 25: img with onClick acts as a button but has no button role or state, ARIA4 / F... name-role-value.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 25
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/announcements-page/CTA.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/announcements-page/CTA.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 26 jsx-a11y-x/click-events-have-key-events, line 26 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 26: a without href carries onClick (opens contact modal), so it is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 26: anchor without href acts as a dialog-trigger button without role=\"button\", F59 / ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 26
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/announcements-page/Stats.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/announcements-page/Stats.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 20 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 20: text-gray-100 (#f3f4f6) on bg-pink-600 (#db2777) is about 4.2:1 at normal size, below 4.5:1, F24 / ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/Footer.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/Footer.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 74 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 74: text-gray-400 (#9ca3af) on white is about 2.5:1 at normal size, below 4.5:1, F24 / ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/home/HeroBanner.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/home/HeroBanner.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 33 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 33: img with no alt attribute (hero illustration), F65 / ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/landing-page/Hero.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/landing-page/Hero.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 100 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 100: text-pink-600 (#db2777) on bg-pink-100 (#fce7f3) is about 3.9:1 at non-large size, below 4.5:1, F24 / ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/messages-page/ChatItem.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/messages-page/ChatItem.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 16 jsx-a11y-x/click-events-have-key-events, line 16 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: li onClick wraps a focusable button (line 25); Enter on the button bubbles its click to the li, so the action is keyboard-operable; 4.1.2 passes: li contains a native button element that provides proper button role and accessible name, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/messages-page/Search.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/messages-page/Search.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 70 jsx-a11y-x/click-events-have-key-events, line 70 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 70: div with onClick (select user to chat) is not focusable and has no keyboard handler, F54 / ACT 6a1b4d; 4.1.2 fails at line 70: div with onClick acts as an interactive listitem/button without role or accessible state, F59 / ACT 97a4e1. Close calls left unlabelled: 1.1.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 70
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "file": "itsnitinr_driwwwle/components/Search.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/itsnitinr/driwwwle/blob/24d0263e41bcefe36fa530bd7ba544862753b5e2/components/Search.jsx (licence in itsnitinr_driwwwle/LICENSE, MIT). The Check reported line 61 allyproof/text-contrast, line 64 jsx-a11y-x/click-events-have-key-events, line 64 jsx-a11y-x/no-static-element-interactions, line 88 allyproof/text-contrast, line 91 jsx-a11y-x/click-events-have-key-events, line 91 jsx-a11y-x/no-static-element-interactions, line 121 jsx-a11y-x/click-events-have-key-events, line 121 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 1.4.3 fails at line 61, 88: text-gray-400 on white is about 2.5:1 at text-xs, below 4.5:1 threshold, F24 / ACT afw4f7; 2.1.1 fails at line 64, 91, 121: divs on lines 64 and 91 and anchor without href on line 121 carry onClick with no keyboard handlers or tabindex, F54 / ACT 6a1b4d; 4.1.2 fails at line 64, 91, 121: static divs and anchor without href act as clickable search result items and navigation buttons without interactive roles, F59 / ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 61
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 88
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 64
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 91
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 121
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 64
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 91
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "KbWen_agent-virtual-office/src/components/NarrowRoster.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/KbWen/agent-virtual-office/blob/afe67524fabeb1f4ed30968d8bc02e8d18bfae8b/src/components/NarrowRoster.jsx (licence in KbWen_agent-virtual-office/LICENSE, MIT). The Check reported line 286 allyproof/text-contrast, line 293 allyproof/text-contrast, line 342 allyproof/text-contrast, line 353 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 31, 49, 96, 97, 146, 147, 159, 274, 286, 293, 342, 353: text-red-500 (#EF4444) on bg-gray-50 (#F9FAFB) has 3.60:1 contrast (< 4.5:1) on line 286; text-gray-400 (#9CA3AF) on bg-gray-50/bg-white has 2.43-2.54:1 contrast (< 4.5:1) and dark:text-gray-500 (#6B7280) on dark:bg-gray-900 (#111827) has 3.68:1 contrast (< 4.5:1) on lines 31, 49, 96, 97, 146, 147, 159, 274, 293, 342, and 353, ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 31
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 49
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 96
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 97
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 146
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 147
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 159
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 274
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 286
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 293
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 342
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 353
+        }
+      ]
+    },
+    {
       "file": "langfuse_langfuse/web/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 291 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: div onMouseDown only focuses the inner CommandPrimitive.Input combobox and opens the list rather than acting as a custom control, not F59. Close calls left unlabelled: 2.1.1 judged by one labeller only (fails).",
@@ -3543,6 +4874,36 @@
       "expect": [
         {
           "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "lgf196_ant-simple-pro/vue/src/components/for-editor/components/toolbar-right.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/lgf196/ant-simple-pro/blob/f6613195ab949b067afa57cdf885373d8c6cc58e/vue/src/components/for-editor/components/toolbar-right.jsx (licence in lgf196_ant-simple-pro/LICENSE, MIT). The Check reported line 40 jsx-a11y-x/click-events-have-key-events, line 40 jsx-a11y-x/no-noninteractive-element-interactions, line 49 jsx-a11y-x/click-events-have-key-events, line 49 jsx-a11y-x/no-noninteractive-element-interactions, line 54 jsx-a11y-x/click-events-have-key-events, line 54 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 40, 49, 54: li elements with onClick are not focusable and have no key handler, so the expand, preview and subfield toggles are mouse only, F54. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 40
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 49
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "lgf196_ant-simple-pro/vue/src/components/for-editor/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/lgf196/ant-simple-pro/blob/f6613195ab949b067afa57cdf885373d8c6cc58e/vue/src/components/for-editor/index.jsx (licence in lgf196_ant-simple-pro/LICENSE, MIT). The Check reported line 381 jsx-a11y-x/click-events-have-key-events, line 381 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The onClick on the wrapper only forwards focus to the textarea, which is a native focusable control reachable by keyboard, so no function is lost. Close calls left unlabelled: 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
           "present": false
         }
       ]
@@ -3715,6 +5076,29 @@
         {
           "criterion": "1.1.1",
           "present": false
+        }
+      ]
+    },
+    {
+      "file": "NervJS_nerv/benchmarks/js-framwork-bench/src/Main.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/NervJS/nerv/blob/aaa405e79de5926e30ff07a0bb1b94dc994e9446/benchmarks/js-framwork-bench/src/Main.jsx (licence in NervJS_nerv/LICENSE, MIT). The Check reported line 72 jsx-a11y-x/click-events-have-key-events, line 72 jsx-a11y-x/no-static-element-interactions, line 75 jsx-a11y-x/click-events-have-key-events, line 75 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 72, 75: Row select (line 72) and row delete (line 75) controls use <a> without href, tabIndex, or keyboard event handlers, making them unreachable and inoperable via keyboard, F54; 4.1.2 fails at line 72, 75: <a> elements without href on lines 72 and 75 lack interactive roles (button), and line 75 also has no accessible name (only an aria-hidden=\"true\" icon span), F59, F68, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 72
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 75
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 72
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 75
         }
       ]
     },
@@ -3996,6 +5380,84 @@
       ]
     },
     {
+      "file": "Oliveluo666_post-investment-platform/src/layouts/MainLayout.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Oliveluo666/post-investment-platform/blob/8189e28c01436ab9dd4a5668c14ff750296e0a6b/src/layouts/MainLayout.jsx (licence in Oliveluo666_post-investment-platform/LICENSE, MIT). The Check reported line 212 jsx-a11y-x/click-events-have-key-events, line 212 jsx-a11y-x/no-static-element-interactions, line 450 jsx-a11y-x/click-events-have-key-events, line 450 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 212, 450, 548: Clickable brand logo <div> (line 212), pending todo <div> items (line 450), and search result <List.Item> (line 548) have onClick navigation handlers without tabIndex or keyboard event handlers, F54; 4.1.2 fails at line 212, 450, 548: Clickable <div> elements (lines 212, 450) and <List.Item> (line 548) lack interactive roles (F59, ACT 4e8ab6); icon-only sidebar toggle <Button> on line 327 has no accessible name (F68, ACT 97a4e1). Close calls left unlabelled: 4.1.2 at line 327 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 212
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 450
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 548
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 212
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 450
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 548
+        }
+      ]
+    },
+    {
+      "file": "Oliveluo666_post-investment-platform/src/pages/Dashboard.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Oliveluo666/post-investment-platform/blob/8189e28c01436ab9dd4a5668c14ff750296e0a6b/src/pages/Dashboard.jsx (licence in Oliveluo666_post-investment-platform/LICENSE, MIT). The Check reported line 364 jsx-a11y-x/click-events-have-key-events, line 364 jsx-a11y-x/no-static-element-interactions, line 370 jsx-a11y-x/click-events-have-key-events, line 370 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 233, 358, 364, 370, 483: Clickable card action <span> elements (lines 364, 370), project <Card> (line 358), urgent task <Tag> (line 233), and pending task <List.Item> (line 483) have onClick handlers without tabIndex or keyboard event handlers, F54; 4.1.2 fails at line 233, 358, 364, 370, 483: Interactive <span> controls (lines 364, 370) and clickable <Tag>/<Card>/<List.Item> elements (lines 233, 358, 483) lack semantic interactive roles (button/link), F59, ACT 4e8ab6.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 233
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 358
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 364
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 370
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 483
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 233
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 358
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 364
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 370
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 483
+        }
+      ]
+    },
+    {
       "file": "palantir_blueprint/packages/core/src/components/section/section.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/palantir/blueprint/blob/3f30780f4e8239e2ac6e46383928171bee13f92c/packages/core/src/components/section/section.tsx (licence in palantir_blueprint/LICENSE, Apache-2.0). The Check reported line 181 jsx-a11y-x/click-events-have-key-events, line 181 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The header div at line 181 relies on the focusable nested span role='button' at line 206 with Enter/Space key handling to trigger collapse/expand (no F54 failure).. Close calls left unlabelled: 4.1.2 unsure (fails / unsure).",
@@ -4235,6 +5697,169 @@
         {
           "criterion": "4.1.2",
           "line": 147
+        }
+      ]
+    },
+    {
+      "file": "preactjs_preact-render-to-string/demo/src/App.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/preactjs/preact-render-to-string/blob/8d8dad3d3092b125adde1b88cf5322b84cf63908/demo/src/App.jsx (licence in preactjs_preact-render-to-string/LICENSE, MIT). The Check reported line 24 jsx-a11y-x/html-has-lang. Labels agreed by two independent labellers: 3.1.1 fails at line 24: The html element has no lang attribute and the component sets none, so the page language is not programmatically determined, H57.",
+      "expect": [
+        {
+          "criterion": "3.1.1",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "preactjs_preact-www/src/components/tab-group/index.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/preactjs/preact-www/blob/f934b07c6929c03bc72701a9c141afdacfed481e/src/components/tab-group/index.jsx (licence in preactjs_preact-www/LICENSE, MIT). The Check reported line 45 jsx-a11y-x/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: The tablist onKeyDown receives keydown from the focused native tab button and handles the arrow keys, so tabs are keyboard operable; the container needs no focus of its own. The Check flag is a false positive.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/app/exam-lobby/page.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/app/exam-lobby/page.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 179 allyproof/text-contrast, line 186 allyproof/non-text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 179, 222, 253, 268, 294, 320, 361: Normal-size text-zinc-500 (#71717A) on bg-zinc-950 (#09090B) has 4.12:1 contrast (4.04:1 over bg-zinc-900/20), below the 4.5:1 AA minimum, ACT afw4f7; 1.4.11 fails at line 186: <select> boundary (bg-zinc-900 #18181B, border-zinc-800 #27272A) against bg-zinc-950 (#09090B) has 1.34:1 border contrast and 1.12:1 fill contrast, below the 3:1 non-text contrast minimum. Close calls left unlabelled: 1.4.3 at line 348 found by one labeller only; 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 179
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 222
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 253
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 268
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 294
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 320
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 361
+        },
+        {
+          "criterion": "1.4.11",
+          "line": 186
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/components/AudioFeedbackRecorder.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/components/AudioFeedbackRecorder.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 119 jsx-a11y-x/media-has-caption, line 121 allyproof/text-contrast. Labels agreed by two independent labellers: 1.2.2 passes: WCAG 1.2.2 (Captions (Prerecorded)) applies only to synchronized media, not audio-only <audio> elements (line 119); 1.4.3 fails at line 121: Save button text-white (#FFFFFF) on bg-green-500 (#22C55E) at text-xs (12px) has 2.28:1 contrast, below the 4.5:1 AA minimum, ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.2.2",
+          "present": false
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/components/BadgeSystem.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/components/BadgeSystem.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 85 allyproof/text-contrast, line 91 allyproof/text-contrast, line 94 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 85, 91, 94, 160: On bg-indigo-50 (#EEF2FF): text-indigo-500 (#6366F1) on line 85 is 3.99:1 (< 4.5:1), large bold text-amber-500 (#F59E0B) on line 91 is 1.92:1 (< 3:1), and text-amber-600 (#D97706) on line 94 is 2.85:1 (< 4.5:1); on bg-white (#FFFFFF), text-gray-400 (#9CA3AF) on line 160 is 2.54:1 (< 4.5:1), ACT afw4f7. Close calls left unlabelled: 1.4.3 at line 154 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 85
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 91
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 94
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/components/CommentSection.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/components/CommentSection.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 140 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 140: 10px bold badge text text-indigo-600 (#4f46e5) on bg-slate-300 (#cbd5e1) has a contrast ratio of ~4.24:1, below the 4.5:1 minimum for normal text, F24, ACT afw4f7; 4.1.2 fails at line 173: Icon-only submit button containing <Send /> has no text content, aria-label, aria-labelledby, or title, lacking an accessible name, F68, ACT 97a4e1. Close calls left unlabelled: 3.3.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 140
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 173
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/components/DataRetentionSettings.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/components/DataRetentionSettings.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 129 jsx-a11y-x/label-has-associated-control, line 148 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 129, 148: <label> elements for 'Attendance Logs Retention' and 'Biometric Data Purge' have no htmlFor attribute and do not wrap their number inputs, F68; 4.1.2 fails at line 129, 148: Number inputs at lines 134 and 153 have no accessible name because their <label> elements at lines 129 and 148 are not programmatically associated, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 129
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 148
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 129
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 148
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/components/EmotionRecognitionMonitor.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/components/EmotionRecognitionMonitor.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 83 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 83: 14px normal button text text-white (#ffffff) on bg-red-500 (#ef4444) has a contrast ratio of ~3.76:1, below the 4.5:1 minimum for normal text, F24, ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "file": "Premshaw23_Learnova/components/ErrorBoundary.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Premshaw23/Learnova/blob/256b78115acc8c2d0422e42012c5a582a075684b/components/ErrorBoundary.jsx (licence in Premshaw23_Learnova/LICENSE, MIT). The Check reported line 36 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 36: 14px normal paragraph text text-red-600 (#dc2626) on bg-red-50 (#fef2f2) has a contrast ratio of ~4.41:1, below the 4.5:1 minimum for normal text, F24, ACT afw4f7; 2.5.3 fails at line 39: Button has visible text 'Try Again' but aria-label='Action button', so the accessible name does not contain the visible label, F96, ACT 2ee8b8.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 36
+        },
+        {
+          "criterion": "2.5.3",
+          "line": 39
         }
       ]
     },
@@ -4514,6 +6139,40 @@
       ]
     },
     {
+      "file": "realstoman_nextjs-tailwindcss-portfolio/components/shared/AppBanner.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/realstoman/nextjs-tailwindcss-portfolio/blob/76082edd2fa6fc2381f42cada875570964aae086/components/shared/AppBanner.jsx (licence in realstoman_nextjs-tailwindcss-portfolio/LICENSE, MIT). The Check reported line 58 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 58: Span inherits text-gray-500 (#6b7280) on the bg-indigo-50 (#eef2ff) link, a contrast of about 4.3:1, below 4.5:1 for normal text at text-lg, F24.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "file": "realstoman_nextjs-tailwindcss-portfolio/components/shared/AppHeader.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/realstoman/nextjs-tailwindcss-portfolio/blob/76082edd2fa6fc2381f42cada875570964aae086/components/shared/AppHeader.jsx (licence in realstoman_nextjs-tailwindcss-portfolio/LICENSE, MIT). The Check reported line 72 jsx-a11y-x/click-events-have-key-events, line 72 jsx-a11y-x/no-static-element-interactions, line 177 jsx-a11y-x/click-events-have-key-events, line 177 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 72, 177: Theme switcher div has only onClick, is not focusable and has no key handler, so the theme cannot be changed from the keyboard, F54; 4.1.2 fails at line 72, 177: Clickable div has no role; aria-label on a generic div is prohibited, so the control has no exposed name or role, F68.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 72
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 177
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 72
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 177
+        }
+      ]
+    },
+    {
       "file": "refinedev_refine/examples/auth-headless/src/pages/posts/create.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/auth-headless/src/pages/posts/create.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 22 jsx-a11y-x/label-has-associated-control, line 26 jsx-a11y-x/label-has-associated-control, line 33 jsx-a11y-x/label-has-associated-control, line 49 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 22, 26, 33, 49: The label elements at lines 22, 26, 33, and 49 have no htmlFor attribute and do not wrap their adjacent form controls (F68).; 4.1.2 fails at line 23, 27, 34, 51: The input, selects, and textarea at lines 23, 27, 34, and 51 have no programmatically associated labels or accessible names (F68, ACT e086e5)..",
@@ -4684,6 +6343,17 @@
         {
           "criterion": "4.1.2",
           "line": 167
+        }
+      ]
+    },
+    {
+      "file": "ryanbalieiro_react-portfolio-template/src/components/buttons/CircularButton.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/ryanbalieiro/react-portfolio-template/blob/81f0278a2fe9d7387c49b9fc22d1e293be9f7213/src/components/buttons/CircularButton.jsx (licence in ryanbalieiro_react-portfolio-template/LICENSE, MIT). The Check reported line 6 allyproof/button-name. Labels agreed by two independent labellers: 4.1.2 fails at line 6: Icon-only button renders only an empty <i> with no aria-label, title or text. The tooltip prop becomes data-tooltip, which is not a name, F68.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 6
         }
       ]
     },
@@ -5303,6 +6973,69 @@
         {
           "criterion": "2.1.1",
           "line": 427
+        }
+      ]
+    },
+    {
+      "file": "TailGrids_tailgrids-react/src/components/Alerts/AttentionAlert1.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/TailGrids/tailgrids-react/blob/a68e734d692976e8f5ea0badb110a80e0e342a45/src/components/Alerts/AttentionAlert1.jsx (licence in TailGrids_tailgrids-react/LICENSE, MIT). The Check reported line 34 allyproof/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 34: 16px normal paragraph text text-[#D0915C] on bg-white (#ffffff) has a contrast ratio of ~2.66:1, below the 4.5:1 minimum for normal text, F24, ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.4.3",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "TailGrids_tailgrids-react/src/components/Alerts/AttentionAlert3.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/TailGrids/tailgrids-react/blob/a68e734d692976e8f5ea0badb110a80e0e342a45/src/components/Alerts/AttentionAlert3.jsx (licence in TailGrids_tailgrids-react/LICENSE, MIT). The Check reported line 41 allyproof/button-name. Labels agreed by two independent labellers: 4.1.2 fails at line 41: Icon-only button containing an unlabeled <svg> has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "TailGrids_tailgrids-react/src/components/Alerts/InfoAlert3.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/TailGrids/tailgrids-react/blob/a68e734d692976e8f5ea0badb110a80e0e342a45/src/components/Alerts/InfoAlert3.jsx (licence in TailGrids_tailgrids-react/LICENSE, MIT). The Check reported line 48 allyproof/button-name. Labels agreed by two independent labellers: 4.1.2 fails at line 48: Icon-only button containing an unlabeled <svg> has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "file": "TailGrids_tailgrids-react/src/components/Breadcrumb/Breadcrumb11.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/TailGrids/tailgrids-react/blob/a68e734d692976e8f5ea0badb110a80e0e342a45/src/components/Breadcrumb/Breadcrumb11.jsx (licence in TailGrids_tailgrids-react/LICENSE, MIT). The Check reported line 11 jsx-a11y-x/anchor-has-content. Labels agreed by two independent labellers: 2.4.4 fails at line 11: Icon-only breadcrumb link containing an unlabeled <svg> has no accessible text to convey link purpose, F89, ACT c487ae; 4.1.2 fails at line 11: Anchor element containing only an unlabeled <svg> has no accessible name, F68, ACT c487ae.",
+      "expect": [
+        {
+          "criterion": "2.4.4",
+          "line": 11
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "file": "Tarunsaisrinivas_React-Cursor/app/containers/Navbar.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Tarunsaisrinivas/React-Cursor/blob/3d018872cb8a419ec67bad6db955a8a0d6c92682/app/containers/Navbar.jsx (licence in Tarunsaisrinivas_React-Cursor/LICENSE, MIT). The Check reported line 161 jsx-a11y-x/click-events-have-key-events, line 161 jsx-a11y-x/no-static-element-interactions, line 165 jsx-a11y-x/click-events-have-key-events, line 165 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: Backdrop click-to-dismiss at line 161 has keyboard Escape dismissal (line 40) and a focusable close button (line 180); line 165 only stops event propagation; 4.1.2 passes: Modal backdrop (line 161) and stopPropagation container (line 165) are not standalone UI controls; all buttons and links have accessible names.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
         }
       ]
     },
@@ -6066,6 +7799,21 @@
       ]
     },
     {
+      "file": "truethari_reactfolio/src/pages/readArticle.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/truethari/reactfolio/blob/7429ed872c8b843b01ab84326272ddca758c487a/src/pages/readArticle.jsx (licence in truethari_reactfolio/LICENSE, MIT). The Check reported line 51 jsx-a11y-x/click-events-have-key-events, line 51 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 51: Back control is an img with onClick and no keyboard path, not focusable, so keyboard users cannot navigate back this way, F54; 4.1.2 fails at line 51: Clickable back control exposes role img with alt 'back', not button, so its behaviour and role do not match, F68.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 51
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 51
+        }
+      ]
+    },
+    {
       "file": "twbs_bootstrap/site/src/assets/examples/carousel/index.astro",
       "languageId": "astro",
       "note": "https://github.com/twbs/bootstrap/blob/cca152095afcf92b9defb5deae8304a2a84f61eb/site/src/assets/examples/carousel/index.astro, MIT. Each Finding the Check reported was judged at its line (line 25 anchor-ambiguous-text: fails, link text \"Link\" with no context giving its purpose (2.4.4, agreed with the second labeller); line 58 anchor-ambiguous-text: no failure, no failure after review: a real control or name is there, or it is not a control (agreed with the second labeller)). Criteria of close calls are left unlabelled; Findings are judged, unreported failures are not labelled, so this case measures precision, not recall.",
@@ -6263,6 +8011,275 @@
       ]
     },
     {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Blog/BlogComment.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Blog/BlogComment.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 35 jsx-a11y-x/label-has-associated-control, line 41 jsx-a11y-x/label-has-associated-control, line 48 jsx-a11y-x/label-has-associated-control, line 55 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 35, 41, 48, 55: <label> elements have no htmlFor attribute and do not wrap their sibling <input>/<textarea> controls, F68; 4.1.2 fails at line 35, 41, 48, 55: Form controls lack programmatically associated <label> elements (placeholder does not satisfy programmatic label association), F68.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 35
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 41
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 48
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 55
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 35
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 41
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 48
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Blog/BlogDetails.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Blog/BlogDetails.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 25 jsx-a11y-x/img-redundant-alt. Labels agreed by two independent labellers: 1.1.1 fails at line 25: Dynamic blog image uses generic redundant placeholder alt='blog Image' instead of a meaningful text alternative describing the image, F30.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Booking/BookingCheckout/CheckoutPage.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Booking/BookingCheckout/CheckoutPage.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 57 jsx-a11y-x/label-has-associated-control, line 67 jsx-a11y-x/label-has-associated-control, line 78 jsx-a11y-x/label-has-associated-control, line 89 jsx-a11y-x/label-has-associated-control, line 100 jsx-a11y-x/label-has-associated-control, line 112 jsx-a11y-x/click-events-have-key-events, line 120 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 1.3.1 fails at line 57, 67, 78, 89, 100: <label> elements lack htmlFor attributes and do not wrap their sibling <Input> controls, F68; 2.1.1 fails at line 112, 120: PayPal and Payoneer <div role='button' tabIndex={0}> controls have only onClick handlers and no keyboard event handlers, so they cannot be activated via keyboard, F54; 4.1.2 fails at line 57, 67, 78, 89, 100: Payment card <Input> controls lack programmatically associated <label> elements, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 57
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 67
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 78
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 89
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 100
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 112
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 120
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 57
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 67
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 78
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 89
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 100
+        }
+      ]
+    },
+    {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Booking/PersonalInformation.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Booking/PersonalInformation.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 47 jsx-a11y-x/label-has-associated-control, line 57 jsx-a11y-x/label-has-associated-control, line 67 jsx-a11y-x/label-has-associated-control, line 78 jsx-a11y-x/label-has-associated-control, line 88 jsx-a11y-x/label-has-associated-control, line 104 jsx-a11y-x/label-has-associated-control, line 116 jsx-a11y-x/label-has-associated-control, line 127 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 47, 57, 67, 78, 88, 104, 116, 127: <label> elements lack htmlFor attributes and do not wrap their sibling <Input>, <Select>, and <TextArea> controls, F68; 4.1.2 fails at line 47, 57, 67, 78, 88, 104, 116, 127: Form controls lack programmatically associated <label> elements, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 47
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 57
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 67
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 78
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 88
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 104
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 116
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 127
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 47
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 57
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 67
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 78
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 88
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 104
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 116
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Contact/Contact.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Contact/Contact.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 98 jsx-a11y-x/label-has-associated-control, line 110 jsx-a11y-x/label-has-associated-control, line 122 jsx-a11y-x/label-has-associated-control, line 137 jsx-a11y-x/label-has-associated-control, line 149 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 98, 110, 122, 137, 149: <label> elements lack htmlFor attributes and do not wrap their sibling <input>/<textarea> controls, F68; 4.1.2 fails at line 98, 110, 122, 137, 149: Contact form controls lack programmatically associated <label> elements, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 98
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 110
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 122
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 137
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 149
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 98
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 110
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 122
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 137
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 149
+        }
+      ]
+    },
+    {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Doctor/Blogs/AddBlog.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Doctor/Blogs/AddBlog.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 46 jsx-a11y-x/label-has-associated-control, line 53 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 46, 53: <label> elements for Title and Description lack htmlFor attributes and do not wrap their sibling <input>/<textarea> controls, F68; 4.1.2 fails at line 46, 53: Title input and Description textarea lack programmatically associated <label> elements, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 46
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 53
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 46
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "Ujjalzaman_Doctor-Appointment/src/components/Doctor/Blogs/BlogsEdit.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Ujjalzaman/Doctor-Appointment/blob/acc7a8ef6241419a28981d827213af48db3703b9/src/components/Doctor/Blogs/BlogsEdit.jsx (licence in Ujjalzaman_Doctor-Appointment/LICENSE, MIT). The Check reported line 44 jsx-a11y-x/label-has-associated-control, line 51 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 44, 51: <label> elements for Title and Description lack htmlFor attributes and do not wrap their sibling <input>/<textarea> controls, F68; 4.1.2 fails at line 44, 51: Title input and Description textarea have no accessible name because their <label> elements are not programmatically associated, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 44
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 51
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 44
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 51
+        }
+      ]
+    },
+    {
       "file": "umami-software_umami/src/app/layout.tsx",
       "languageId": "typescriptreact",
       "note": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/src/app/layout.tsx (licence in umami-software_umami/LICENSE, MIT). The Check reported line 23 jsx-a11y-x/html-has-lang. Labels agreed by two independent labellers: 3.1.1 fails at line 23: The html element returned at line 23 lacks a lang attribute (F25, ACT b5c3f8)..",
@@ -6392,6 +8409,32 @@
         {
           "criterion": "4.1.2",
           "present": false
+        }
+      ]
+    },
+    {
+      "file": "uzairkath_gravityRecorder/src/App.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/uzairkath/gravityRecorder/blob/1475decba44403023ce368b5a10cfeefbde6017f/src/App.jsx (licence in uzairkath_gravityRecorder/LICENSE, MIT). The Check reported line 30 jsx-a11y-x/click-events-have-key-events, line 30 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 30: Logo div has onClick navigate('/') but is not focusable and has no key handler, so keyboard users cannot reach the home link, F54. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "file": "uzairkath_gravityRecorder/src/components/Modals/SaveRecordingModal.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/uzairkath/gravityRecorder/blob/1475decba44403023ce368b5a10cfeefbde6017f/src/components/Modals/SaveRecordingModal.jsx (licence in uzairkath_gravityRecorder/LICENSE, MIT). The Check reported line 35 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 35: label has no htmlFor and the input at line 39 has no id, so the label is not programmatically associated with the field, H44; 4.1.2 fails at line 39: Text input has no id, aria-label or aria-labelledby, so its accessible name is empty, F68.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 35
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 39
         }
       ]
     },
@@ -8457,6 +10500,40 @@
       ]
     },
     {
+      "file": "webeetle_windy/src/components/Carousel/Carousel.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/webeetle/windy/blob/2342fc0c0330aeeab4d1449eb98190a6f73603a6/src/components/Carousel/Carousel.jsx (licence in webeetle_windy/LICENSE, Apache-2.0). The Check reported line 136 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 136: img has src from a runtime prop but no alt attribute at all, so it is not text-alternatived, F65 / ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "file": "webeetle_windy/src/components/Table/Components/Pagination.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/webeetle/windy/blob/2342fc0c0330aeeab4d1449eb98190a6f73603a6/src/components/Table/Components/Pagination.jsx (licence in webeetle_windy/LICENSE, Apache-2.0). The Check reported line 15 jsx-a11y-x/click-events-have-key-events, line 15 jsx-a11y-x/no-static-element-interactions, line 24 jsx-a11y-x/click-events-have-key-events, line 24 jsx-a11y-x/no-static-element-interactions, line 52 jsx-a11y-x/click-events-have-key-events, line 52 jsx-a11y-x/no-static-element-interactions, line 62 jsx-a11y-x/click-events-have-key-events, line 62 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 15, 24, 52, 62: Previous and Next divs have onClick only, are not focusable and have no key handler, so the paging controls are mouse only, F54. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 15
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 24
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 52
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 62
+        }
+      ]
+    },
+    {
       "file": "withastro_astro/examples/advanced-routing/src/pages/login.astro",
       "languageId": "astro",
       "note": "https://github.com/withastro/astro/blob/c302892e4a2434fb4d8e66702576f5406e63d986/examples/advanced-routing/src/pages/login.astro (licence in withastro_astro/LICENSE). The email and password inputs have associated labels (lines 22 and 32, H44), and the submit button at line 35 has the visible name Sign in (ACT 97a4e1). Label confirmed independently.",
@@ -8501,6 +10578,37 @@
         {
           "criterion": "4.1.2",
           "present": false
+        }
+      ]
+    },
+    {
+      "file": "Xeven777_valentine/src/App.jsx",
+      "languageId": "javascriptreact",
+      "note": "https://github.com/Xeven777/valentine/blob/66b46007fa6e69f4f0995c1de15ef56ca83090cc/src/App.jsx (licence in Xeven777_valentine/LICENSE, MIT). The Check reported line 44 jsx-a11y-x/alt-text, line 51 jsx-a11y-x/alt-text, line 55 jsx-a11y-x/alt-text, line 59 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 44, 51, 55, 59: <img> elements have no alt attribute, lacking text alternatives (or alt='' if decorative), F65, ACT 23a2a8; 1.4.3 fails at line 67, 74: White text (#ffffff) on bg-green-500 (#22c55e, ~2.28:1) and bg-rose-500 (#f43f5e, ~3.67:1) fails minimum contrast requirements, F24, ACT afw4f7.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 44
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 51
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 55
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 59
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 67
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 74
         }
       ]
     }
