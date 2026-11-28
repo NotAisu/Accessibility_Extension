@@ -784,9 +784,9 @@
     },
     "svelte/a11y_role_supports_aria_props_implicit": {
       "svelte": {
-        "correct": 80,
+        "correct": 79,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.962,
         "proven": true
       }
     },
@@ -873,7 +873,7 @@
     "vuejs-accessibility/form-control-has-label": {
       "vue": {
         "correct": 0,
-        "wrong": 2,
+        "wrong": 1,
         "lowerBound": 0,
         "proven": false
       }
