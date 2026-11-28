@@ -5285,6 +5285,1571 @@
           "present": false
         }
       ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooksEndpointList.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooksEndpointList.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 208 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 fails at line 215: icon-only Button at line 215 has no accessible name, while line 208 only stops event propagation, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 215
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Settings/Database/DatabaseReadOnlyAlert.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Settings/Database/DatabaseReadOnlyAlert.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 64 jsx-a11y-x/anchor-ambiguous-text. Labels agreed by two independent labellers: 2.4.4 fails at line 64: standalone 'Learn more' link in a div outside AlertDescription lacks specific link text or programmatic sentence/paragraph context, F63.",
+      "expect": [
+        {
+          "criterion": "2.4.4",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/ui/Charts/ComposedChart.utils.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/ui/Charts/ComposedChart.utils.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 427 jsx-a11y-x/mouse-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 fails at line 427: hover highlight triggered via onMouseOver and onMouseOutCapture lacks onFocus and onBlur keyboard equivalents, F54.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 427
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/layouts/Navigation/LayoutHeader/FeedbackDropdown/FeedbackWidget.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/layouts/Navigation/LayoutHeader/FeedbackDropdown/FeedbackWidget.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 258 jsx-a11y-x/click-events-have-key-events, line 258 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 258: clickable screenshot preview div with onClick has no keyboard handler or focusability, F54, F42; 4.1.2 fails at line 258: interactive screenshot preview div lacks an ARIA role and accessible name, F59, F68, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 258
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 258
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Organization/GeneralSettings/DeleteOrganizationButton.SingleAck.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Organization/GeneralSettings/DeleteOrganizationButton.SingleAck.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 20 jsx-a11y-x/click-events-have-key-events, line 20 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 1.3.1 fails at line 24: Checkbox is not programmatically associated with its adjacent label text, F68; 2.1.1 passes: Checkbox at line 24 provides keyboard operation for the same toggle handled by onClick on line 20; 4.1.2 fails at line 20, 24: clickable div at line 20 lacks role semantics and Checkbox at line 24 lacks an accessible name or label association, F59, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 24
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 20
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Home/ProjectList/ProjectTableRow.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Home/ProjectList/ProjectTableRow.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 178 jsx-a11y-x/click-events-have-key-events, line 178 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: line 178 div only calls e.stopPropagation() around keyboard-accessible DropdownMenu controls; 4.1.2 passes: line 178 div is a non-interactive propagation-stopping wrapper; inner Button has an aria-label.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Functions/TerminalInstructions.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Functions/TerminalInstructions.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 112 jsx-a11y-x/click-events-have-key-events, line 112 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: CollapsibleTrigger at line 104 provides a keyboard-accessible button for toggling instructions, matching line 112; 4.1.2 passes: line 112 div is a redundant click target inside CollapsibleTrigger, which exposes the button role, expanded state, and heading text.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Integrations/Vault/Secrets/SecretRow.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Integrations/Vault/Secrets/SecretRow.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 64 jsx-a11y-x/click-events-have-key-events, line 64 jsx-a11y-x/no-static-element-interactions, line 119 jsx-a11y-x/click-events-have-key-events, line 119 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: lines 64 and 119 only call e.stopPropagation() around keyboard-operable Button and DropdownMenu controls; 4.1.2 passes: lines 64 and 119 are non-interactive propagation-stopping wrappers; inner icon buttons have aria-labels.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "supabase_supabase/apps/studio/components/interfaces/Storage/BucketFilePickerDialog/BucketFilePickerRow.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/supabase/supabase/blob/4e589266af55a4937a676d3fe8ab5ee16ed02426/apps/studio/components/interfaces/Storage/BucketFilePickerDialog/BucketFilePickerRow.tsx (licence in supabase_supabase/LICENSE, Apache-2.0). The Check reported line 49 jsx-a11y-x/click-events-have-key-events, line 67 jsx-a11y-x/click-events-have-key-events, line 67 jsx-a11y-x/no-static-element-interactions, line 122 jsx-a11y-x/click-events-have-key-events, line 122 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 49: clickable row div at line 49 has onClick without keyboard handler or focusability, while lines 67 and 122 only stop propagation, F54, F42; 4.1.2 fails at line 49, 84: clickable row div at line 49 lacks role and accessible name and Checkbox at line 84 lacks an accessible name, F59, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 49
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 49
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/features/topics/scatter/TopicMapCanvas.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/features/topics/scatter/TopicMapCanvas.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 182 jsx-a11y-x/no-aria-hidden-on-focusable. Labels agreed by two independent labellers: 4.1.2 passes: The canvas at line 182 has aria-hidden and no tabIndex, so it is neither in the accessibility tree nor in sequential focus navigation (ACT 6cfa84 satisfied)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/components/ui/IOSection.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/components/ui/IOSection.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 213 allyproof/button-name. Labels agreed by two independent labellers: 1.3.1 fails at line 298, 305: The visual toggle label in span at line 305 is not programmatically associated with the Switch control at line 298 via label or aria-labelledby (F68).; 4.1.2 fails at line 298: The button at line 213 is aria-hidden with tabIndex=-1 alongside the accessible toggle at line 186, but Switch at line 298 has no accessible name because toggle.label is placed in an unassociated span at line 305 (F68, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 298
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 305
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 298
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/features/onboarding/components/OnboardingSurvey.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/features/onboarding/components/OnboardingSurvey.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 164 jsx-a11y-x/anchor-ambiguous-text. Labels agreed by two independent labellers: 2.4.4 passes: The 'Learn more' link at line 164 is inside an enclosing paragraph describing AWS Bedrock data handling, providing programmatically determined link context (G53)..",
+      "expect": [
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorSelectionStep.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorSelectionStep.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 179 jsx-a11y-x/click-events-have-key-events, line 179 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The clickable row div at line 179 duplicates the toggle action already exposed via the keyboard-operable Checkbox at line 210 (no F54 failure).. Close calls left unlabelled: 3.3.2 judged by one labeller only (fails); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/features/automations/components/AutomationSidebar.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/features/automations/components/AutomationSidebar.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 87 jsx-a11y-x/click-events-have-key-events, line 87 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 87: The clickable div at line 87 handles onClick without any keyboard event handler or focusable native/ARIA control (F54, F42).; 4.1.2 fails at line 87: The clickable div at line 87 acts as an interactive selection control without a semantic role or accessible name (F59, F42)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 87
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/features/ai-gateway/components/TeamInviteFields/components/MemberSuggestionRow.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/features/ai-gateway/components/TeamInviteFields/components/MemberSuggestionRow.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 17 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The div onMouseDown at line 17 only calls preventDefault to keep input focus when clicking child pills and is not an interactive widget (no F59/F42 failure)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/components/design-system/internal/InputControl/InputControl.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/components/design-system/internal/InputControl/InputControl.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 146 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The div onMouseDown at line 146 only forwards prefix clicks to focus the inner input rather than acting as a control, and the trailing button has aria-label (no F59/F68 failure, ACT 97a4e1 satisfied)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "langfuse_langfuse/web/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/langfuse/langfuse/blob/ab0535959f3d941d9c2e29574b0d2e19f1f661d5/web/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput.tsx (licence in langfuse_langfuse/LICENSE, MIT). The Check reported line 291 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: div onMouseDown only focuses the inner CommandPrimitive.Input combobox and opens the list rather than acting as a custom control, not F59. Close calls left unlabelled: 2.1.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/AppSidebar/SidebarResizeHandle.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/AppSidebar/SidebarResizeHandle.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 180 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The div at line 180 implements a focusable window splitter with role=\"separator\", tabIndex={0}, aria-label, and aria-value attributes (ACT e086e5, F59 pass)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/VideoPoster.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/VideoPoster.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 109 jsx-a11y-x/no-interactive-element-to-noninteractive-role. Labels agreed by two independent labellers: 4.1.2 passes: The video at line 109 has no controls and pointer-events-none, serving purely as a static poster image with role=\"img\" and aria-label (ACT 97a4e1 does not fail)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/CalendarView/CalendarGrid.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/CalendarView/CalendarGrid.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 108 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The group container at line 108 only delegates roving-tabindex arrow-key focus between child day cells (F59, ACT 97a4e1 do not apply)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/AppSidebar/SpaceSwitcher.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/AppSidebar/SpaceSwitcher.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 213 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The nav element at line 213 only delegates arrow-key focus navigation among its child links and is not itself an interactive widget (F59, ACT 97a4e1 do not apply)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/MemoMetadata/Attachment/AudioAttachmentItem.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/MemoMetadata/Attachment/AudioAttachmentItem.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 164 jsx-a11y-x/media-has-caption. Labels agreed by two independent labellers: 1.2.2 passes: The audio element at line 164 is audio-only rather than synchronized media, so 1.2.2 captions and ACT f51b46 do not apply..",
+      "expect": [
+        {
+          "criterion": "1.2.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/CalendarView/MonthPicker.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/CalendarView/MonthPicker.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 156 jsx-a11y-x/no-noninteractive-element-interactions, line 202 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The containers at lines 156 and 202 only delegate roving-tabindex arrow-key focus across child button and link elements (F59, ACT 97a4e1 do not apply)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/MemoMetadata/Attachment/AttachmentCard.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/MemoMetadata/Attachment/AttachmentCard.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 17 jsx-a11y-x/click-events-have-key-events, line 17 jsx-a11y-x/no-noninteractive-element-interactions, line 35 jsx-a11y-x/media-has-caption, line 39 jsx-a11y-x/media-has-caption. Labels agreed by two independent labellers: 2.1.1 fails at line 17: The img element at line 17 attaches onClick with cursor-pointer without tabIndex or keyboard event handlers (F54, F42).; 4.1.2 fails at line 17: The clickable img element at line 17 lacks an interactive role such as button (F59, F42, ACT 97a4e1).. Close calls left unlabelled: 1.2.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 17
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/AttachmentLibrary/AttachmentMediaGrid.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/AttachmentLibrary/AttachmentMediaGrid.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 25 jsx-a11y-x/click-events-have-key-events, line 25 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 25: The clickable div at line 25 has an onClick handler without tabIndex or keyboard event handlers (F54, F42).; 4.1.2 fails at line 25: The clickable div at line 25 lacks an interactive role such as button (F59, F42, ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 25
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/MemoMetadata/Relation/LinkMemoDialog.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/MemoMetadata/Relation/LinkMemoDialog.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 57 jsx-a11y-x/click-events-have-key-events, line 57 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 57: The clickable div at line 57 has an onClick handler without tabIndex or keyboard event handlers (F54, F42).; 4.1.2 fails at line 57: The clickable div at line 57 lacks an interactive role and programmatically determinable disabled state (F59, F42, ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 57
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "file": "usememos_memos/web/src/components/MemoEditor/edit/components/FocusModeOverlay.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/usememos/memos/blob/09a874553a767d0b627c430b896809cf4cf8c3e6/web/src/components/MemoEditor/edit/components/FocusModeOverlay.tsx (licence in usememos_memos/LICENSE, MIT). The Check reported line 11 jsx-a11y-x/click-events-have-key-events, line 11 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 fails at line 11: The clickable div at line 11 uses aria-label without an interactive role such as button (F59, F42, ACT 97a4e1).. Close calls left unlabelled: 2.1.1 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 11
+        }
+      ]
+    },
+    {
+      "file": "umami-software_umami/src/app/layout.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/umami-software/umami/blob/dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a/src/app/layout.tsx (licence in umami-software_umami/LICENSE, MIT). The Check reported line 23 jsx-a11y-x/html-has-lang. Labels agreed by two independent labellers: 3.1.1 fails at line 23: The html element returned at line 23 lacks a lang attribute (F25, ACT b5c3f8)..",
+      "expect": [
+        {
+          "criterion": "3.1.1",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/session-recordings/player/controller/ClipRecording.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/session-recordings/player/controller/ClipRecording.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 71 jsx-a11y-x/label-has-associated-control, line 95 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 71, 95: Label elements lack htmlFor or nested controls and are not programmatically associated with LemonSegmentedButton or LemonSegmentedSelect (F68).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 71
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/components/settings/AttributionSettings.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/components/settings/AttributionSettings.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 194 jsx-a11y-x/label-has-associated-control, line 243 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 194, 243: Label elements lack htmlFor or nested controls and are not programmatically associated with their controls or button group (F68).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 194
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 243
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/resource-transfer/ResourceTransfer.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/resource-transfer/ResourceTransfer.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 65 jsx-a11y-x/label-has-associated-control, line 93 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 65, 93: Label elements lack htmlFor or nested controls and are not programmatically associated with any form control (F68).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 65
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/lib/integrations/PosthogConnect.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/lib/integrations/PosthogConnect.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 254 jsx-a11y-x/label-has-associated-control, line 263 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 254, 263: Label elements lack htmlFor or nested controls and are not programmatically associated with their controls or group (F68).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 254
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 263
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/web-analytics/WebAnalyticsHeaderButtons.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/web-analytics/WebAnalyticsHeaderButtons.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 137 jsx-a11y-x/click-events-have-key-events, line 137 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 137: The div on line 137 triggers the query-engine informational popover solely via onMouseEnter and onMouseLeave with no keyboard mechanism (F54).; 4.1.2 fails at line 137, 147: The clickable div on line 137 lacks a semantic role (F59), and LemonSwitch on line 147 has no label, aria-label, or aria-labelledby (F68, ACT e086e5).. Close calls left unlabelled: 4.1.2 at line 119 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 137
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 137
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/debug/signals/SimulationControls.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/debug/signals/SimulationControls.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 36 jsx-a11y-x/click-events-have-key-events, line 36 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 36: Clickable div toggle has no tabIndex or keyboard event handler, preventing keyboard operation (F54).; 4.1.2 fails at line 36: Clickable div disclosure toggle lacks a semantic button role and aria-expanded state (F59).. Close calls left unlabelled: 4.1.2 at line 53 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 36
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "triggerdotdev_trigger.dev/apps/webapp/app/components/primitives/Input.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/triggerdotdev/trigger.dev/blob/5f330eee82239b9f7adc909abafd3280e0a25aec/apps/webapp/app/components/primitives/Input.tsx (licence in triggerdotdev_trigger.dev/LICENSE, Apache-2.0). The Check reported line 100 jsx-a11y-x/click-events-have-key-events, line 100 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The wrapper div at line 100 only forwards pointer clicks to focus the keyboard-accessible nested input element (F54 does not apply).; 4.1.2 passes: The wrapper div at line 100 merely delegates pointer focus to its nested native input rather than acting as a separate widget (F59, ACT 97a4e1 do not apply)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "medusajs_medusa/packages/admin/dashboard/src/routes/products/product-image-variants-edit/product-image-variants-edit.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/medusajs/medusa/blob/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/admin/dashboard/src/routes/products/product-image-variants-edit/product-image-variants-edit.tsx (licence in medusajs_medusa/LICENSE, MIT). The Check reported line 52 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 52: The img element at line 52 omits the alt attribute and has no accessible name or decorative role (F65, ACT 23a2a8)..",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "file": "medusajs_medusa/packages/admin/dashboard/src/routes/products/product-detail/components/product-media-section/product-media-section.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/medusajs/medusa/blob/01f39c444b980bde087fdaeda1d7b54ba51a9f97/packages/admin/dashboard/src/routes/products/product-detail/components/product-media-section/product-media-section.tsx (licence in medusajs_medusa/LICENSE, MIT). The Check reported line 142 jsx-a11y-x/img-redundant-alt. Labels agreed by two independent labellers: 1.1.1 passes: The img at line 142 provides a non-empty alt attribute; redundant wording like 'image' is a style warning rather than a WCAG 1.1.1 failure (ACT 23a2a8 satisfied).. Close calls left unlabelled: 2.1.1 judged by one labeller only (fails); 4.1.2 at line 128, 155 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "payloadcms_payload/packages/ui/src/elements/CommandPalette/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/payloadcms/payload/blob/9402c414cfb0b4b863d52a8ad3b5e99bad2025f9/packages/ui/src/elements/CommandPalette/index.tsx (licence in payloadcms_payload/LICENSE, MIT). The Check reported line 163 jsx-a11y-x/no-static-element-interactions, line 211 jsx-a11y-x/click-events-have-key-events, line 211 jsx-a11y-x/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: The role='option' divs at line 211 follow the WAI-ARIA combobox aria-activedescendant pattern where focus stays in the combobox input at line 164 and all options are operated via arrow/Enter keys (no F54 failure).; 4.1.2 passes: The inner div at line 163 only delegates keydown events for the combobox/modal, and combobox, listbox, group, and option roles and states are properly declared (no F59 failure)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "payloadcms_payload/packages/ui/src/elements/FileManager/FilePreview/AudioPreview/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/payloadcms/payload/blob/9402c414cfb0b4b863d52a8ad3b5e99bad2025f9/packages/ui/src/elements/FileManager/FilePreview/AudioPreview/index.tsx (licence in payloadcms_payload/LICENSE, MIT). The Check reported line 15 jsx-a11y-x/media-has-caption. Labels agreed by two independent labellers: 1.2.2 passes: The audio element at line 15 is audio-only media rather than synchronized media, so WCAG 1.2.2 captions for synchronized media do not fail here..",
+      "expect": [
+        {
+          "criterion": "1.2.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design/components/skeleton/Title.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/ant-design/ant-design/blob/933dfcf58fb056525b9a549b6d819b7ed84159f0/components/skeleton/Title.tsx (licence in ant-design_ant-design/LICENSE, MIT). The Check reported line 14 jsx-a11y-x/heading-has-content. Labels agreed by two independent labellers: 1.3.1 fails at line 14: empty skeleton h3 element exposes heading structure without any content or aria-hidden, F43, ACT ffd0e9; 2.4.6 fails at line 14: empty skeleton h3 heading has no text or accessible name to describe a topic or purpose, ACT ffd0e9.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 14
+        },
+        {
+          "criterion": "2.4.6",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design/components/radio/radio.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/ant-design/ant-design/blob/933dfcf58fb056525b9a549b6d819b7ed84159f0/components/radio/radio.tsx (licence in ant-design_ant-design/LICENSE, MIT). The Check reported line 137 jsx-a11y-x/click-events-have-key-events, line 137 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: label at line 137 wraps a native radio input via RcCheckbox for keyboard interaction while onLabelClick only deduplicates bubbled clicks, avoiding F54; 4.1.2 passes: label at line 137 is a native semantic label wrapping the radio input rather than a custom widget, avoiding F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design/components/checkbox/Checkbox.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/ant-design/ant-design/blob/933dfcf58fb056525b9a549b6d819b7ed84159f0/components/checkbox/Checkbox.tsx (licence in ant-design_ant-design/LICENSE, MIT). The Check reported line 250 jsx-a11y-x/click-events-have-key-events, line 250 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: label at line 250 wraps a native checkbox input via RcCheckbox for keyboard interaction while onLabelClick only deduplicates bubbled clicks, avoiding F54; 4.1.2 passes: label at line 250 is a native semantic label wrapping the checkbox control rather than a custom widget, avoiding F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design/components/form/FormItemLabel.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/ant-design/ant-design/blob/933dfcf58fb056525b9a549b6d819b7ed84159f0/components/form/FormItemLabel.tsx (licence in ant-design_ant-design/LICENSE, MIT). The Check reported line 94 jsx-a11y-x/click-events-have-key-events, line 94 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 94: tooltip trigger span sets tabIndex={-1} without keyboard handlers while defaulting to non-focusable QuestionCircleOutlined, blocking keyboard access to the tooltip, F54, F42; 4.1.2 fails at line 94: tooltip trigger span handles onClick preventDefault and acts as a Tooltip trigger without an interactive role or accessible name for its default icon, F59, F68.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 94
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "file": "ant-design_ant-design/components/layout/Sider.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/ant-design/ant-design/blob/933dfcf58fb056525b9a549b6d819b7ed84159f0/components/layout/Sider.tsx (licence in ant-design_ant-design/LICENSE, MIT). The Check reported line 182 jsx-a11y-x/click-events-have-key-events, line 182 jsx-a11y-x/no-static-element-interactions, line 206 jsx-a11y-x/click-events-have-key-events, line 206 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 182, 206: sider collapse triggers use click-only span and div elements without tabIndex or keyboard event handlers, F54, F42; 4.1.2 fails at line 182, 206: sider collapse triggers use static span and div elements without button role, aria-expanded state, or accessible name, F59, F42, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 182
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 206
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 182
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 206
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon/packages/react/src/components/ProgressBar/ProgressBar.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/carbon-design-system/carbon/blob/ee5f318855db9a30f7cc2e3d72b8da5c8fdab915/packages/react/src/components/ProgressBar/ProgressBar.tsx (licence in carbon-design-system_carbon/LICENSE, Apache-2.0). The Check reported line 166 jsx-a11y-x/role-supports-aria-props. Labels agreed by two independent labellers: 4.1.2 fails at line 166: div with role=\"progressbar\" uses aria-invalid which is not permitted on the progressbar role in WAI-ARIA, ACT 5c01ea.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon/packages/react/src/components/Copy/Copy-test.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/carbon-design-system/carbon/blob/ee5f318855db9a30f7cc2e3d72b8da5c8fdab915/packages/react/src/components/Copy/Copy-test.tsx (licence in carbon-design-system_carbon/LICENSE, Apache-2.0). The Check reported line 28 jsx-a11y-x/tabindex-no-positive. Labels agreed by two independent labellers: 2.4.3 passes: isolated unit test rendering a single Copy component with tabIndex={2} does not create a broken sequential focus order, not F44.",
+      "expect": [
+        {
+          "criterion": "2.4.3",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon/packages/react/src/components/CopyButton/CopyButton-test.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/carbon-design-system/carbon/blob/ee5f318855db9a30f7cc2e3d72b8da5c8fdab915/packages/react/src/components/CopyButton/CopyButton-test.tsx (licence in carbon-design-system_carbon/LICENSE, Apache-2.0). The Check reported line 24 jsx-a11y-x/tabindex-no-positive. Labels agreed by two independent labellers: 2.4.3 passes: isolated unit test rendering a single CopyButton with tabIndex={2} does not create a broken sequential focus order, not F44.",
+      "expect": [
+        {
+          "criterion": "2.4.3",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon/packages/react/src/components/InlineCheckbox/InlineCheckbox.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/carbon-design-system/carbon/blob/ee5f318855db9a30f7cc2e3d72b8da5c8fdab915/packages/react/src/components/InlineCheckbox/InlineCheckbox.tsx (licence in carbon-design-system_carbon/LICENSE, Apache-2.0). The Check reported line 136 jsx-a11y-x/click-events-have-key-events, line 136 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: checkbox input is natively keyboard operable and label onClick only calls evt.stopPropagation(), not F54; 4.1.2 passes: native checkbox input is properly associated with label via htmlFor and visually hidden text, not F59, F68.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon/packages/react/src/components/Toggle/Toggle.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/carbon-design-system/carbon/blob/ee5f318855db9a30f7cc2e3d72b8da5c8fdab915/packages/react/src/components/Toggle/Toggle.tsx (licence in carbon-design-system_carbon/LICENSE, Apache-2.0). The Check reported line 166 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 passes: div onClick only forwards mouse clicks to the inner native button[role=\"switch\"], which is keyboard focusable and operable, not F54.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon/packages/react/src/components/ListBox/ListBoxSelection.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/carbon-design-system/carbon/blob/ee5f318855db9a30f7cc2e3d72b8da5c8fdab915/packages/react/src/components/ListBox/ListBoxSelection.tsx (licence in carbon-design-system_carbon/LICENSE, Apache-2.0). The Check reported line 116 jsx-a11y-x/click-events-have-key-events, line 128 jsx-a11y-x/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 fails at line 116, 128: div elements with role=\"button\" have tabIndex={-1} and onClick without keyboard event handlers, F54, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 116
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "file": "palantir_blueprint/packages/core/src/components/tabs/tabs.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/palantir/blueprint/blob/3f30780f4e8239e2ac6e46383928171bee13f92c/packages/core/src/components/tabs/tabs.tsx (licence in palantir_blueprint/LICENSE, Apache-2.0). The Check reported line 202 jsx-a11y-x/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: The div with role='tablist' at line 202 omits tabIndex per the WAI-ARIA tabs roving-tabindex pattern while handling arrow and activation keys bubbled from child tabs (no F54 failure)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "palantir_blueprint/packages/core/src/components/section/section.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/palantir/blueprint/blob/3f30780f4e8239e2ac6e46383928171bee13f92c/packages/core/src/components/section/section.tsx (licence in palantir_blueprint/LICENSE, Apache-2.0). The Check reported line 181 jsx-a11y-x/click-events-have-key-events, line 181 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The header div at line 181 relies on the focusable nested span role='button' at line 206 with Enter/Space key handling to trigger collapse/expand (no F54 failure).. Close calls left unlabelled: 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/integration/readwise/import-dialog.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/integration/readwise/import-dialog.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 243 jsx-a11y-x/anchor-has-content. Labels agreed by two independent labellers: 4.1.2 fails at line 358, 389: The Checkbox controls at lines 358 and 389 have no accessible name via label, aria-label, or aria-labelledby (F68, ACT e086e5).. Close calls left unlabelled: 1.3.1 judged by one labeller only (fails); 2.4.4 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 358
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 389
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/components/affine/onboarding/articles/article-1.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/components/affine/onboarding/articles/article-1.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 59 jsx-a11y-x/alt-text, line 282 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 59, 282: img elements lack alt attributes or alternative accessible names, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 59
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 282
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/components/affine/onboarding/articles/article-0.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/components/affine/onboarding/articles/article-0.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 59 jsx-a11y-x/alt-text, line 212 jsx-a11y-x/alt-text, line 272 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 59, 212, 272: img elements lack alt attributes or alternative accessible names, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 59
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 212
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/components/affine/onboarding/articles/article-4.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/components/affine/onboarding/articles/article-4.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 23 jsx-a11y-x/alt-text, line 213 jsx-a11y-x/alt-text, line 220 jsx-a11y-x/alt-text, line 234 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 23, 213, 220, 234: img elements lack alt attributes or alternative accessible names, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 23
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 213
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 220
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 234
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/components/affine/onboarding/articles/article-2.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/components/affine/onboarding/articles/article-2.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 35 jsx-a11y-x/alt-text, line 78 jsx-a11y-x/alt-text, line 146 jsx-a11y-x/alt-text, line 153 jsx-a11y-x/alt-text, line 166 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 35, 78, 146, 153, 166: img elements lack alt attributes or alternative accessible names, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 35
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 78
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 146
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 153
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 166
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/components/affine/onboarding/articles/article-3.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/components/affine/onboarding/articles/article-3.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 13 jsx-a11y-x/alt-text, line 27 jsx-a11y-x/alt-text, line 85 jsx-a11y-x/alt-text, line 108 jsx-a11y-x/alt-text, line 131 jsx-a11y-x/alt-text, line 152 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 13, 27, 85, 108, 131, 152: img elements lack alt attributes or alternative accessible names, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 13
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 27
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 85
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 108
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 131
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 152
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/desktop/dialogs/setting/issue-feedback-modal/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/desktop/dialogs/setting/issue-feedback-modal/index.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 17 jsx-a11y-x/media-has-caption. Labels agreed by two independent labellers: 2.2.2 fails at line 17: The autoPlay loop video at line 17 plays indefinitely without controls or a mechanism to pause, stop, or hide it (F16).. Close calls left unlabelled: 1.2.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.2.2",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/desktop/pages/workspace/detail-page/tabs/journal/calendar-events.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/desktop/pages/workspace/detail-page/tabs/journal/calendar-events.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 105 jsx-a11y-x/click-events-have-key-events, line 105 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 105: The clickable li element at line 105 has an onClick handler without tabIndex or keyboard event handlers (F54, F42).; 4.1.2 fails at line 105: The clickable li element at line 105 acts as a control without an interactive role such as button (F59, F42, ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 105
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/components/affine/onboarding/switch-widgets/block.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/components/affine/onboarding/switch-widgets/block.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 54 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: line 54 div only calls e.stopPropagation() on onMouseDown to prevent parent drag handling and is not an interactive control.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "toeverything_AFFiNE/packages/frontend/core/src/desktop/dialogs/collection-editor/edit-collection.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/toeverything/AFFiNE/blob/bae99fcecd83806c3c33a1c7028552fa65c610af/packages/frontend/core/src/desktop/dialogs/collection-editor/edit-collection.tsx (licence in toeverything_AFFiNE/LICENSE, MIT). The Check reported line 91 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The div at line 91 only calls stopPropagation on bubbling keydown events from child controls and is not an interactive UI component (F59, ACT 97a4e1 do not apply)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vercel_commerce/components/layout/search/filter/dropdown.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/vercel/commerce/blob/f7521d57d29f0eb3d23c1399cf9bb299d61fcd21/components/layout/search/filter/dropdown.tsx (licence in vercel_commerce/LICENSE, MIT). The Check reported line 41 jsx-a11y-x/click-events-have-key-events, line 41 jsx-a11y-x/no-static-element-interactions, line 51 jsx-a11y-x/click-events-have-key-events, line 51 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 41: The dropdown trigger div at line 41 has onClick without tabIndex or keyboard handlers (F54, F42), whereas line 51 only closes on bubbling clicks from child items.; 4.1.2 fails at line 41: The dropdown trigger div at line 41 lacks an interactive role and expanded state (F59, F42, ACT 97a4e1), whereas line 51 is a menu container..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 41
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/Editor/CustomWidgetBuilder/Preview/Debugger/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/Editor/CustomWidgetBuilder/Preview/Debugger/index.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 102 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 102: img element is missing an alt attribute, F65, ACT 23a2a8. Close calls left unlabelled: 2.1.1 judged by one labeller only (fails); 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/Templates/DatasourceChip.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/Templates/DatasourceChip.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 39 jsx-a11y-x/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 39: img element is missing an alt attribute, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/components/editorComponents/Debugger/LogItem/LogItem.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/components/editorComponents/Debugger/LogItem/LogItem.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 261 jsx-a11y-x/click-events-have-key-events, line 261 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: span at line 261 only stops click propagation from text selection, and row toggling is keyboard operable via the nested Button whose click bubbles to Wrapper, avoiding F54; 4.1.2 fails at line 221, 280: icon-only Button components lack accessible names (span at line 261 is only a stopPropagation wrapper), F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 221
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 280
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/widgets/wds/WDSCustomWidget/component/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/widgets/wds/WDSCustomWidget/component/index.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 161 jsx-a11y-x/iframe-has-title. Labels agreed by two independent labellers: 4.1.2 fails at line 161: iframe element lacks a title, aria-label, or aria-labelledby accessible name, F65, ACT cae760.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 161
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/widgets/VideoWidget/component/PopoverVideo.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/widgets/VideoWidget/component/PopoverVideo.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 46 jsx-a11y-x/click-events-have-key-events, line 46 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: div onClick only calls e.stopPropagation() to prevent parent event bubbling rather than acting as a control, not F54; 4.1.2 passes: div onClick only stops event propagation around Popover and does not act as an unlabeled widget, not F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/Editor/gitSync/Tabs/Deploy.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/Editor/gitSync/Tabs/Deploy.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 97 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: SubmitWrapper div at line 97 only intercepts bubbling Cmd/Ctrl+Enter keydown events from the nested Input textarea and is not an interactive control, avoiding F59.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/Editor/CustomWidgetBuilder/Editor/References/events.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/Editor/CustomWidgetBuilder/Editor/References/events.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 57 jsx-a11y-x/click-events-have-key-events, line 57 jsx-a11y-x/no-static-element-interactions, line 63 jsx-a11y-x/click-events-have-key-events, line 63 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 57, 63: clickable div elements toggle event code panels on click without tabIndex or keyboard event handlers, F54, F42; 4.1.2 fails at line 57, 63: clickable div elements act as accordion toggles without button role, aria-expanded state, or accessible name at line 63, F59, F42, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 57
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 63
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 57
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/widgets/ButtonWidget/component/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/widgets/ButtonWidget/component/index.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 469 jsx-a11y-x/click-events-have-key-events, line 469 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: wrapper div delegates clicks from child BaseButton's native button whose keyboard click events bubble up, not F54; 4.1.2 passes: wrapper div only relays click events for the native button rendered by BaseButton/StyledButton, not F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/Templates/TemplatesModal/TemplateDetailedView.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/Templates/TemplatesModal/TemplateDetailedView.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 136 jsx-a11y-x/iframe-has-title. Labels agreed by two independent labellers: 4.1.2 fails at line 136: iframe element has no title, aria-label, or aria-labelledby accessible name, F65, ACT cae760.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/AppIDE/components/AppSettings/components/DraggablePageList.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/AppIDE/components/AppSettings/components/DraggablePageList.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 54 jsx-a11y-x/click-events-have-key-events, line 54 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 46: page row Wrapper styled.div handles onClick to select a page without tabIndex or keyboard handlers (line 54 only stops propagation), F54, F42; 4.1.2 fails at line 46: page row Wrapper styled.div acts as a clickable page selector without an interactive role or selected state, F59, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 46
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "file": "appsmithorg_appsmith/app/client/src/pages/Editor/CustomWidgetBuilder/Preview/Debugger/counter.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/appsmithorg/appsmith/blob/76ace5ea8351f914b14efa1706a2b431819f65ad/app/client/src/pages/Editor/CustomWidgetBuilder/Preview/Debugger/counter.tsx (licence in appsmithorg_appsmith/LICENSE, Apache-2.0). The Check reported line 14 jsx-a11y-x/click-events-have-key-events, line 14 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 14: clickable debuggerCounter div calls onClick without tabIndex or keyboard event handlers, F54, F42; 4.1.2 fails at line 14: clickable debuggerCounter div acts as a button without an interactive role or accessible name, F59, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 14
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "highlight_highlight/frontend/src/components/RadioGroup/RadioGroup.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/components/RadioGroup/RadioGroup.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 20 jsx-a11y-x/click-events-have-key-events, line 20 jsx-a11y-x/no-static-element-interactions, line 35 jsx-a11y-x/click-events-have-key-events, line 35 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 20, 35: clickable div radio options have no keyboard event handlers and are not focusable, F54, F42; 4.1.2 fails at line 20, 35: div elements used as radio options lack role=\"radio\" and aria-checked state, F59, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 20
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 35
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 20
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "file": "highlight_highlight/frontend/src/pages/Graphing/DashboardOverview.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/pages/Graphing/DashboardOverview.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 127 jsx-a11y-x/anchor-ambiguous-text. Labels agreed by two independent labellers: 2.4.4 passes: enclosing sentence in Text provides programmatically determined context for the link \"here\", satisfying 2.4.4 (not F63, ACT c487ae). Close calls left unlabelled: 2.1.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "highlight_highlight/frontend/src/components/Header/UserDropdown/UserDropdown.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/components/Header/UserDropdown/UserDropdown.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 53 jsx-a11y-x/click-events-have-key-events, line 53 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 81: clickable div for Logout has no keyboard handler and is not focusable, F54, F42; 4.1.2 fails at line 81: div used as an interactive Logout control lacks a button or menuitem role, F59, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 81
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "file": "highlight_highlight/frontend/src/pages/Player/Toolbar/TimelineIndicators/TimelinePopover/TimelinePopover.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/pages/Player/Toolbar/TimelineIndicators/TimelinePopover/TimelinePopover.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 146 jsx-a11y-x/click-events-have-key-events, line 146 jsx-a11y-x/no-static-element-interactions, line 205 jsx-a11y-x/click-events-have-key-events, line 205 jsx-a11y-x/no-static-element-interactions, line 259 jsx-a11y-x/click-events-have-key-events, line 259 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: each clickable wrapper div encloses a native button whose keyboard activation dispatches a click event that bubbles to the div, not F54; 4.1.2 passes: each div is a layout wrapper around a native button with visible text rather than an unlabeled static interactive control, not F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "highlight_highlight/frontend/src/pages/Buttons/CanvasV2.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/pages/Buttons/CanvasV2.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 174 jsx-a11y-x/media-has-caption, line 192 jsx-a11y-x/tabindex-no-positive. Labels agreed by two independent labellers: 1.2.2 fails at line 202: prerecorded non-muted video element has no captions track, F8, F74; 2.4.3 fails at line 220: positive tabIndex={8888} on canvas places it before preceding buttons in sequential tab order, F44. Close calls left unlabelled: 2.2.2 judged by one labeller only (fails); 2.3.1 judged by one labeller only (fails); 2.4.7 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.2.2",
+          "line": 202
+        },
+        {
+          "criterion": "2.4.3",
+          "line": 220
+        }
+      ]
+    },
+    {
+      "file": "highlight_highlight/frontend/src/pages/Player/SessionView.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/highlight/highlight/blob/3bf002113e555d1ba3d4df648ed44e3503a27e96/frontend/src/pages/Player/SessionView.tsx (licence in highlight_highlight/LICENSE, Apache-2.0). The Check reported line 312 jsx-a11y-x/anchor-ambiguous-text, line 327 jsx-a11y-x/anchor-ambiguous-text. Labels agreed by two independent labellers: 2.4.4 passes: enclosing sentences in Text provide programmatically determined link context for both \"here\" links, satisfying 2.4.4 (not F63, ACT c487ae).",
+      "expect": [
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "refinedev_refine/examples/store/src/components/auth/LoginView.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/store/src/components/auth/LoginView.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 102 jsx-a11y-x/click-events-have-key-events, line 102 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 102: anchor without href using onClick is not focusable or operable with a keyboard, F54, F42; 4.1.2 fails at line 102: anchor without href lacks link or button role semantics, F59, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 102
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "file": "refinedev_refine/examples/auth-headless/src/pages/posts/create.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/auth-headless/src/pages/posts/create.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 22 jsx-a11y-x/label-has-associated-control, line 26 jsx-a11y-x/label-has-associated-control, line 33 jsx-a11y-x/label-has-associated-control, line 49 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 22, 26, 33, 49: The label elements at lines 22, 26, 33, and 49 have no htmlFor attribute and do not wrap their adjacent form controls (F68).; 4.1.2 fails at line 23, 27, 34, 51: The input, selects, and textarea at lines 23, 27, 34, and 51 have no programmatically associated labels or accessible names (F68, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 22
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 26
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 33
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 49
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 23
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 27
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 34
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 51
+        }
+      ]
+    },
+    {
+      "file": "refinedev_refine/examples/pixels-admin/src/components/canvas/item.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/pixels-admin/src/components/canvas/item.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 29 jsx-a11y-x/click-events-have-key-events, line 29 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 29: clickable div with onClick has no keyboard handler or focusable element, F54, F42; 4.1.2 fails at line 29: interactive div with onClick lacks an ARIA role and accessible name, F59, F68, F42.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 29
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "file": "refinedev_refine/examples/with-persist-query/src/pages/posts/list.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/with-persist-query/src/pages/posts/list.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 95 jsx-a11y-x/click-events-have-key-events, line 95 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 95: clickable sorting div has onClick without keyboard handler or focusable control, F54, F42; 4.1.2 fails at line 95, 158, 167: sorting div at line 95 lacks interactive role and number input and select at lines 158 and 167 lack accessible names, F59, F68, ACT e086e5. Close calls left unlabelled: 1.3.1 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 95
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 95
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 158
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 167
+        }
+      ]
+    },
+    {
+      "file": "refinedev_refine/examples/blog-refine-daisyui/src/pages/products/edit.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/blog-refine-daisyui/src/pages/products/edit.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 58 jsx-a11y-x/label-has-associated-control, line 71 jsx-a11y-x/label-has-associated-control, line 85 jsx-a11y-x/label-has-associated-control, line 103 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 58, 71, 85, 103: The label elements at lines 58, 71, 85, and 103 lack htmlFor and do not wrap their adjacent form controls (F68).; 4.1.2 fails at line 36, 59, 72, 86, 104: The icon-only back button at line 36 has no accessible name (F68, ACT 97a4e1), and the form controls at lines 59, 72, 86, and 104 have no programmatically associated labels (F68, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 58
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 71
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 85
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 103
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 36
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 59
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 72
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 86
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "file": "refinedev_refine/examples/form-save-and-continue/src/pages/posts/create.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/refinedev/refine/blob/2352eb5b6539e2f39ad9aef652279ad1dcf2c467/examples/form-save-and-continue/src/pages/posts/create.tsx (licence in refinedev_refine/LICENSE, MIT). The Check reported line 54 jsx-a11y-x/label-has-associated-control, line 68 jsx-a11y-x/label-has-associated-control, line 86 jsx-a11y-x/label-has-associated-control, line 111 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 54, 68, 86, 111: The label elements at lines 54, 68, 86, and 111 lack htmlFor and do not wrap the adjacent controls despite matching id attributes (F68).; 4.1.2 fails at line 55, 69, 87, 112: The input, selects, and textarea at lines 55, 69, 87, and 112 have no programmatically associated labels or accessible names (F68, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 54
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 68
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 86
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 111
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 55
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 69
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 87
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 112
+        }
+      ]
+    },
+    {
+      "file": "Infisical_infisical/frontend/src/pages/cert-manager/CertificatesPage/components/SaveViewModal.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/Infisical/infisical/blob/33134ba39a3fbdcc560057e157970c96d745d6a1/frontend/src/pages/cert-manager/CertificatesPage/components/SaveViewModal.tsx (licence in Infisical_infisical/LICENSE, MIT). The Check reported line 95 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 3.3.2 fails at line 87: Input relies solely on a transient placeholder with no persistent visible label (G131).. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "3.3.2",
+          "line": 87
+        }
+      ]
+    },
+    {
+      "file": "Infisical_infisical/frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/BulkTagDialog/BulkTagDialog.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/Infisical/infisical/blob/33134ba39a3fbdcc560057e157970c96d745d6a1/frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/BulkTagDialog/BulkTagDialog.tsx (licence in Infisical_infisical/LICENSE, MIT). The Check reported line 251 jsx-a11y-x/no-noninteractive-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The form on line 251 only intercepts Enter keydown from child controls via onKeyDown and does not act as an interactive widget lacking a role or name (F59 does not apply)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/app/builder/step-settings/code-settings/code-editor.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/app/builder/step-settings/code-settings/code-editor.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 98 jsx-a11y-x/click-events-have-key-events, line 98 jsx-a11y-x/no-static-element-interactions, line 107 jsx-a11y-x/click-events-have-key-events, line 107 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 98, 107: Clickable div tab controls have no tabIndex or keyboard event handlers, preventing keyboard tab switching (F54).; 4.1.2 fails at line 98, 107: Clickable div tab controls lack semantic roles and selected states (F59)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 98
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 107
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 98
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 107
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/app/builder/flow-canvas/nodes/note-node/note-drag-overlay.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/app/builder/flow-canvas/nodes/note-node/note-drag-overlay.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 54 jsx-a11y-x/click-events-have-key-events, line 54 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 54: The clickable note-creation overlay div has no tabIndex or keyboard event handler (F54).; 4.1.2 fails at line 54: The clickable note-creation overlay div lacks a semantic role and accessible name (F59)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 54
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/components/custom/multi-select-piece-property.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/components/custom/multi-select-piece-property.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 128 jsx-a11y-x/click-events-have-key-events, line 128 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 128: Select All action is bound only to onClick on a static div without keyboard event handling, F54; 4.1.2 fails at line 128: static div implements the Select All clickable control without an interactive role or accessible name, F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 128
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/components/custom/home-button.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/components/custom/home-button.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 30 jsx-a11y-x/click-events-have-key-events, line 30 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: HomeButtonWrapper wraps Button, whose native Enter/Space activation synthesizes a click event that bubbles to the div onClick at line 30, avoiding F54. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/features/chat/chat-input/file-input-preview.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/features/chat/chat-input/file-input-preview.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 29 jsx-a11y-x/media-has-caption. Labels agreed by two independent labellers: 1.2.2 passes: video element at line 29 has no controls, autoplay, or play trigger and serves solely as a static 80x80 frame thumbnail preview without synchronized audio, ACT eac66b; 4.1.2 fails at line 39: icon-only remove Button renders only an X icon with no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.2.2",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/features/agents/agent-tools/components/mcp-tool.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/features/agents/agent-tools/components/mcp-tool.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 47 jsx-a11y-x/click-events-have-key-events, line 47 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 47: clickable tool chip div handles onClick to open the dialog without tabIndex or keyboard event handlers, F54, F42; 4.1.2 fails at line 47, 62: clickable div at line 47 lacks a button role (F59) and the icon-only remove Button at line 62 has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 47
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 47
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/app/builder/piece-properties/text-input-with-mentions/components/function-search-popover.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/app/builder/piece-properties/text-input-with-mentions/components/function-search-popover.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 197 jsx-a11y-x/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: Option divs on line 197 inside the role=\"listbox\" popup are keyboard-operable via the ArrowUp, ArrowDown, Enter, and Escape window keydown handler on lines 62–79..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "activepieces_activepieces/packages/web/src/components/custom/markdown-input/index.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/activepieces/activepieces/blob/b541150a7d071d22a8d1ba9116b64ad638e38239/packages/web/src/components/custom/markdown-input/index.tsx (licence in activepieces_activepieces/LICENSE, MIT). The Check reported line 111 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 111: entering edit mode via onDoubleClick when onlyEditableOnDoubleClick is enabled has no keyboard equivalent, F54; 4.1.2 fails at line 111: static div at line 111 handles onDoubleClick to enter edit mode when onlyEditableOnDoubleClick is enabled without an interactive role or accessible name, F59.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 111
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/notebooks/Notebook/NotebookJupyterToolbar.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/notebooks/Notebook/NotebookJupyterToolbar.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 77 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: The div on line 77 only prevents mousedown default focus stealing on a toolbar container and is not an interactive control lacking a role (F59 does not apply)..",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/lib/components/ResultMenu/ResultMenu.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/lib/components/ResultMenu/ResultMenu.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 197 jsx-a11y-x/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: The role=\"menu\" div on line 197 manages roving keyboard focus onto child role=\"menuitem\" elements via focusMenu and onKeyDown..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/experiments/ExperimentTabContent/CreateDraftExperimentCard.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/experiments/ExperimentTabContent/CreateDraftExperimentCard.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 34 jsx-a11y-x/label-has-associated-control, line 47 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 34, 47: Label elements lack htmlFor or nested controls and are not programmatically associated with LemonInput and LemonTextArea (F68).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 34
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 47
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/lib/components/Sharing/SharePasswordsTable.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/lib/components/Sharing/SharePasswordsTable.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 217 jsx-a11y-x/label-has-associated-control, line 229 jsx-a11y-x/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 217, 229: Label elements lack htmlFor or nested controls and are not programmatically associated with their sibling LemonInput fields (F68).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 217
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 229
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/max/messages/PlanningAnswer.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/max/messages/PlanningAnswer.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 37 jsx-a11y-x/click-events-have-key-events, line 37 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: When hasMultipleSteps is true, the focusable button on line 54 triggers click events that bubble to the div onClick handler on line 42.; 4.1.2 fails at line 37, 54: The div on line 37 has onClick and aria-label without a role (F59), and the icon-only button on line 54 lacks an accessible name and aria-expanded state (F68, ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 37
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/web-analytics/CrossSellButtons/ReplayButton.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/web-analytics/CrossSellButtons/ReplayButton.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 148 jsx-a11y-x/click-events-have-key-events, line 148 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The div on line 148 wraps ViewRecordingsPlaylistButton for analytics and stopPropagation, and keyboard activation of the inner control bubbles a click event to handleClick.; 4.1.2 passes: The div on line 148 is an event-bubbling analytics wrapper around ViewRecordingsPlaylistButton rather than a custom UI control lacking a role (F59 does not apply)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "PostHog_posthog/frontend/src/scenes/data-warehouse/editor/QueryFiltersMenu.tsx",
+      "languageId": "typescriptreact",
+      "note": "https://github.com/PostHog/posthog/blob/199f13f75412de1b4301402e3a7dee3cd93d3849/frontend/src/scenes/data-warehouse/editor/QueryFiltersMenu.tsx (licence in PostHog_posthog/LICENSE, MIT). The Check reported line 94 jsx-a11y-x/click-events-have-key-events, line 94 jsx-a11y-x/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: The div on line 94 only calls event.stopPropagation() on click while all user actions live on proper interactive child controls (F54 does not apply).; 4.1.2 passes: The div on line 94 is a layout container stopping click propagation rather than an interactive widget lacking role or name (F59 does not apply)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
     }
   ]
 }
