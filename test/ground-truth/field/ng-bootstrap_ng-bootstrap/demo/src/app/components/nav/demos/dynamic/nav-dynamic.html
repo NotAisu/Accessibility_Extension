@@ -1,0 +1,20 @@
+<ul ngbNav #nav="ngbNav" [(activeId)]="active" class="nav-tabs">
+	@for (id of navs(); track id) {
+		<li [ngbNavItem]="id">
+			<button ngbNavLink>
+				Tab {{ id }}
+				<span class="btn-close ms-3 fw-light" (click)="close($event, id)"></span>
+			</button>
+			<ng-template ngbNavContent>
+				<p>Tab {{ id }} content</p>
+			</ng-template>
+		</li>
+	}
+	<li class="nav-item" role="presentation">
+		<button type="button" class="nav-link" (click)="add($event)">...</button>
+	</li>
+</ul>
+
+<div [ngbNavOutlet]="nav" class="mt-2"></div>
+
+<pre>Active: {{ active() }}</pre>

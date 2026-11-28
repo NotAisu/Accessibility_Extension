@@ -1,0 +1,18 @@
+@if (_componentContent) {
+  <div class="add-nav-container" (click)="goToSection($event)">
+    <a routerLink="/{{_componentContent.parentRouteTitle}}">{{ _componentContent.parentRouteTitle }}</a>
+    @if (_componentContent?.content && _componentContent.content?.length) {
+      <ul>
+        @for (sub_componentContent of _componentContent.content; track sub_componentContent) {
+          <li>
+            <a routerLink="." [queryParams]="{tab: _componentContent.name}" [fragment]="sub_componentContent.anchor" [attr.data-anchor]="sub_componentContent.anchor" #scrollElement>{{ sub_componentContent.title }}</a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+}
+
+
+
+

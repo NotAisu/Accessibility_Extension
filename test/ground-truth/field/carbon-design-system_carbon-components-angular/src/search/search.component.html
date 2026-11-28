@@ -1,0 +1,73 @@
+<div
+	class="cds--search"
+	[ngClass]="{
+		'cds--search--sm': size === 'sm',
+		'cds--search--md': size === 'md',
+		'cds--search--lg': size === 'lg',
+		'cds--search--light': theme === 'light',
+		'cds--skeleton': skeleton && !fluid,
+		'cds--search--expandable': expandable && !tableSearch,
+		'cds--search--expanded': expandable && !tableSearch && active,
+		'cds--toolbar-search': toolbar && !expandable,
+		'cds--toolbar-search--active': toolbar && !expandable && active,
+		'cds--toolbar-search-container-persistent': tableSearch && !expandable,
+		'cds--toolbar-search-container-expandable': tableSearch && expandable,
+		'cds--toolbar-search-container-active': tableSearch && expandable && active,
+		'cds--search--fluid': fluid,
+		'cds--search--disabled': disabled
+	}"
+	role="search"
+	[attr.aria-label]="ariaLabel"
+	(click)="openSearch()">
+	<label
+		class="cds--label"
+		[for]="id"
+		[ngClass]="{ 'cds--skeleton': skeleton && fluid }">
+		{{ !skeleton ? label : ''}}
+	</label>
+
+	@if (skeleton) {
+		<div class="cds--text-input cds--skeleton"></div>
+	} @else {
+		<input
+			#input
+			class="cds--search-input"
+			[type]="tableSearch || !toolbar ? 'text' : 'search'"
+			[id]="id"
+			[value]="value"
+			[autocomplete]="autocomplete"
+			[placeholder]="placeholder"
+			[disabled]="disabled"
+			[required]="required"
+			(input)="onSearch($event.target.value)"
+			(keyup.enter)="onEnter()"/>
+		@if (!tableSearch && toolbar) {
+			<button
+				class="cds--toolbar-search__btn"
+				(click)="openSearch()"
+				aria-label="Open search">
+				<svg cdsIcon="search" size="16" class="cds--search-magnifier-icon"></svg>
+			</button>
+		}
+		@if (tableSearch || !toolbar) {
+			<svg
+				cdsIcon="search"
+				class="cds--search-magnifier-icon"
+				size="16">
+			</svg>
+		}
+	}
+
+	@if (tableSearch || !toolbar) {
+		<button
+			class="cds--search-close"
+			[ngClass]="{
+				'cds--search-close--hidden': !value || value.length === 0
+			}"
+			[title]="clearButtonTitle"
+			(click)="clearSearch()">
+			<span class="cds--visually-hidden">{{ clearButtonTitle }}</span>
+			<svg cdsIcon="close" size="16"></svg>
+		</button>
+	}
+</div>
