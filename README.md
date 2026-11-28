@@ -111,17 +111,14 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Svelte | `svelte/a11y_role_supports_aria_props_implicit` | 4.1.2 | 79 of 79 | 96.2 % |
 | Svelte | `svelte/a11y_unknown_aria_attribute` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_unknown_role` | 4.1.2 | 80 of 80 | 96.3 % |
-| TSX | `allyproof/button-name` | 4.1.2 | 80 of 80 | 96.3 % |
-| TSX | `jsx-a11y-x/alt-text` | 1.1.1 | 80 of 80 | 96.3 % |
-| TSX | `jsx-a11y-x/anchor-has-content` | 2.4.4, 4.1.2 | 78 of 78 | 96.2 % |
+| TSX | `jsx-a11y-x/alt-text` | 1.1.1 | 103 of 103 | 97.1 % |
 | TSX | `jsx-a11y-x/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/aria-proptypes` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/autocomplete-valid` | 1.3.5 | 65 of 65 | 95.4 % |
-| TSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 62 of 62 | 95.2 % |
-| TSX | `jsx-a11y-x/no-aria-hidden-on-focusable` | 4.1.2 | 79 of 79 | 96.2 % |
+| TSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 63 of 63 | 95.3 % |
 | TSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
-| TSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
+| TSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | Vue | `vuejs-accessibility/alt-text` | 1.1.1 | 123 of 123 | 97.5 % |
 | Vue | `vuejs-accessibility/anchor-has-content` | 2.4.4, 4.1.2 | 81 of 81 | 96.3 % |
 | Vue | `vuejs-accessibility/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |

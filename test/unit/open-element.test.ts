@@ -64,12 +64,26 @@ describe('Open element', () => {
             );
             assert.ok(openEntries.every(e => e.ruleId === undefined), 'Open element Needs Review entries must not be tagged as Unproven rule matches');
 
-            // Without spread, Proven rules still report Findings
+            // Without spread, Proven rules still report Findings and analyseEveryRule reports all affected rules
             const plainResult = await analyse({ languageId, text: withoutSpread });
             assert.deepStrictEqual(
                 plainResult.findings.map(f => [f.ruleId, slice(withoutSpread, f.range)]),
+                languageId === 'javascriptreact'
+                    ? [
+                        ['jsx-a11y-x/alt-text', '<img src="a.png" />'],
+                        ['allyproof/button-name', '<button />']
+                    ]
+                    : [
+                        ['jsx-a11y-x/alt-text', '<img src="a.png" />']
+                    ]
+            );
+            const plainAll = await analyseEveryRule({ languageId, text: withoutSpread });
+            assert.deepStrictEqual(
+                plainAll.findings.map(f => [f.ruleId, slice(withoutSpread, f.range)]),
                 [
                     ['jsx-a11y-x/alt-text', '<img src="a.png" />'],
+                    ['jsx-a11y-x/click-events-have-key-events', '<div onClick={open}>'],
+                    ['jsx-a11y-x/no-static-element-interactions', '<div onClick={open}>'],
                     ['allyproof/button-name', '<button />']
                 ]
             );

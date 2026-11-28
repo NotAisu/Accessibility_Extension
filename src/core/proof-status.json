@@ -111,9 +111,9 @@
       },
       "typescriptreact": {
         "correct": 80,
-        "wrong": 0,
-        "lowerBound": 0.963,
-        "proven": true
+        "wrong": 1,
+        "lowerBound": 0.942,
+        "proven": false
       }
     },
     "allyproof/text-contrast": {
@@ -408,10 +408,18 @@
         "proven": true
       },
       "typescriptreact": {
-        "correct": 80,
+        "correct": 103,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.971,
         "proven": true
+      }
+    },
+    "jsx-a11y-x/anchor-ambiguous-text": {
+      "typescriptreact": {
+        "correct": 1,
+        "wrong": 4,
+        "lowerBound": 0.01,
+        "proven": false
       }
     },
     "jsx-a11y-x/anchor-has-content": {
@@ -423,9 +431,9 @@
       },
       "typescriptreact": {
         "correct": 78,
-        "wrong": 0,
-        "lowerBound": 0.962,
-        "proven": true
+        "wrong": 1,
+        "lowerBound": 0.941,
+        "proven": false
       }
     },
     "jsx-a11y-x/aria-props": {
@@ -486,9 +494,9 @@
     },
     "jsx-a11y-x/click-events-have-key-events": {
       "typescriptreact": {
-        "correct": 1,
-        "wrong": 5,
-        "lowerBound": 0.008,
+        "correct": 29,
+        "wrong": 33,
+        "lowerBound": 0.358,
         "proven": false
       }
     },
@@ -500,17 +508,17 @@
         "proven": true
       },
       "typescriptreact": {
-        "correct": 62,
+        "correct": 63,
         "wrong": 0,
-        "lowerBound": 0.952,
+        "lowerBound": 0.953,
         "proven": true
       }
     },
     "jsx-a11y-x/html-has-lang": {
       "typescriptreact": {
-        "correct": 0,
+        "correct": 1,
         "wrong": 1,
-        "lowerBound": 0,
+        "lowerBound": 0.025,
         "proven": false
       }
     },
@@ -522,9 +530,25 @@
         "proven": false
       },
       "typescriptreact": {
-        "correct": 7,
+        "correct": 9,
         "wrong": 0,
-        "lowerBound": 0.651,
+        "lowerBound": 0.716,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/img-redundant-alt": {
+      "typescriptreact": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/interactive-supports-focus": {
+      "typescriptreact": {
+        "correct": 0,
+        "wrong": 4,
+        "lowerBound": 0,
         "proven": false
       }
     },
@@ -536,9 +560,25 @@
         "proven": true
       },
       "typescriptreact": {
-        "correct": 24,
+        "correct": 48,
         "wrong": 0,
-        "lowerBound": 0.882,
+        "lowerBound": 0.939,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/media-has-caption": {
+      "typescriptreact": {
+        "correct": 0,
+        "wrong": 4,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/mouse-events-have-key-events": {
+      "typescriptreact": {
+        "correct": 1,
+        "wrong": 0,
+        "lowerBound": 0.05,
         "proven": false
       }
     },
@@ -551,12 +591,12 @@
       },
       "typescriptreact": {
         "correct": 79,
-        "wrong": 0,
-        "lowerBound": 0.962,
-        "proven": true
+        "wrong": 1,
+        "lowerBound": 0.942,
+        "proven": false
       }
     },
-    "jsx-a11y-x/no-noninteractive-element-interactions": {
+    "jsx-a11y-x/no-interactive-element-to-noninteractive-role": {
       "typescriptreact": {
         "correct": 0,
         "wrong": 1,
@@ -564,11 +604,19 @@
         "proven": false
       }
     },
+    "jsx-a11y-x/no-noninteractive-element-interactions": {
+      "typescriptreact": {
+        "correct": 2,
+        "wrong": 9,
+        "lowerBound": 0.033,
+        "proven": false
+      }
+    },
     "jsx-a11y-x/no-static-element-interactions": {
       "typescriptreact": {
-        "correct": 3,
-        "wrong": 3,
-        "lowerBound": 0.153,
+        "correct": 30,
+        "wrong": 31,
+        "lowerBound": 0.38,
         "proven": false
       }
     },
@@ -594,7 +642,7 @@
         "proven": true
       },
       "typescriptreact": {
-        "correct": 80,
+        "correct": 81,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true
@@ -609,8 +657,8 @@
       },
       "typescriptreact": {
         "correct": 79,
-        "wrong": 0,
-        "lowerBound": 0.962,
+        "wrong": 3,
+        "lowerBound": 0.908,
         "proven": false
       }
     },
