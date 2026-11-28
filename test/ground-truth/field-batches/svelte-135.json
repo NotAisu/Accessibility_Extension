@@ -1,0 +1,732 @@
+[
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/lib/accordion/Accordion.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/lib/forms/button-toggle/ButtonToggle.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/lib/pagination/PaginationButton.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/lib/speed-dial/SpeedDialTrigger.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/lib/typography/list/List.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/utils/widgets/AppsMenu.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/builder/floating-label/+page.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/builder/utils/DynamicCodeBlockHighlight.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs-examples/components/drawer/Contact.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs-examples/components/modal/Placement.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs-examples/components/sidebar/OnClickHandler.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs-examples/components/table/Scrolling.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs-examples/extend/step-indicator/ClickableForm.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs-examples/forms/search-input/Location.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/docs/plugins/examples/wysiwyg/Mention.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/AlternativeSidebar.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/ChangelogMenu.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/Component.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/DiscountCountdown.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/SEO.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/StoreFooter.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/ThemeChange.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/homepage/Opensource.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/themegenerator/Dock.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/lib/mdsvex/layout-content.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/routes/(routes)/(marketing)/alternative/[library]/+page.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/routes/(routes)/blog/+layout.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/routes/(routes)/blog/tag/[tag]/+page.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/App.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/ContentSwitcher/ContentSwitcherSelectedId.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/FileUploader/FileUploaderDropContainerValidation.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/SearchMenu/CustomHighlight.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/Tabs/TabsOverflowIconOnly.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/UIShell/HeaderNavRailLarge.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "docs/src/pages/framed/VirtualList/VirtualListLoadMore.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "src/CodeSnippet/CodeSnippetSkeleton.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "src/DatePicker/DatePickerSkeleton.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "src/Grid/GridOverlay.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "src/ListBox/ListBoxMenu.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "src/RecursiveList/RecursiveList.svelte"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-svelte",
+    "commit": "1079a02813e5dd44ad12644d31a52917f7a55ff3",
+    "file": "src/Tabs/TabsSkeleton.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/accordion/src/Accordion.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/chips/src/Text.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/drawer/src/Scrim.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/menu/src/SelectionGroup.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/accordion/_PaperProps.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/banner/_General.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/card/_Complex.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/data-table/_Pagination.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/drawer/_Dismissible.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/list/_ThreeLine.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/ripple/_Unbounded.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/snackbar/_KitchenSvg.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/textfield/_Outlined.svelte"
+  },
+  {
+    "repo": "hperrin/svelte-material-ui",
+    "commit": "cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9",
+    "file": "packages/site/src/routes/demo/top-app-bar/iframe/fixed/+page.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/components/code-block.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/components/tables/custom-events-table.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/avatar/main/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/calendar/multipleMonths/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/combobox/shadow/tailwind/ComboBox.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/date-field/tut4/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/date-picker/main/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/date-range-field/nowLA/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/date-range-picker/minMax/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/dialog/nested/css/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/range-calendar/disabled/tailwind/index.svelte"
+  },
+  {
+    "repo": "melt-ui/melt-ui",
+    "commit": "84b582f2a4af5957c872e52691649c27334957a7",
+    "file": "src/docs/previews/select/multi/tailwind/index.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/api-ref/css-vars/css-vars-details-mobile.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/demos/alert-dialog-demo.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/demos/context-menu-demo-transition.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/demos/navigation-menu-no-viewport-demo.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/demos/scroll-area-demo-custom.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/demos/toggle-group-demo.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/examples/command/raycast/raycast-command.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "docs/src/lib/components/navigation/sidebar-nav-main-items.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "packages/bits-ui/src/lib/bits/calendar/components/calendar-month-select.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "packages/bits-ui/src/lib/bits/dialog/components/dialog-content.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "packages/bits-ui/src/lib/bits/navigation-menu/components/navigation-menu-content-impl.svelte"
+  },
+  {
+    "repo": "huntabyte/bits-ui",
+    "commit": "951affd85fee36889059c718c85c52037a69df21",
+    "file": "packages/bits-ui/src/lib/bits/select/components/select-content-static.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "cli/src/lib/components/CLIPageWrapper.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/shadcn/components/ui/calendar/calendar-year-select.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/shadcn/components/ui/input-group/input-group-addon.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/shadcn/components/ui/range-calendar/range-calendar-year-select.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/shadcn/components/ui/sidebar/sidebar-menu-sub-button.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/ComponentReference.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/accordion/Accordion.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/custom_echart/sandbox/EChartSandbox.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/echarts/ECharts.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/map/heatmap_layer/HeatmapLayer.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/series_charts/bar/Bar.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/stack/Stack.svelte"
+  },
+  {
+    "repo": "evidence-dev/evidence",
+    "commit": "4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238",
+    "file": "core/src/user-components/tags/table_filter/Histogram.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/docs/ViewSourceButton.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/Collapse.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/Drawer.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/Input.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/MonthList.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/ProgressCircle.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/Table.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/lib/components/ToggleGroup.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/routes/docs/components/BarStack/+page.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/routes/docs/components/DateRangeField/+page.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/routes/docs/components/Input/+page.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/routes/docs/components/Popover/+page.svelte"
+  },
+  {
+    "repo": "techniq/svelte-ux",
+    "commit": "7172294e25f587700608e44e6555f4a4b8879ea9",
+    "file": "packages/svelte-ux/src/routes/docs/components/Stack/+page.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "docs/src/components/Example.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/Buttons.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/lib/components/BaseDay.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/lib/components/InteractableEvent.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/plugins/day-grid/Event.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/plugins/day-grid/View.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/plugins/interaction/Resizer.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/plugins/list/View.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/plugins/resource-time-grid/View.svelte"
+  },
+  {
+    "repo": "vkurko/calendar",
+    "commit": "9ff85b4da99e73f8b91a54567069db0c448ab261",
+    "file": "packages/core/src/plugins/resource-timeline/Event.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/(no-layout)/pages/pricing/+page.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/(sidebar)/Footer.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/(sidebar)/Navbar.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/(sidebar)/crud/products/+page.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/(sidebar)/quickstart/+page.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/authentication/reset-password.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/authentication/sign-up.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/utils/JSONView.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/utils/dashboard/Insights.svelte"
+  },
+  {
+    "repo": "themesberg/flowbite-svelte",
+    "commit": "85f20a048ec51598e2be099bd57b5f555fe7a5b4",
+    "file": "src/routes/admin-dashboard/utils/dashboard/Transactions.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/BrowserSupport.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/Clipboard.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/ComponentPageTabs.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/LangChange.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/SkillProduct.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/StoreProduct.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/Testimonials.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/ThemePreviews.svelte"
+  },
+  {
+    "repo": "saadeghi/daisyui",
+    "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+    "file": "packages/docs/src/components/themegenerator/ContrastMeter.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/lib/components/IntersectionObserver.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/(authed)/apps/+page.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/(authed)/playground/[...id]/embed/+page.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/_home/Companies.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/_home/svelte-kit-logotype.svg.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/docs/RemovedPage.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/docs/element-directives/+page.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/packages/Category.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/tutorial/[...slug]/Loading.svelte"
+  },
+  {
+    "repo": "sveltejs/svelte.dev",
+    "commit": "22418bcefe1167b796747b592d4b946ebf1b0bd3",
+    "file": "apps/svelte.dev/src/routes/tutorial/[...slug]/filetree/ContextMenu.svelte"
+  }
+]

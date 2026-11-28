@@ -5285,6 +5285,1659 @@
           "present": false
         }
       ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/lib/forms/button-toggle/ButtonToggle.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/lib/forms/button-toggle/ButtonToggle.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Uses a native <button type=button> element for click interaction.. Close calls left unlabelled: 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/lib/pagination/PaginationButton.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/lib/pagination/PaginationButton.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Interactive elements are native anchor (with href) and button elements, both keyboard operable.. Close calls left unlabelled: 2.4.4 judged by one labeller only (unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/lib/speed-dial/SpeedDialTrigger.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/lib/speed-dial/SpeedDialTrigger.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Decorative inline <svg> has aria-hidden=\"true\" and a screen-reader text alternative is provided.; 4.1.2 passes: Both button variants include <span class=\"sr-only\">{name}</span> defaulting to Open actions menu (ACT 97a4e1).. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/utils/widgets/AppsMenu.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/utils/widgets/AppsMenu.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Uses native <a> elements and ToolbarButton with no pointer-only handlers (F54).; 2.4.4 passes: All MegaMenu <a> links have descriptive visible text from item.name (ACT c487ae).. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/builder/floating-label/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/builder/floating-label/+page.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive controls use Button, Radio, Toggle, FloatingLabelInput, and anchor elements without pointer-only handlers.; 2.4.4 passes: The anchor link has descriptive text (Community Guidelines) (ACT c487ae).; 4.1.2 passes: All interactive controls have visible accessible names and valid roles (ACT 97a4e1, e086e5, c487ae).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/builder/utils/DynamicCodeBlockHighlight.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/builder/utils/DynamicCodeBlockHighlight.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 fails at line 66: Functional copy icon SVG inside the Button has no text alternative (F65, G94).; 2.1.1 passes: All interactive controls are Button components or native button elements.; 4.1.2 fails at line 65: Icon-only copy Button has no accessible name (no aria-label, title, text, or SVG title) (F68, ACT 97a4e1).. Close calls left unlabelled: 4.1.3 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 66
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/docs-examples/components/drawer/Contact.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/docs-examples/components/drawer/Contact.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: All form inputs and textarea have programmatically associated Label elements matching their id attributes (ACT e086e5).; 2.1.1 passes: All interactive controls use Button, Input, Textarea, and A components without pointer-only handlers.; 2.4.4 passes: All links have clear, descriptive text content (ACT c487ae).; 4.1.2 passes: All buttons, links, and form fields have accessible names and valid roles (ACT 97a4e1, e086e5, c487ae)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/docs-examples/components/modal/Placement.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/docs-examples/components/modal/Placement.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All click handlers are on Button components with no mouse-only non-interactive HTML elements.; 4.1.2 passes: All Button components have visible text labels and the Modal has a title prop (ACT 97a4e1).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/docs-examples/components/sidebar/OnClickHandler.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/docs-examples/components/sidebar/OnClickHandler.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only handlers on static non-interactive HTML elements; onclick is passed to SidebarDropdownWrapper (F54).; 2.4.4 passes: All sidebar navigation items have clear, descriptive labels (ACT c487ae).; 4.1.2 passes: All SidebarItem, SidebarDropdownWrapper, and SidebarDropdownItem components receive explicit label props (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/docs-examples/extend/step-indicator/ClickableForm.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/docs-examples/extend/step-indicator/ClickableForm.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Every form Input has a programmatically associated Label with matching for/id attributes, and review data uses a semantic description list (ACT e086e5).; 2.1.1 passes: Form navigation uses native form submission and Button components with no mouse-only non-interactive handlers.; 4.1.2 passes: All form inputs are labelled and all buttons have visible text names (ACT 97a4e1, ACT e086e5).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/docs-examples/forms/search-input/Location.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/docs-examples/forms/search-input/Location.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: All img elements (lines 36, 48) have alt attributes backed by non-empty static country labels (ACT 23a2a8).. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/docs/plugins/examples/wysiwyg/Mention.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/docs/plugins/examples/wysiwyg/Mention.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Interactive controls use Button and editor components with no mouse-only handlers on non-interactive elements.; 4.1.2 passes: Both Button controls (lines 59, 60) have clear static accessible names (Get Content, Set Content) (ACT 97a4e1).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/AlternativeSidebar.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/AlternativeSidebar.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The banner img element has a non-empty alt attribute from bannerItems titles (ACT 23a2a8).; 2.1.1 passes: The only interactive element in static markup is a native anchor with href.; 2.4.4 passes: The anchor link contains descriptive image alt text, title, and description text (ACT c487ae).; 4.1.2 passes: Native anchor with href has a valid accessible name from its child content (ACT c487ae)..",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/ChangelogMenu.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/ChangelogMenu.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Inline SVGs are decorative icons paired with adjacent text labels; no img lacks alt (ACT 23a2a8).; 2.1.1 passes: Only native interactive elements (button and a[href]) are used, with no mouse-only handlers.; 2.4.4 passes: All links have clear, descriptive static accessible names (ACT c487ae).. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/Component.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/Component.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Heading and radio inputs have programmatic labels and semantic structure (ACT e086e5).; 2.1.1 passes: All interactive controls are native links and radio inputs operable via keyboard (ACT 0ssw9k).; 2.4.4 passes: The heading anchor link has an explicit aria-label describing its purpose (ACT c487ae).; 4.1.2 passes: The anchor link and all radio inputs have accessible names via aria-label and valid native roles (ACT 97a4e1, e086e5).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/DiscountCountdown.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/DiscountCountdown.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: The component contains no interactive controls or pointer-only event handlers.; 4.1.2 passes: No interactive controls or invalid ARIA attributes are present in the static markup.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 1.3.1 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/StoreFooter.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/StoreFooter.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 fails at line 37: Email input has only a placeholder and no programmatic label (<label>, aria-label, or aria-labelledby), F68.; 2.1.1 passes: All interactive controls are native links, inputs, and buttons operable via keyboard.; 2.4.4 passes: All anchor links have descriptive text content (ACT c487ae).; 4.1.2 fails at line 37: Email input lacks a programmatically determined accessible name via label or ARIA attributes, F68, ACT e086e5.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 37
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/ThemeChange.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/ThemeChange.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive controls are native buttons and links operable via keyboard.; 2.4.4 passes: The theme generator link has clear visible text content (ACT c487ae).; 4.1.2 passes: All native buttons and links have accessible names via aria-label or text content (ACT 97a4e1, c487ae).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/homepage/Opensource.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/homepage/Opensource.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The img element on line 66 has a descriptive alt attribute and the inline heart SVG on line 169 is decorative without an explicit image role (ACT 23a2a8, ACT 7d6734).; 2.1.1 passes: Interactive elements are native anchor elements with no mouse-only handlers.; 2.4.4 passes: All links have clear, descriptive link text (ACT c487ae).; 4.1.2 passes: All native links have accessible names and no invalid ARIA (ACT c487ae).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/themegenerator/Dock.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/themegenerator/Dock.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive controls are native buttons with onclick handlers, operable via keyboard.; 4.1.2 passes: All native button elements have visible text labels (Themes, Editor, Preview) as accessible names (ACT 97a4e1).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/lib/mdsvex/layout-content.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/lib/mdsvex/layout-content.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Uses semantic <h1> and <p> elements for title and description with no static structure violations (H42).; 2.1.1 passes: Delegated click listener targets native button[data-copy-code] elements, which activate via keyboard (F42).; 4.1.2 passes: No static native controls with missing accessible names or invalid ARIA attributes (ACT 97a4e1).. Close calls left unlabelled: 4.1.3 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/routes/(routes)/(marketing)/alternative/[library]/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/routes/(routes)/(marketing)/alternative/[library]/+page.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Page uses semantic sections and a valid h1/h2/h3 heading hierarchy.; 2.1.1 passes: Interactive elements are native links with no mouse-only handlers.; 2.4.4 passes: Links have descriptive text content (ACT c487ae).; 4.1.2 passes: Native links have accessible names and no invalid ARIA..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/routes/(routes)/blog/+layout.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/routes/(routes)/blog/+layout.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Inline SVG at line 37 is decorative alongside visible text; no img lacks alt (ACT 23a2a8).; 1.3.1 fails at line 27: Native email input has no programmatically associated label element, relying only on placeholder (H44, F68).; 2.1.1 passes: Form uses native input and button controls with no mouse-only event handlers.; 3.3.2 fails at line 27: Native email input lacks a persistent visible label, using only placeholder text that disappears on input (G131).; 4.1.2 fails at line 27: Native email input lacks a label, aria-label, aria-labelledby, or title without spread props (F68, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 27
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "3.3.2",
+          "line": 27
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/routes/(routes)/blog/tag/[tag]/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/routes/(routes)/blog/tag/[tag]/+page.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The <img> element provides an alt attribute bound to post.title (ACT 23a2a8).; 1.3.1 passes: Breadcrumbs use semantic <ul>/<li> markup and headings follow h1 to h2 hierarchy.; 2.4.4 passes: All <a> links have visible text content describing their destination (ACT c487ae).; 4.1.2 passes: Native <a> elements have href and text content with no invalid ARIA attributes.. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/docs/src/pages/framed/ContentSwitcher/ContentSwitcherSelectedId.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/docs/src/pages/framed/ContentSwitcher/ContentSwitcherSelectedId.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: All Checkbox components provide explicit labelText props.; 2.1.1 passes: Uses interactive Checkbox, Button, and ContentSwitcher/Switch components with no mouse-only handlers.; 4.1.2 passes: All Checkbox, Button, and Switch controls provide non-empty accessible names (ACT 97a4e1, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/docs/src/pages/framed/LocalStorage/LocalStorageObject.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: TextInput controls have labelText props and text uses semantic <code>, <strong>, and <pre> elements.; 2.1.1 passes: Interaction is handled via Button component with no mouse-only handlers on non-interactive elements.; 4.1.2 passes: All interactive controls (TextInput and Button) provide explicit accessible names (ACT 97a4e1, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/docs/src/pages/framed/TreeView/TreeViewFlatArray.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only event handlers in static markup (F54).; 4.1.2 passes: TreeView has an explicit labelText=\"Cloud Products\" and all tree nodes have non-empty text labels (ACT 97a4e1).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/docs/src/pages/framed/UIShell/HeaderNavRailLarge.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/docs/src/pages/framed/UIShell/HeaderNavRailLarge.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Uses semantic <h1> heading and structured Header, SideNav, and Content landmark components.; 2.4.1 passes: Provides <SkipToContent /> bypass link in the Header.; 2.4.4 passes: All HeaderNavItem, SideNavLink, and SideNavMenuItem links have descriptive text props (ACT c487ae).; 4.1.2 passes: All navigation links, menus, and header components have explicit text/name props (ACT 97a4e1).. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/src/CodeSnippet/CodeSnippetSkeleton.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/src/CodeSnippet/CodeSnippetSkeleton.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: No images, SVGs, or non-text content elements are present in the static markup.; 1.3.1 passes: Only presentational skeleton span/div elements; no unlabelled form controls or broken semantic structures.. Close calls left unlabelled: 2.1.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "1.3.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/src/DatePicker/DatePickerSkeleton.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/src/DatePicker/DatePickerSkeleton.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Presentational skeleton markup contains no non-text content missing text alternatives.; 4.1.2 passes: Contains only generic presentational <div> and <span> skeleton elements with no invalid ARIA or unlabelled native controls.. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes); 2.1.1 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/src/ListBox/ListBoxMenu.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/src/ListBox/ListBoxMenu.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No mouse-only activation handlers; only scroll and mouseleave events are forwarded.. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/src/RecursiveList/RecursiveList.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/src/RecursiveList/RecursiveList.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Renders semantic <li> items inside UnorderedList/OrderedList with nested lists properly contained within <li>.; 2.1.1 passes: Uses native <a> elements with href and no pointer-only handlers (F54).; 4.1.2 passes: Native <a> links always render non-empty text fallback {child.text || child.href} whenever child.href is truthy (ACT c487ae).. Close calls left unlabelled: 2.4.4 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-svelte/src/Tabs/TabsSkeleton.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/carbon-design-system/carbon-components-svelte/blob/1079a02813e5dd44ad12644d31a52917f7a55ff3/src/Tabs/TabsSkeleton.svelte (licence in carbon-design-system_carbon-components-svelte/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Uses valid <ul>/<li> list structure for skeleton tab placeholders.; 4.1.2 passes: No invalid ARIA attributes or unlabelled interactive controls in static markup.. Close calls left unlabelled: 2.1.1 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/chips/src/Text.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/chips/src/Text.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Keyboard focusability is managed via tabindex without mouse-only event handlers.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/banner/_General.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/banner/_General.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The <img> element at line 47 has a non-empty alt attribute (ACT 23a2a8).; 1.3.1 passes: Checkbox controls are paired with label snippets inside FormField components.; 4.1.2 passes: All Button and Checkbox controls have accessible labels and no invalid ARIA.. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/card/_Complex.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/card/_Complex.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Card headings use proper h2/h3 hierarchy with no structural or form-label failures.; 2.1.1 passes: Interactive handlers are on SMUI Button, IconButton, and PrimaryAction components rather than mouse-only non-interactive HTML elements.; 4.1.2 passes: All Button components have visible Label text and all IconButton components have aria-label and/or title attributes (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/data-table/_Pagination.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/data-table/_Pagination.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Interactive controls use SMUI Select and IconButton components with no mouse-only handlers on non-interactive elements.. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/drawer/_Dismissible.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/drawer/_Dismissible.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Uses semantic <main> landmark and structured List/Item components.; 2.1.1 passes: All onclick handlers are attached to interactive SMUI Button and Item components with href.; 4.1.2 passes: All interactive Button and List Item components have explicit visible text labels..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/ripple/_Unbounded.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/ripple/_Unbounded.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 4.1.2 passes: All span elements with role=\"button\" have tabindex=\"0\" and non-empty text content as their accessible name (ACT 97a4e1).. Close calls left unlabelled: 2.1.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/snackbar/_KitchenSvg.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/snackbar/_KitchenSvg.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Uses the SMUI Button component for the onclick action with no static mouse-only handlers on non-interactive elements.. Close calls left unlabelled: 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/textfield/_Outlined.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/textfield/_Outlined.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: All Textfield components have explicit label props and associated HelperText (F68, ACT e086e5).; 2.1.1 passes: No mouse-only handlers on non-interactive elements (F42).; 4.1.2 passes: All Textfield controls receive explicit label props and valid static markup (F68, ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "hperrin_svelte-material-ui/packages/site/src/routes/demo/top-app-bar/iframe/fixed/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/hperrin/svelte-material-ui/blob/cb8f9e3d4af5fbcf405a455ef7dea78dcba8b7e9/packages/site/src/routes/demo/top-app-bar/iframe/fixed/+page.svelte (licence in hperrin_svelte-material-ui/LICENSE, Apache-2.0). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The <img> element at line 24 has a non-empty alt attribute (ACT 23a2a8).. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/components/code-block.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/components/code-block.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: The copy control is a native button and preTabIndex adds tabindex=\"0\" to scrollable pre elements (ACT 0ssw9k).; 4.1.2 passes: The icon-only copy button provides an accessible name via aria-label=\"copy\" (ACT 97a4e1).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/components/tables/custom-events-table.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/components/tables/custom-events-table.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 fails at line 25, 26: Data table column headers Event and Value are marked up with <td> instead of <th> (F91, H51).; 2.1.1 passes: No mouse-only handlers on non-interactive elements in the static markup (F42).; 4.1.2 passes: No static interactive controls with missing accessible names or invalid ARIA attributes (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 25
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 26
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/avatar/main/tailwind/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/avatar/main/tailwind/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: All img elements have non-empty alt attributes (ACT 23a2a8).; 4.1.2 passes: No interactive controls or invalid ARIA attributes in static markup.. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/combobox/shadow/tailwind/ComboBox.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/combobox/shadow/tailwind/ComboBox.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only click handlers in static markup; uses native input and Melt keyboard actions.. Close calls left unlabelled: 1.3.1 judged by one labeller only (unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/date-field/tut4/tailwind/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/date-field/tut4/tailwind/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No static mouse-only handlers; keyboard behavior is attached by use:melt actions.. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/date-picker/main/tailwind/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/date-picker/main/tailwind/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Interactive controls use native buttons and Melt UI actions without pointer-only handlers.. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/date-range-field/nowLA/tailwind/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/date-range-field/nowLA/tailwind/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No static mouse-only event handlers are present; keyboard interaction is wired via use:melt actions.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/date-range-picker/minMax/tailwind/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/date-range-picker/minMax/tailwind/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Native buttons and Melt UI actions provide keyboard interaction with no mouse-only HTML handlers.. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/dialog/nested/css/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/dialog/nested/css/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive triggers and actions are native button elements.. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "melt-ui_melt-ui/src/docs/previews/select/multi/tailwind/index.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/melt-ui/melt-ui/blob/84b582f2a4af5957c872e52691649c27334957a7/src/docs/previews/select/multi/tailwind/index.svelte (licence in melt-ui_melt-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Uses native button trigger and Melt UI actions for keyboard navigation, with no static mouse-only handlers.; 2.5.3 fails at line 28: Button has aria-label=Food which does not contain its visible text (Select a flavor / selected flavor) or visible label (Favorite Flavor) (F96, ACT 2ee8b8).; 4.1.2 passes: Native button has an accessible name (ACT 97a4e1) and no invalid static ARIA attributes are present.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 1.3.1 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.5.3",
+          "line": 28
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/api-ref/css-vars/css-vars-details-mobile.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/api-ref/css-vars/css-vars-details-mobile.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The Info icon inside Popover.Trigger is paired with sr-only text; no unlabelled images.; 4.1.2 passes: Popover.Trigger has an accessible name via sr-only span (ACT 97a4e1) and aria-hidden=true on line 53 contains no focusable elements (ACT 6cfa84).. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes); 2.4.7 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/demos/alert-dialog-demo.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/demos/alert-dialog-demo.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Uses structured AlertDialog.Title and AlertDialog.Description components with no unlabelled controls.; 2.1.1 passes: Uses semantic AlertDialog interactive primitives with no pointer-only handlers (F54).; 4.1.2 passes: All AlertDialog controls (Trigger, Cancel, Action) and Title/Description have clear text content (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/demos/context-menu-demo-transition.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/demos/context-menu-demo-transition.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: All icon components are decorative alongside visible text labels; no img lacks alt.; 4.1.2 passes: All context menu trigger and item controls have static visible text labels and spread ARIA props from bits-ui; no invalid static ARIA.. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/demos/navigation-menu-no-viewport-demo.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/demos/navigation-menu-no-viewport-demo.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Decorative CaretDown icons are hidden with aria-hidden=true (ACT 6cfa84).; 2.4.4 passes: All NavigationMenu.Link elements contain descriptive link text (ACT c487ae).; 4.1.2 passes: All NavigationMenu.Trigger and NavigationMenu.Link controls have visible text labels and valid ARIA.. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes); 2.1.1 judged by one labeller only (passes); 2.4.7 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/demos/toggle-group-demo.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/demos/toggle-group-demo.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 4.1.2 passes: All icon-only ToggleGroup.Item controls provide descriptive aria-label accessible names (ACT 97a4e1).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/examples/command/raycast/raycast-command.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/examples/command/raycast/raycast-command.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Uses native <button> and bits-ui Command primitives with no mouse-only handlers on static elements (F42).. Close calls left unlabelled: 1.1.1 judged by one labeller only (unsure); 1.3.1 judged by one labeller only (unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/docs/src/lib/components/navigation/sidebar-nav-main-items.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/docs/src/lib/components/navigation/sidebar-nav-main-items.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Navigation items use native <a> elements with href attributes and visible focus styles (F42).. Close calls left unlabelled: 1.4.3 judged by one labeller only (passes); 2.4.4 unsure (passes / unsure); 2.4.7 judged by one labeller only (passes); 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/packages/bits-ui/src/lib/bits/calendar/components/calendar-month-select.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/packages/bits-ui/src/lib/bits/calendar/components/calendar-month-select.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Native <select> and <option> elements provide proper programmatic relationships (F68).; 2.1.1 passes: Native <select> is keyboard operable with no mouse-only handlers (ACT 0ssw9k).; 4.1.2 passes: Native <select> has a default aria-label=Select a month via mergedProps and labelled <option> items (ACT e086e5)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "huntabyte_bits-ui/packages/bits-ui/src/lib/bits/select/components/select-content-static.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/huntabyte/bits-ui/blob/951affd85fee36889059c718c85c52037a69df21/packages/bits-ui/src/lib/bits/select/components/select-content-static.svelte (licence in huntabyte_bits-ui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only or non-keyboard-operable event handlers in static markup (F54).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/shadcn/components/ui/calendar/calendar-year-select.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/shadcn/components/ui/calendar/calendar-year-select.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Decorative ChevronDownIcon is hidden from assistive technology inside an aria-hidden=\"true\" container.; 2.1.1 passes: Uses a native <select> element, which is natively keyboard operable.. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/shadcn/components/ui/input-group/input-group-addon.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/shadcn/components/ui/input-group/input-group-addon.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: The onclick handler on the group container only forwards focus to the sibling <input>, which keyboard users already reach via Tab; no functionality is mouse-only.; 4.1.2 passes: Uses valid WAI-ARIA role=\"group\" (ACT 674b10) with no unlabelled interactive controls in static markup..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/shadcn/components/ui/range-calendar/range-calendar-year-select.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/shadcn/components/ui/range-calendar/range-calendar-year-select.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Decorative ChevronDownIcon is hidden inside an aria-hidden=true span (H67, ACT e88ece).; 2.1.1 passes: Uses a native <select> element with no mouse-only handlers on non-interactive elements (ACT 0ssw9k).. Close calls left unlabelled: 1.3.1 judged by one labeller only (unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/shadcn/components/ui/sidebar/sidebar-menu-sub-button.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/shadcn/components/ui/sidebar/sidebar-menu-sub-button.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No mouse-only event handlers on non-interactive elements; uses a native <a> element (F42).. Close calls left unlabelled: 2.4.4 unsure (unsure / unsure); 2.4.7 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/user-components/ComponentReference.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/user-components/ComponentReference.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive controls are native input, anchor, and button elements.. Close calls left unlabelled: 1.3.1 unsure (unsure / fails); 2.4.4 judged by one labeller only (passes); 3.3.2 judged by one labeller only (fails); 4.1.2 at line 109, 140, 197 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/user-components/tags/accordion/Accordion.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/user-components/tags/accordion/Accordion.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: No static form, table, or heading semantic violations in the component markup (H42).; 2.1.1 passes: Delegates interaction to Accordion.Trigger components with no mouse-only handlers on static elements (F42).. Close calls left unlabelled: 1.1.1 judged by one labeller only (unsure); 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/user-components/tags/echarts/ECharts.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/user-components/tags/echarts/ECharts.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: No static structural, form-label, heading, or table violations in the wrapper markup.; 2.1.1 passes: No pointer-only or non-keyboard-operable event handlers in static markup (F54).. Close calls left unlabelled: 1.1.1 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "evidence-dev_evidence/core/src/user-components/tags/table_filter/Histogram.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/evidence-dev/evidence/blob/4ce6686aebae9f54d630f0df5d6f6fa2fe8b9238/core/src/user-components/tags/table_filter/Histogram.svelte (licence in evidence-dev_evidence/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Visual histogram bars provide screen-reader text alternatives via sr-only spans.; 2.1.1 passes: Only interactive control is a native details/summary disclosure, which is keyboard operable.; 4.1.2 passes: Native details/summary element has valid role and accessible name Debug Info (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/lib/components/Collapse.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/lib/components/Collapse.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: The disclosure trigger is a native <button type=button> with an on:click handler.; 2.4.7 fails at line 65: The native <button> removes its focus outline with hardcoded focus:outline-none and provides no replacement focus indicator (F78).. Close calls left unlabelled: 4.1.2 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.7",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/lib/components/Drawer.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/lib/components/Drawer.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported line 76 svelte/a11y_interactive_supports_focus. Labels agreed by two independent labellers: 2.1.1 passes: The dialog container handles Escape via on:keydown and delegates focus management to use:focusMove; on:mouseup only stops propagation, so no functionality is mouse-only (ACT 0ssw9k)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/lib/components/ProgressCircle.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/lib/components/ProgressCircle.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only or non-keyboard-operable event handlers in static markup (F54).. Close calls left unlabelled: 1.1.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/lib/components/Table.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/lib/components/Table.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Uses semantic <table>, <thead>, <tbody>, <tr>, <th>, and <td> markup for tabular data.; 2.1.1 fails at line 114, 139: Non-interactive <th> and <td> elements attach on:click handlers without keyboard event equivalents or focusable controls (F54).. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 114
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 139
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/lib/components/ToggleGroup.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/lib/components/ToggleGroup.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only or non-keyboard-operable event handlers in static markup (F54).. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/routes/docs/components/BarStack/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/routes/docs/components/BarStack/+page.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Page uses a clear, sequential h1 and h2 heading hierarchy.; 2.1.1 passes: The interactive control uses a Button component without pointer-only event handlers on non-interactive elements.; 4.1.2 passes: The Button component has a visible accessible name (Randomize) and no invalid ARIA attributes are present (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/routes/docs/components/DateRangeField/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/routes/docs/components/DateRangeField/+page.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Clean semantic heading hierarchy (h1 followed by h2 elements) with no malformed static markup.; 2.4.6 passes: All h1 and h2 headings are non-empty and descriptive (G130).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 2.1.1 judged by one labeller only (passes); 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.6",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/routes/docs/components/Input/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/routes/docs/components/Input/+page.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 fails at line 104: Native input has only a visual sibling span and no programmatically associated label element, F68, ACT e086e5.; 2.1.1 passes: Native input is keyboard operable and no non-interactive HTML elements have mouse-only handlers.; 4.1.2 fails at line 104: Native input lacks an accessible name (no label, aria-label, aria-labelledby, or title), F68, ACT e086e5..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 104
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 104
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/routes/docs/components/Popover/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/routes/docs/components/Popover/+page.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Headings follow a valid h1/h2/h3 hierarchy with no structural or form-label violations.; 2.1.1 passes: No mouse-only handlers are attached to non-interactive HTML elements (ACT 0ssw9k).; 4.1.2 passes: All Button components have visible text content providing an accessible name (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "techniq_svelte-ux/packages/svelte-ux/src/routes/docs/components/Stack/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/techniq/svelte-ux/blob/7172294e25f587700608e44e6555f4a4b8879ea9/packages/svelte-ux/src/routes/docs/components/Stack/+page.svelte (licence in techniq_svelte-ux/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Headings follow a logical h1-to-h2 hierarchy and there are no unlabelled native form controls or broken structural elements.; 2.1.1 passes: No non-interactive HTML elements have mouse-only event handlers (ACT 0ssw9k).. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vkurko_calendar/docs/src/components/Example.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/vkurko/calendar/blob/9ff85b4da99e73f8b91a54567069db0c448ab261/docs/src/components/Example.svelte (licence in vkurko_calendar/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive controls in static markup are native button elements with no mouse-only handlers (ACT 0ssw9k).; 4.1.3 passes: The dynamic callback/action log container uses aria-live=\"polite\" (G199).. Close calls left unlabelled: 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.3",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vkurko_calendar/packages/core/src/Buttons.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/vkurko/calendar/blob/9ff85b4da99e73f8b91a54567069db0c448ab261/packages/core/src/Buttons.svelte (licence in vkurko_calendar/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All interactive controls are native button elements operable via keyboard.; 4.1.2 passes: All native button elements receive accessible names via aria-label, text interpolation, or runtime content attachment (ACT 97a4e1).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vkurko_calendar/packages/core/src/plugins/day-grid/View.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/vkurko/calendar/blob/9ff85b4da99e73f8b91a54567069db0c448ab261/packages/core/src/plugins/day-grid/View.svelte (licence in vkurko_calendar/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No mouse-only event handlers or non-keyboard interactive elements are defined in static markup.. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vkurko_calendar/packages/core/src/plugins/interaction/Resizer.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/vkurko/calendar/blob/9ff85b4da99e73f8b91a54567069db0c448ab261/packages/core/src/plugins/interaction/Resizer.svelte (licence in vkurko_calendar/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 fails at line 33, 38: Interactive resize handles are static <div> elements with only onpointerdown handlers and no keyboard focusability or keyboard event handlers (F54, F42).; 4.1.2 fails at line 33, 38: Interactive resize handle <div> elements lack semantic role, accessible name, and state/value attributes (F59, F68)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 33
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 38
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 33
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "vkurko_calendar/packages/core/src/plugins/list/View.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/vkurko/calendar/blob/9ff85b4da99e73f8b91a54567069db0c448ab261/packages/core/src/plugins/list/View.svelte (licence in vkurko_calendar/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: No static form, table, or heading relationship failures in the markup (H42).; 2.1.1 fails at line 43: Clickable <div> has a mouse-only onclick handler with no keyboard event handler or tabindex (F54, F42).; 4.1.2 fails at line 43: Interactive <div> with onclick lacks a semantic ARIA role and accessible name (F59, ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 43
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "file": "vkurko_calendar/packages/core/src/plugins/resource-time-grid/View.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/vkurko/calendar/blob/9ff85b4da99e73f8b91a54567069db0c448ab261/packages/core/src/plugins/resource-time-grid/View.svelte (licence in vkurko_calendar/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: No pointer-only or non-keyboard-operable event handlers in static markup (F54).. Close calls left unlabelled: 1.3.1 unsure (unsure / passes); 4.1.2 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/(no-layout)/pages/pricing/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/(no-layout)/pages/pricing/+page.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: The logo img element has an explicit alt attribute (ACT 23a2a8).; 2.1.1 passes: All interactive controls use native/component links, buttons, and toggles without pointer-only handlers.. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/(sidebar)/Footer.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/(sidebar)/Footer.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Footer links are semantically grouped in a <ul>/<li> list inside a footer landmark (H48).; 2.1.1 passes: All interactive elements are native <a> elements with href attributes (F42).. Close calls left unlabelled: 2.4.4 unsure (fails / unsure); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/(sidebar)/Navbar.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/(sidebar)/Navbar.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Logo img element has non-empty alt=\"Flowbite Logo\" (ACT 23a2a8).; 2.4.4 passes: All navigation links have descriptive text labels (ACT c487ae).. Close calls left unlabelled: 2.1.1 judged by one labeller only (passes); 2.4.7 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/(sidebar)/crud/products/+page.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/(sidebar)/crud/products/+page.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: All static click handlers are attached to Button components rather than non-interactive HTML elements.. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/authentication/reset-password.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/authentication/reset-password.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: All form inputs are explicitly paired with Label components via matching for/id attributes (H44, ACT e086e5).; 4.1.2 passes: Each Input has a programmatic label via matching Label for/id attributes (ACT e086e5).. Close calls left unlabelled: 2.4.7 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/authentication/sign-up.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/authentication/sign-up.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: All three Input controls are wrapped in Label components with descriptive visible text (H44).; 4.1.2 passes: All form inputs are associated with Label components and SignUp receives explicit title and btnTitle props.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 2.1.1 judged by one labeller only (passes); 2.4.7 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/utils/JSONView.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/utils/JSONView.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Interactive elements are native button and anchor elements operable via keyboard.; 2.4.4 passes: Anchor link has descriptive text content (ACT c487ae).; 4.1.2 fails at line 37, 41: Interactive <a> link is nested inside a <button> (presentational children hide the link role, ACT 307n5z), and the disclosure toggle button does not expose its expanded state via aria-expanded (F79)..",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 37
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/utils/dashboard/Insights.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/utils/dashboard/Insights.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Content uses semantic headings, paragraphs, and unordered lists properly.; 2.1.1 passes: All interactive elements are native links or button components with no pointer-only handlers.; 2.4.4 passes: The anchor link has visible text content describing its purpose (ACT c487ae).; 4.1.2 passes: The link and Button component have visible accessible names and valid ARIA roles (ACT c487ae, 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "themesberg_flowbite-svelte/src/routes/admin-dashboard/utils/dashboard/Transactions.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/themesberg/flowbite-svelte/blob/85f20a048ec51598e2be099bd57b5f555fe7a5b4/src/routes/admin-dashboard/utils/dashboard/Transactions.svelte (licence in themesberg_flowbite-svelte/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.3.1 passes: Data table uses TableHead and TableHeadCell for column headers, and Checkbox items have visible text labels.; 2.1.1 passes: Uses native a[href] and interactive UI components with no mouse-only handlers on non-interactive elements.; 2.4.4 passes: Link at line 87 has clear, descriptive static text (Transactions report) (ACT c487ae).. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/BrowserSupport.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/BrowserSupport.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 fails at line 38: Informative browser icon SVGs injected via @html have no text alternative (no title, aria-label, or adjacent text); data-tip is not a programmatic text alternative (G94, F65).; 4.1.2 passes: No interactive UI controls or invalid ARIA attributes are present in the static markup.. Close calls left unlabelled: 1.4.1 judged by one labeller only (unsure); 2.1.1 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 38
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/Clipboard.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/Clipboard.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Inline icon <svg> elements are inside a button labelled with aria-label=Copy to clipboard and do not declare role=img (ACT 7d6734).; 2.1.1 passes: Uses a native <button> element for the onclick handler.; 4.1.2 passes: Native <button> has an accessible name via aria-label=Copy to clipboard (ACT 97a4e1)..",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/ComponentPageTabs.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/ComponentPageTabs.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Inline SVGs are decorative alongside visible link text and carry no role=\"img\" (ACT 7d6734).; 2.4.4 passes: Each link has clear descriptive text (Examples, Design spec, Accessibility) (ACT c487ae).; 4.1.2 passes: Native <nav> and <a href> elements expose valid roles and non-empty accessible names (ACT c487ae).. Close calls left unlabelled: 1.3.1 judged by one labeller only (unsure); 2.1.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/LangChange.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/LangChange.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Decorative SVGs inside the labelled language button have no img role and the button supplies aria-label=\"Language\" (ACT 7d6734).; 2.1.1 passes: Trigger and option controls are native button elements using the native popover API.. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes); 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/SkillProduct.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/SkillProduct.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: The interactive card is a native anchor element with href and no pointer-only handlers.; 2.4.4 passes: The anchor link contains product title and usecase text describing its destination (ACT c487ae).; 4.1.2 passes: The native anchor element has a valid href and text content with no invalid ARIA attributes (ACT c487ae).. Close calls left unlabelled: 1.1.1 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/StoreProduct.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/StoreProduct.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Images have alt attributes bound to product.title and inline SVGs are decorative without explicit image roles (ACT 23a2a8, ACT 7d6734).; 2.1.1 passes: Interaction uses a native anchor element with no mouse-only handlers.; 2.4.4 passes: The anchor contains product title and descriptive text (ACT c487ae).; 4.1.2 passes: Native anchor has an accessible name from contained text and uses no invalid ARIA (ACT c487ae).. Close calls left unlabelled: 1.3.1 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "2.4.4",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/Testimonials.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/Testimonials.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 passes: Only native a[href] interactive elements are present, with no mouse-only event handlers.. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 2.4.4 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/ThemePreviews.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/ThemePreviews.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: No images or non-text content requiring text alternatives in static markup.. Close calls left unlabelled: 2.1.1 unsure (unsure / unsure); 4.1.2 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "saadeghi_daisyui/packages/docs/src/components/themegenerator/ContrastMeter.svelte",
+      "languageId": "svelte",
+      "note": "https://github.com/saadeghi/daisyui/blob/42c76795161d81b723988e5b7848c07697abbce0/packages/docs/src/components/themegenerator/ContrastMeter.svelte (licence in saadeghi_daisyui/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 1.1.1 passes: Inline decorative <svg> icons accompany visible text labels and do not declare role=img (ACT 7d6734).. Close calls left unlabelled: 2.1.1 judged by one labeller only (unsure); 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "present": false
+        }
+      ]
     }
   ]
 }
