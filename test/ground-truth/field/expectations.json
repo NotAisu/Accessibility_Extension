@@ -5285,6 +5285,1477 @@
           "present": false
         }
       ]
+    },
+    {
+      "file": "vuejs_vitepress/src/client/theme-default/components/VPLocalNavOutlineDropdown.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/vitepress/blob/40b2e090772ac11eac358d25ec92ee435fc2adbd/src/client/theme-default/components/VPLocalNavOutlineDropdown.vue (licence in vuejs_vitepress/LICENSE, MIT). The Check reported line 95 vuejs-accessibility/click-events-have-key-events, line 95 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: the click on the items container is delegation only; the contained top link and outline links are anchors, which are keyboard operable, and Escape closes the dropdown; 4.1.2 passes: the items div is a container, not a control; the buttons and links inside it have text names and the toggle button has aria-expanded and aria-controls.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vuejs_vitepress/src/client/theme-default/components/VPSidebarItem.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/vitepress/blob/40b2e090772ac11eac358d25ec92ee435fc2adbd/src/client/theme-default/components/VPSidebarItem.vue (licence in vuejs_vitepress/LICENSE, MIT). The Check reported line 55 vuejs-accessibility/click-events-have-key-events, line 55 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: the item click only toggles a collapsible section, and a collapsible section renders the caret button with aria-label and @click.stop, which is keyboard operable; links are anchors; 4.1.2 passes: the div.item is a plain container with no role; the text is its content, and the caret button has aria-label and aria-expanded.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "youzan_vant/packages/vant/src/skeleton/demo/index.vue",
+      "languageId": "vue",
+      "note": "https://github.com/youzan/vant/blob/7cc499279866e74b117593abf612567d5a2eb28d/packages/vant/src/skeleton/demo/index.vue (licence in youzan_vant/LICENSE, MIT). The Check reported line 42 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 42: logo img has no alt attribute, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "file": "youzan_vant/packages/vant/src/submit-bar/demo/index.vue",
+      "languageId": "vue",
+      "note": "https://github.com/youzan/vant/blob/7cc499279866e74b117593abf612567d5a2eb28d/packages/vant/src/submit-bar/demo/index.vue (licence in youzan_vant/LICENSE, MIT). The Check reported line 69 vuejs-accessibility/click-events-have-key-events, line 69 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 69: span with click handler is not focusable and has no key handler, so the edit-address action is mouse-only, F54; 4.1.2 fails at line 69: clickable span has no role and no state, so the control is not exposed as an action, H91.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 69
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "youzan_vant/packages/vant/src/swipe/demo/index.vue",
+      "languageId": "vue",
+      "note": "https://github.com/youzan/vant/blob/7cc499279866e74b117593abf612567d5a2eb28d/packages/vant/src/swipe/demo/index.vue (licence in youzan_vant/LICENSE, MIT). The Check reported line 49 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 49: img for each slide has no alt attribute, F65; slide image content is not described.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/docs/.vitepress/theme/components/Demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/docs/.vitepress/theme/components/Demo.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 129 vuejs-accessibility/click-events-have-key-events, line 129 vuejs-accessibility/no-static-element-interactions, line 159 vuejs-accessibility/click-events-have-key-events, line 159 vuejs-accessibility/no-static-element-interactions, line 162 vuejs-accessibility/click-events-have-key-events, line 162 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 129, 159, 162: click-only divs with no tabindex and no key handler, so keyboard users cannot activate replay or the page chevrons, SCR35; 4.1.2 fails at line 129, 159, 162: clickable divs have no role, so the control's role and state are not exposed, F15.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 129
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 159
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 162
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 129
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 159
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 162
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/docs/.vitepress/theme/components/ThemeInfo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/docs/.vitepress/theme/components/ThemeInfo.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 23 vuejs-accessibility/anchor-has-content, line 30 vuejs-accessibility/alt-text, line 59 vuejs-accessibility/anchor-has-content, line 67 vuejs-accessibility/anchor-has-content. Labels agreed by two independent labellers: 1.1.1 fails at line 30: preview img inside the link has no alt attribute, so the image has no text alternative, F65; 2.4.4 fails at line 23, 59, 67: links have no text, aria-label or title, so their purpose cannot be determined from the link, ACT c487ae; 4.1.2 fails at line 23, 59, 67: links whose only content is an image without alt or an icon have no accessible name, F89, ACT c487ae.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 30
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 23
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 59
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 67
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 23
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 59
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/packages/client/internals/DrawingControls.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/packages/client/internals/DrawingControls.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 106 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 4.1.2 fails at line 106: range input has no label, aria-label or title, so it has no accessible name, F68, ACT e086e5. Close calls left unlabelled: 1.3.1 unsure (unsure / fails).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/packages/client/internals/FormCheckbox.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/packages/client/internals/FormCheckbox.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 14 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 4.1.2 fails at line 14: checkbox has no label, aria-label or title in this component, so it has no accessible name in isolation, F68, ACT e086e5. Close calls left unlabelled: 1.3.1 unsure (unsure / unsure).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/packages/client/internals/NavControls.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/packages/client/internals/NavControls.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 61 vuejs-accessibility/mouse-events-have-key-events, line 61 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: mouseleave on the bar only blurs the active element, and every action is a keyboard-operable IconButton or native control; 4.1.2 passes: the bar div has no role and no interactive behaviour of its own, so it exposes nothing that needs a name or state.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/packages/client/internals/QuickOverview.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/packages/client/internals/QuickOverview.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 119 vuejs-accessibility/click-events-have-key-events, line 119 vuejs-accessibility/no-static-element-interactions, line 133 vuejs-accessibility/click-events-have-key-events, line 133 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 fails at line 133: clickable card div has no role, so the control's role and name are not exposed, F15. Close calls left unlabelled: 2.1.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/packages/client/internals/SlideContainer.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/packages/client/internals/SlideContainer.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 121 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 121: snapshot img of the slide has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 121
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useActiveElement/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useActiveElement/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 22 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 4.1.2 passes: each input has a name from its placeholder fallback, so it is not unnamed. Close calls left unlabelled: 1.3.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useClipboard/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useClipboard/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 21 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 21: text input has no label, and the visible text is absent, H44; 4.1.2 fails at line 21: text input has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 21
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 21
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useDebouncedRefHistory/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useDebouncedRefHistory/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 34 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 34: span Delay (in ms): is not associated with the number input, H44; 4.1.2 fails at line 34: number input has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 34
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useFocusWithin/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useFocusWithin/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 16 vuejs-accessibility/form-control-has-label, line 17 vuejs-accessibility/form-control-has-label, line 18 vuejs-accessibility/form-control-has-label, line 19 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 4.1.2 passes: each input is named from its placeholder fallback. Close calls left unlabelled: 1.3.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useShare/demo.client.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useShare/demo.client.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 21 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 4.1.2 passes: the input is named from its placeholder fallback, and the button has text content. Close calls left unlabelled: 1.3.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useStepper/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useStepper/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 61 vuejs-accessibility/form-control-has-label, line 63 vuejs-accessibility/form-control-has-label, line 67 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 61, 63, 67: spans First name, Last name and the billing field have no programmatic association with their inputs, H44; 4.1.2 fails at line 61, 63, 67: inputs have no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 61
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 63
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 67
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 61
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 63
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useTimeAgoIntl/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useTimeAgoIntl/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 16 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 16: range input has no label and the surrounding text is not associated, H44; 4.1.2 fails at line 16: range input has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 16
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/integrations/useChangeCase/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/integrations/useChangeCase/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 20 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 20: text input has no label or placeholder, and no visible label, H44; 4.1.2 fails at line 20: text input has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 20
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/integrations/useFocusTrap/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/integrations/useFocusTrap/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 14 vuejs-accessibility/form-control-has-label, line 27 vuejs-accessibility/form-control-has-label, line 28 vuejs-accessibility/form-control-has-label, line 29 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 4.1.2 passes: each input is named from its placeholder fallback. Close calls left unlabelled: 1.3.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "elk-zone_elk/app/components/common/CommonInputImage.vue",
+      "languageId": "vue",
+      "note": "https://github.com/elk-zone/elk/blob/ff32c55e5f1fcbca45398610458ee394a0563ad2/app/components/common/CommonInputImage.vue (licence in elk-zone_elk/LICENSE, MIT). The Check reported line 75 vuejs-accessibility/label-has-for, line 83 vuejs-accessibility/alt-text, line 75 vuejs-accessibility/click-events-have-key-events, line 75 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 1.1.1 fails at line 83: img with no alt attribute, F65 (it is the only content of the picker, so its state is not conveyed in text either); 1.3.1 passes: the label wraps no form control, so there is no label-association failure (F68 needs a control); the problem is the click-only action, not the programmatic relationship; 2.1.1 fails at line 75: click handler on a label with no focusable element inside (no input or button), so the file picker cannot be opened from the keyboard, SCR35; 4.1.2 fails at line 75: clickable label with no role, and its only content is an img with no alt, so the control has no name or role for assistive tech.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 83
+        },
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 75
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 75
+        }
+      ]
+    },
+    {
+      "file": "elk-zone_elk/app/components/common/CommonRadio.vue",
+      "languageId": "vue",
+      "note": "https://github.com/elk-zone/elk/blob/ff32c55e5f1fcbca45398610458ee394a0563ad2/app/components/common/CommonRadio.vue (licence in elk-zone_elk/LICENSE, MIT). The Check reported line 11 vuejs-accessibility/click-events-have-key-events, line 11 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: the native radio input inside the label is focusable and operable by arrow keys and v-model; the label's click handler only mirrors that. Close calls left unlabelled: 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "elk-zone_elk/app/components/status/StatusPreviewGitHub.vue",
+      "languageId": "vue",
+      "note": "https://github.com/elk-zone/elk/blob/ff32c55e5f1fcbca45398610458ee394a0563ad2/app/components/status/StatusPreviewGitHub.vue (licence in elk-zone_elk/LICENSE, MIT). The Check reported line 120 vuejs-accessibility/alt-text, line 127 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 120, 127: img with no alt attribute: at 120 it is the only content of a link, so the link has no name (F65, F89); at 127 it is an author avatar next to the @user text, so it is decorative and needs alt=\"\" (F65).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 120
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 127
+        }
+      ]
+    },
+    {
+      "file": "vbenjs_vue-vben-admin/packages/@core/ui-kit/tabs-ui/src/components/widgets/tool-screen.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vbenjs/vue-vben-admin/blob/bf512713dbfa6f7890f0144242d8126bf37c2537/packages/@core/ui-kit/tabs-ui/src/components/widgets/tool-screen.vue (licence in vbenjs_vue-vben-admin/LICENSE, MIT). The Check reported line 12 vuejs-accessibility/click-events-have-key-events, line 12 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 12: div with @click is not focusable and has no key handler, so the fullscreen toggle is mouse-only, G90 / F54; 4.1.2 fails at line 12: clickable div has no role and no accessible name, F68.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 12
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "vbenjs_vue-vben-admin/packages/effects/layouts/src/widgets/lock-screen/lock-screen-modal.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vbenjs/vue-vben-admin/blob/bf512713dbfa6f7890f0144242d8126bf37c2537/packages/effects/layouts/src/widgets/lock-screen/lock-screen-modal.vue (licence in vbenjs_vue-vben-admin/LICENSE, MIT). The Check reported line 88 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: the div at line 88 is a layout container; its Enter key handler only submits the form, and the button at line 104 gives the action a name and role.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vbenjs_vue-vben-admin/packages/effects/layouts/src/widgets/preferences/blocks/switch-item.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vbenjs/vue-vben-admin/blob/bf512713dbfa6f7890f0144242d8126bf37c2537/packages/effects/layouts/src/widgets/preferences/blocks/switch-item.vue (licence in vbenjs_vue-vben-admin/LICENSE, MIT). The Check reported line 27 vuejs-accessibility/click-events-have-key-events, line 27 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: the row click only mirrors the Switch at line 53, which is a native button and keyboard operable, so no function depends on the row click. Close calls left unlabelled: 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "buefy_buefy/packages/docs/src/components/home/HomeHero.vue",
+      "languageId": "vue",
+      "note": "https://github.com/buefy/buefy/blob/e556610a042ff74dfda22538d4867db6b520dcf6/packages/docs/src/components/home/HomeHero.vue (licence in buefy_buefy/LICENSE, MIT). The Check reported line 37 vuejs-accessibility/iframe-has-title, line 44 vuejs-accessibility/iframe-has-title. Labels agreed by two independent labellers: 4.1.2 fails at line 37, 44: iframe with no title attribute, so the embedded frame has no accessible name, H64 (title on iframe), ACT iframe-has-title.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 37
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "file": "vuejs_devtools/docs/.vitepress/components/HomeContributors.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/devtools/blob/348b2da932ffc0b771b307e777578a42709176f5/docs/.vitepress/components/HomeContributors.vue (licence in vuejs_devtools/LICENSE, MIT). The Check reported line 6 vuejs-accessibility/anchor-has-content, line 7 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 7: img inside the link has no alt attribute, F65, ACT 23a2a8; 2.4.4 fails at line 6: link whose only content is an image without alt has no text, so its purpose is not given, H30; 4.1.2 fails at line 6: anchor has no accessible name because its image has no alt, H30. Close calls left unlabelled: 2.4.4 at line 7 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 7
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 6
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "vuejs_devtools/docs/.vitepress/components/HomeSponsors.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/devtools/blob/348b2da932ffc0b771b307e777578a42709176f5/docs/.vitepress/components/HomeSponsors.vue (licence in vuejs_devtools/LICENSE, MIT). The Check reported line 6 vuejs-accessibility/anchor-has-content, line 7 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 7: img inside the link has no alt attribute, F65, ACT 23a2a8; 2.4.4 fails at line 6: link whose only content is an image without alt has no text, so its purpose is not given, H30; 4.1.2 fails at line 6: anchor has no accessible name because its image has no alt, H30. Close calls left unlabelled: 2.4.4 at line 7 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 7
+        },
+        {
+          "criterion": "2.4.4",
+          "line": 6
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "vuejs_devtools/packages/client/src/components/common/CommandPalette.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/devtools/blob/348b2da932ffc0b771b307e777578a42709176f5/packages/client/src/components/common/CommandPalette.vue (licence in vuejs_devtools/LICENSE, MIT). The Check reported line 31 vuejs-accessibility/click-events-have-key-events, line 31 vuejs-accessibility/no-static-element-interactions, line 50 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 passes: search input at line 50 has no label element, but its placeholder names it, which H65 accepts; the group headings are real h2 elements; 4.1.2 passes: dialog has an aria-label, the search input is a named combobox via placeholder, and command buttons are named options. Close calls left unlabelled: 2.1.1 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vuejs_devtools/packages/client/src/components/common/ConfirmationDialog.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/devtools/blob/348b2da932ffc0b771b307e777578a42709176f5/packages/client/src/components/common/ConfirmationDialog.vue (licence in vuejs_devtools/LICENSE, MIT). The Check reported line 75 vuejs-accessibility/click-events-have-key-events, line 75 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: backdrop click is an extra pointer path; Escape goes through the cancel handler and both buttons are native, so the dialog is keyboard operable. Close calls left unlabelled: 4.1.2 unsure (passes / unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "vuejs_devtools/packages/client/src/components/plugins/PluginSettings.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/devtools/blob/348b2da932ffc0b771b307e777578a42709176f5/packages/client/src/components/plugins/PluginSettings.vue (licence in vuejs_devtools/LICENSE, MIT). The Check reported line 140 vuejs-accessibility/form-control-has-label, line 155 vuejs-accessibility/form-control-has-label, line 163 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 140, 155, 163: the visible setting label is a sibling div, not a label element or aria-label, so the control is not programmatically associated with its label, H44; 4.1.2 fails at line 140, 155, 163: select and text/number inputs have no accessible name in the file (no aria-label, id or label), F68, ACT: form-control-has-label.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 140
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 155
+        },
+        {
+          "criterion": "1.3.1",
+          "line": 163
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 140
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 155
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 163
+        }
+      ]
+    },
+    {
+      "file": "vuejs_devtools/playground/basic/src/pages/PerformancePage.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vuejs/devtools/blob/348b2da932ffc0b771b307e777578a42709176f5/playground/basic/src/pages/PerformancePage.vue (licence in vuejs_devtools/LICENSE, MIT). The Check reported line 33 vuejs-accessibility/label-has-for. Labels agreed by two independent labellers: 4.1.2 passes: the role=group div has aria-label Node count and each size button has text content with aria-pressed. Close calls left unlabelled: 1.3.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "nuxt_nuxt.com/app/components/Feedback.vue",
+      "languageId": "vue",
+      "note": "https://github.com/nuxt/nuxt.com/blob/02f11b4271ed9415591f441b45b68695c9bb4f60/app/components/Feedback.vue (licence in nuxt_nuxt.com/LICENSE, MIT). The Check reported line 107 vuejs-accessibility/mouse-events-have-key-events, line 107 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: the div handler on line 107 is mouseleave only and sets preview state; rating is chosen through native UButton elements that are focusable and keyboard-operable; 4.1.2 passes: the div has role=group and aria-labelledby pointing to a visible label, so it is a valid named group.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "NG-ZORRO_ng-zorro-antd/components/upload/upload-list.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/NG-ZORRO/ng-zorro-antd/blob/ac8f838a2ea02d4d5c3f516146270c53092792cb/components/upload/upload-list.component.html (licence in NG-ZORRO_ng-zorro-antd/LICENSE, MIT). The Check reported line 141 @angular-eslint/template/click-events-have-key-events, line 141 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 141: click handler on a non-focusable span with no key handler or role, no keyboard equivalent, SCR35 (the anchors at 128 and 159 have href and are keyboard-operable). Close calls left unlabelled: 4.1.2 judged by one labeller only (passes).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "file": "NG-ZORRO_ng-zorro-antd/scripts/site/doc/app/codebox/codebox.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/NG-ZORRO/ng-zorro-antd/blob/ac8f838a2ea02d4d5c3f516146270c53092792cb/scripts/site/doc/app/codebox/codebox.component.html (licence in NG-ZORRO_ng-zorro-antd/LICENSE, MIT). The Check reported line 22 @angular-eslint/template/click-events-have-key-events, line 22 @angular-eslint/template/interactive-supports-focus, line 69 @angular-eslint/template/click-events-have-key-events, line 69 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 22, 69: click handler on an a without href (22) and on a span (69), neither focusable nor key-operable, SCR35; the nz-icon clicks at 43, 58 and 66 are left out because nz-icon internals are not in the file.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 22
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/shared/component-wrapper/component-wrapper.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/shared/component-wrapper/component-wrapper.component.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 4 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the div handler is a click-only convenience; the nested native button (line 10, aria-label Toggle documentation navigation) is focusable and keyboard-operable and its click bubbles to the same toggle.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/shared/page-wrapper/page-wrapper.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/shared/page-wrapper/page-wrapper.component.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 4 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the div handler is a click-only convenience; the nested native button (line 10, aria-label Toggle documentation navigation) is focusable and keyboard-operable and its click bubbles to the same toggle.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/api-docs/api-doc-class/api-doc-class.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/api-docs/api-doc-class/api-doc-class.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/click-events-have-key-events, line 1 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the div click only sends a source-tracking event; the GitHub source link at line 3 is keyboard operable, so no user function depends on the click.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/api-docs/api-doc-config/api-doc-config.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/api-docs/api-doc-config/api-doc-config.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/click-events-have-key-events, line 1 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the div click only sends a source-tracking event; the link at line 3 is keyboard operable, so no user function depends on the click.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/api-docs/api-doc/api-doc.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/api-docs/api-doc/api-doc.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/click-events-have-key-events, line 1 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the div click only sends a source-tracking event; the link at line 3 is keyboard operable, so no user function depends on the click.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/common/add-nav/add-nav.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/common/add-nav/add-nav.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 2 @angular-eslint/template/click-events-have-key-events, line 2 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the container click only scrolls to a section; the routerLink anchors at lines 3 and 8 are keyboard operable and provide the same navigation.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/common/breadCrumbs/breadCrumbs.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/common/breadCrumbs/breadCrumbs.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 4 @angular-eslint/template/click-events-have-key-events, line 4 @angular-eslint/template/interactive-supports-focus, line 6 @angular-eslint/template/click-events-have-key-events, line 6 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 4, 6: li elements with (click) navigation are not focusable and are not links, so no keyboard path exists, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 4
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/common/discover/discover.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/common/discover/discover.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 22 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 22: img inside a link has no alt attribute, so the link has no text alternative, F65, ACT 23a2a8. Close calls left unlabelled: 2.4.4 judged by one labeller only (fails); 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/common/schematics/schematics.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/common/schematics/schematics.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 23 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 23: img inside a link has no alt attribute, F65, ACT 23a2a8. Close calls left unlabelled: 2.4.4 judged by one labeller only (fails); 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/common-docs/src/lib/common/search-input/search-input.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/common-docs/src/lib/common/search-input/search-input.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 20 @angular-eslint/template/click-events-have-key-events, line 20 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the li click only clears the search text; the nested routerLink anchor at line 26 is keyboard operable and performs the navigation.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "akveo_nebular/docs/app/@theme/components/footer/footer.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/akveo/nebular/blob/060955469f72364b4c06d556b9cd206f238665f2/docs/app/@theme/components/footer/footer.component.html (licence in akveo_nebular/LICENSE, MIT). The Check reported line 2 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 2: img with no alt as the only content of a link, so the link has no text alternative, F65. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "file": "akveo_nebular/docs/app/blocks/components/components-overview-block/components-overview-block.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/akveo/nebular/blob/060955469f72364b4c06d556b9cd206f238665f2/docs/app/blocks/components/components-overview-block/components-overview-block.component.html (licence in akveo_nebular/LICENSE, MIT). The Check reported line 16 @angular-eslint/template/label-has-associated-control. Labels agreed by two independent labellers: 4.1.2 passes: the card is inside a link named by its title attribute and the image alt; the label has no control to name. Close calls left unlabelled: 1.3.1 unsure (unsure / passes).",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "akveo_nebular/src/framework/theme/components/menu/menu-item.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/akveo/nebular/blob/060955469f72364b4c06d556b9cd206f238665f2/src/framework/theme/components/menu/menu-item.component.html (licence in akveo_nebular/LICENSE, MIT). The Check reported line 38 @angular-eslint/template/click-events-have-key-events, line 38 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 38: click handler on an a with no href and no tabindex, so it is not focusable and has no keyboard operation, SCR35; the other menu links have href or routerLink.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "akveo_nebular/src/framework/theme/components/select-with-autocomplete/select-with-autocomplete.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/akveo/nebular/blob/060955469f72364b4c06d556b9cd206f238665f2/src/framework/theme/components/select-with-autocomplete/select-with-autocomplete.component.html (licence in akveo_nebular/LICENSE, MIT). The Check reported line 12 @angular-eslint/template/click-events-have-key-events, line 12 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the span and icon click handlers only call stopPropagation and do nothing themselves; the enclosing native button is focusable and keyboard-operable (arrow keys at 6-7).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "akveo_nebular/src/framework/theme/components/select/select.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/akveo/nebular/blob/060955469f72364b4c06d556b9cd206f238665f2/src/framework/theme/components/select/select.component.html (licence in akveo_nebular/LICENSE, MIT). The Check reported line 11 @angular-eslint/template/click-events-have-key-events, line 11 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the span and icon click handlers only call stopPropagation; the enclosing native button is focusable and keyboard-operable.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "carbon-design-system_carbon-components-angular/src/search/search.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/carbon-design-system/carbon-components-angular/blob/5b93f0866e0372bf99a143a6a4385f54ead7a4d7/src/search/search.component.html (licence in carbon-design-system_carbon-components-angular/LICENSE, Apache-2.0). The Check reported line 1 @angular-eslint/template/click-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 passes: the click on the wrapper div only convenience-opens the search; the input, the toolbar button (aria-label Open search) and the clear button are native and keyboard-operable.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/card/card-avatar/card-avatar.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/card/card-avatar/card-avatar.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 7 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 7: avatar img has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/checkbox/checkbox.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/checkbox/checkbox.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 passes: the wrapped native checkbox input is focusable and toggles with the keyboard, so the keydown.space handler on the label is a duplicate path, not the only one.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/date-range-calendar/date-range-picker.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/date-range-calendar/date-range-picker.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 8 @angular-eslint/template/click-events-have-key-events, line 8 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 8: clickable li with (click) and no key handler, role or tabindex, so keyboard users cannot select a preset, G90 / ACT: no ACT rule. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/dialog/large-format/large-format-dialog-content.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/dialog/large-format/large-format-dialog-content.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 40 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 40: img bound to imgSrc has no alt attribute, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/hotkeys/hotkeys.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/hotkeys/hotkeys.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 22 @angular-eslint/template/click-events-have-key-events, line 22 @angular-eslint/template/interactive-supports-focus, line 25 @angular-eslint/template/click-events-have-key-events, line 25 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 22, 25: div elements with (click) handlers are not focusable and have no keyboard equivalent, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 22
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor-flat/orderable-inputs-list/orderable-inputs-list.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor-flat/orderable-inputs-list/orderable-inputs-list.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 13 @angular-eslint/template/click-events-have-key-events, line 13 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 13: div with (click) for Add Example is not focusable and has no key handler, G90 / F54; 4.1.2 fails at line 8: button contains only an icon element with no text or aria-label, so no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 13
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor/json-editor-node/json-editor-node.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor/json-editor-node/json-editor-node.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 8 @angular-eslint/template/click-events-have-key-events, line 8 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 8: span with (click) expander is not focusable and has no key handler, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/forms-custom-template-example/forms-custom-template-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/forms-custom-template-example/forms-custom-template-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 13 @angular-eslint/template/alt-text, line 17 @angular-eslint/template/alt-text, line 49 @angular-eslint/template/alt-text, line 53 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 13, 17, 49, 53: img shows the photo thumbnail with no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 13
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 17
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 49
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/forms-with-options-example/forms-with-options-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/forms-with-options-example/forms-with-options-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 16 @angular-eslint/template/alt-text, line 20 @angular-eslint/template/alt-text, line 24 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 16, 20, 24: img logos inside ng-option have no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 16
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 20
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/multi-select-custom-example/multi-select-custom-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/multi-select-custom-example/multi-select-custom-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 7 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 7: avatar img in the selected-value label has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/multi-select-template-example/multi-select-template-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/multi-select-template-example/multi-select-template-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 5 @angular-eslint/template/alt-text, line 9 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 5, 9: avatar img in the label and option templates has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 5
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/search-autocomplete-example/search-autocomplete-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/search-autocomplete-example/search-autocomplete-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 2 @angular-eslint/template/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 2: label is plain text with no for attribute and the ng-select has no labelForId, so the label is not programmatically associated with the combobox, F68. Close calls left unlabelled: 4.1.2 unsure (fails / unsure).",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/template-label-example/template-label-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/template-label-example/template-label-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 5 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 5: img of the selected item has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/template-optgroup-example/template-optgroup-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/template-optgroup-example/template-optgroup-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 5 @angular-eslint/template/alt-text, line 8 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 5, 8: avatar img in the label and optgroup templates has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 5
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/template-option-example/template-option-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/template-option-example/template-option-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 14 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 14: avatar img in the option card has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 14
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/template-placeholder-example/template-placeholder-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/template-placeholder-example/template-placeholder-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 5 @angular-eslint/template/alt-text, line 9 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 5, 9: img in the placeholder and label templates has no alt attribute, so the image has no text alternative, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 5
+        },
+        {
+          "criterion": "1.1.1",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "ng-select_ng-select/src/demo/app/examples/template-search-example/template-search-example.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-select/ng-select/blob/66136a618f9f6ef7b500d70c76bcdaa23df52a88/src/demo/app/examples/template-search-example/template-search-example.component.html (licence in ng-select_ng-select/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/label-has-associated-control. Labels agreed by two independent labellers: 1.3.1 fails at line 1: label is plain text with no for attribute, and the search input in the header template (line 5) is not labelled, so the label is not programmatically associated with it, F68; 4.1.2 fails at line 5: text input at line 5 has no id, aria-label or title, so it has no accessible name, F68, ACT e086e5.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 1
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "angular-university_angular-material-course/src/app/about/about.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/angular-university/angular-material-course/blob/1feb392b225fee0a8fa853c2508dfeaaaa694ed1/src/app/about/about.component.html (licence in angular-university_angular-material-course/LICENSE, MIT). The Check reported line 8 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 8: content img with no alt attribute, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "file": "angular-university_angular-material-course/src/app/course/course.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/angular-university/angular-material-course/blob/1feb392b225fee0a8fa853c2508dfeaaaa694ed1/src/app/course/course.component.html (licence in angular-university_angular-material-course/LICENSE, MIT). The Check reported line 5 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 5: content img with no alt attribute, F65. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 5
+        }
+      ]
+    },
+    {
+      "file": "angular-university_angular-material-course/src/app/courses-card-list/courses-card-list.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/angular-university/angular-material-course/blob/1feb392b225fee0a8fa853c2508dfeaaaa694ed1/src/app/courses-card-list/courses-card-list.component.html (licence in angular-university_angular-material-course/LICENSE, MIT). The Check reported line 12 @angular-eslint/template/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 12: content img with no alt attribute, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "file": "taiga-family_taiga-ui/projects/addon-mobile/components/mobile-calendar-sheet/mobile-calendar-sheet.template.html",
+      "languageId": "angular",
+      "note": "https://github.com/taiga-family/taiga-ui/blob/67b7507b4b2c91420fe0e046c3833485e1dacbfe/projects/addon-mobile/components/mobile-calendar-sheet/mobile-calendar-sheet.template.html (licence in taiga-family_taiga-ui/LICENSE, Apache-2.0). The Check reported line 13 @angular-eslint/template/click-events-have-key-events, line 13 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 13: div with (click) and tuiRipple is not focusable and has no key handler, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "file": "taiga-family_taiga-ui/projects/core/components/calendar/calendar-sheet.template.html",
+      "languageId": "angular",
+      "note": "https://github.com/taiga-family/taiga-ui/blob/67b7507b4b2c91420fe0e046c3833485e1dacbfe/projects/core/components/calendar/calendar-sheet.template.html (licence in taiga-family_taiga-ui/LICENSE, Apache-2.0). The Check reported line 20 @angular-eslint/template/click-events-have-key-events, line 20 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 20: div with (click) is not focusable and has no key handler, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "file": "taiga-family_taiga-ui/projects/core/components/calendar/calendar-year.template.html",
+      "languageId": "angular",
+      "note": "https://github.com/taiga-family/taiga-ui/blob/67b7507b4b2c91420fe0e046c3833485e1dacbfe/projects/core/components/calendar/calendar-year.template.html (licence in taiga-family_taiga-ui/LICENSE, Apache-2.0). The Check reported line 9 @angular-eslint/template/click-events-have-key-events, line 9 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 9: div with (click) is not focusable and has no key handler, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "file": "taiga-family_taiga-ui/projects/kit/components/calendar-month/calendar-month.template.html",
+      "languageId": "angular",
+      "note": "https://github.com/taiga-family/taiga-ui/blob/67b7507b4b2c91420fe0e046c3833485e1dacbfe/projects/kit/components/calendar-month/calendar-month.template.html (licence in taiga-family_taiga-ui/LICENSE, Apache-2.0). The Check reported line 36 @angular-eslint/template/click-events-have-key-events, line 36 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 36: div with (click) for a month cell is not focusable and has no key handler, G90 / F54. Close calls left unlabelled: 4.1.2 judged by one labeller only (unsure).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/datepicker/demos/adapter/datepicker-adapter.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/datepicker/demos/adapter/datepicker-adapter.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 36 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 36: icon-only button with no text, aria-label or title, so it has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/datepicker/demos/customday/datepicker-customday.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/datepicker/demos/customday/datepicker-customday.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 16 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 16: icon-only button with no text, aria-label or title, so it has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/datepicker/demos/footertemplate/datepicker-footertemplate.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/datepicker/demos/footertemplate/datepicker-footertemplate.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 18 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 18: icon-only button with no text, aria-label or title, so it has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/datepicker/demos/multiple/datepicker-multiple.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/datepicker/demos/multiple/datepicker-multiple.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 24 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 24: icon-only button with no text, aria-label or title, so it has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/datepicker/demos/positiontarget/datepicker-positiontarget.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/datepicker/demos/positiontarget/datepicker-positiontarget.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 19 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 19: icon-only button with no text, aria-label or title, so it has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/dropdown/demos/split/dropdown-split.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/dropdown/demos/split/dropdown-split.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 18 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 18: split-toggle button with no text, aria-label or title, so it has no accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "file": "ng-bootstrap_ng-bootstrap/demo/src/app/components/nav/demos/dynamic/nav-dynamic.html",
+      "languageId": "angular",
+      "note": "https://github.com/ng-bootstrap/ng-bootstrap/blob/2a45c97082c66c955ac9c4865cf66d8d4dfd27fc/demo/src/app/components/nav/demos/dynamic/nav-dynamic.html (licence in ng-bootstrap_ng-bootstrap/LICENSE, MIT). The Check reported line 6 @angular-eslint/template/click-events-have-key-events, line 6 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 6: click-only span used as the close control inside the tab button; the span is not focusable and the button's Enter does not reach the close handler, so a keyboard user cannot close a tab, SCR35.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/demo/composable-vue/components/NumBox.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/demo/composable-vue/components/NumBox.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 2.1.1 fails at line 36, 40: up and down controls are non-focusable icon elements with only @click, no keyboard operation, F54. Close calls left unlabelled: 2.1.1 at line 37, 38, 39, 41, 42, 43 found by one labeller only; 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 36
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/.vitepress/theme/components/Contributors.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/.vitepress/theme/components/Contributors.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 15 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 15: gravatar img has no alt attribute, F65.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "file": "NG-ZORRO_ng-zorro-antd/scripts/site/doc/app/header/header.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/NG-ZORRO/ng-zorro-antd/blob/ac8f838a2ea02d4d5c3f516146270c53092792cb/scripts/site/doc/app/header/header.component.html (licence in NG-ZORRO_ng-zorro-antd/LICENSE, MIT). The Check reported no match. Labels agreed by two independent labellers: 4.1.2 fails at line 63: menu trigger nz-icon (3-10) and direction button (63-73) have no accessible name; the icon-only svg and tooltip title do not name them, F68 / ACT 97a4e1. Close calls left unlabelled: 1.1.1 judged by one labeller only (passes); 2.4.4 judged by one labeller only (passes); 4.1.2 at line 3, 4, 5, 6, 7, 8, 9, 10, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73 found by one labeller only.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "file": "slidevjs_slidev/packages/client/builtin/CodeGroup.vue",
+      "languageId": "vue",
+      "note": "https://github.com/slidevjs/slidev/blob/437f139ccd4c8482a193b217922e7800a5b3baec/packages/client/builtin/CodeGroup.vue (licence in slidevjs_slidev/LICENSE, MIT). The Check reported line 32 vuejs-accessibility/click-events-have-key-events, line 32 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 32: interactive tab div has click handler without keyboard navigation or keydown handler, F54, ACT 80f0bf; 4.1.2 fails at line 32: tab element lacks role=tab or role=button, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 32
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useBroadcastChannel/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useBroadcastChannel/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 32 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 32: input element has no label or aria-label, F68, ACT 97a4e1; 4.1.2 fails at line 32: input control lacks accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 32
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 32
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useClipboardItems/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useClipboardItems/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 38 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 38: input text has no label element or aria-label, F68, ACT 97a4e1; 4.1.2 fails at line 38: input element lacks accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 38
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "file": "vueuse_vueuse/packages/core/useCountdown/demo.vue",
+      "languageId": "vue",
+      "note": "https://github.com/vueuse/vueuse/blob/6680e578f1499c2071dcbf2c8e94dd0aa235745c/packages/core/useCountdown/demo.vue (licence in vueuse_vueuse/LICENSE, MIT). The Check reported line 34 vuejs-accessibility/form-control-has-label. Labels agreed by two independent labellers: 1.3.1 fails at line 34: input number is not wrapped in or associated with a label element, F68, ACT 97a4e1; 4.1.2 fails at line 34: input number lacks accessible name, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "1.3.1",
+          "line": 34
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "file": "buefy_buefy/packages/buefy/src/components/colorpicker/ColorpickerAlphaSlider.vue",
+      "languageId": "vue",
+      "note": "https://github.com/buefy/buefy/blob/e556610a042ff74dfda22538d4867db6b520dcf6/packages/buefy/src/components/colorpicker/ColorpickerAlphaSlider.vue (licence in buefy_buefy/LICENSE, MIT). The Check reported line 2 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 4.1.2 passes: outer slider track click handler coordinates with inner role=slider element which has accessible label and ARIA attributes, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/src/tabs/tabset.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/src/tabs/tabset.component.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/click-events-have-key-events, line 1 @angular-eslint/template/interactive-supports-focus, line 6 @angular-eslint/template/interactive-supports-focus, line 16 @angular-eslint/template/click-events-have-key-events, line 16 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 16: span.bs-remove-tab has click handler without keyboard event handling or focusability, F54, ACT 80f0bf. Close calls left unlabelled: 4.1.2 judged by one labeller only (fails).",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "file": "taiga-family_taiga-ui/projects/addon-charts/components/bar-chart/bar-chart.template.html",
+      "languageId": "html",
+      "note": "https://github.com/taiga-family/taiga-ui/blob/67b7507b4b2c91420fe0e046c3833485e1dacbfe/projects/addon-charts/components/bar-chart/bar-chart.template.html (licence in taiga-family_taiga-ui/LICENSE, Apache-2.0). The Check reported line 1 document-title, line 1 html-has-lang. Labels agreed by two independent labellers: 2.4.2 passes: template component snippet is not a complete HTML document, document-title does not apply, ACT 2779a5; 3.1.1 passes: template component snippet is not an html document root, html-has-lang does not apply, ACT b5c3f8.",
+      "expect": [
+        {
+          "criterion": "2.4.2",
+          "present": false
+        },
+        {
+          "criterion": "3.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "taiga-family_taiga-ui/projects/core/components/textfield/textfield-multi/textfield-multi.template.html",
+      "languageId": "html",
+      "note": "https://github.com/taiga-family/taiga-ui/blob/67b7507b4b2c91420fe0e046c3833485e1dacbfe/projects/core/components/textfield/textfield-multi/textfield-multi.template.html (licence in taiga-family_taiga-ui/LICENSE, Apache-2.0). The Check reported line 1 document-title, line 1 html-has-lang. Labels agreed by two independent labellers: 2.4.2 passes: component template snippet is not a complete HTML document, document-title does not apply, ACT 2779a5; 3.1.1 passes: component template snippet is not an html document root, html-has-lang does not apply, ACT b5c3f8.",
+      "expect": [
+        {
+          "criterion": "2.4.2",
+          "present": false
+        },
+        {
+          "criterion": "3.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/doc-pages/buttons/src/lib/demos/checkbox/checkbox.html",
+      "languageId": "html",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/doc-pages/buttons/src/lib/demos/checkbox/checkbox.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 document-title, line 1 html-has-lang. Labels agreed by two independent labellers: 2.4.2 passes: demo template fragment is not a complete HTML document, document-title does not apply, ACT 2779a5; 3.1.1 passes: demo template fragment is not an html document root, html-has-lang does not apply, ACT b5c3f8.",
+      "expect": [
+        {
+          "criterion": "2.4.2",
+          "present": false
+        },
+        {
+          "criterion": "3.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/doc-pages/buttons/src/lib/demos/radio-with-group/radio-with-group.html",
+      "languageId": "html",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/doc-pages/buttons/src/lib/demos/radio-with-group/radio-with-group.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 document-title, line 1 html-has-lang. Labels agreed by two independent labellers: 2.4.2 passes: demo template fragment is not a complete HTML document, document-title does not apply, ACT 2779a5; 3.1.1 passes: demo template fragment is not an html document root, html-has-lang does not apply, ACT b5c3f8.",
+      "expect": [
+        {
+          "criterion": "2.4.2",
+          "present": false
+        },
+        {
+          "criterion": "3.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/doc-pages/buttons/src/lib/demos/radio/radio.html",
+      "languageId": "html",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/doc-pages/buttons/src/lib/demos/radio/radio.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 document-title, line 1 html-has-lang. Labels agreed by two independent labellers: 2.4.2 passes: demo template fragment is not a complete HTML document, document-title does not apply, ACT 2779a5; 3.1.1 passes: demo template fragment is not an html document root, html-has-lang does not apply, ACT b5c3f8.",
+      "expect": [
+        {
+          "criterion": "2.4.2",
+          "present": false
+        },
+        {
+          "criterion": "3.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "valor-software_ngx-bootstrap/libs/doc-pages/buttons/src/lib/demos/uncheckable-radio/uncheckable-radio.html",
+      "languageId": "html",
+      "note": "https://github.com/valor-software/ngx-bootstrap/blob/fdeaccefb6344cb544971d6d2953f8534e7a2235/libs/doc-pages/buttons/src/lib/demos/uncheckable-radio/uncheckable-radio.html (licence in valor-software_ngx-bootstrap/LICENSE, MIT). The Check reported line 1 document-title, line 1 html-has-lang. Labels agreed by two independent labellers: 2.4.2 passes: demo template fragment is not a complete HTML document, document-title does not apply, ACT 2779a5; 3.1.1 passes: demo template fragment is not an html document root, html-has-lang does not apply, ACT b5c3f8.",
+      "expect": [
+        {
+          "criterion": "2.4.2",
+          "present": false
+        },
+        {
+          "criterion": "3.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "youzan_vant/packages/vant-cli/site/desktop/components/Simulator.vue",
+      "languageId": "vue",
+      "note": "https://github.com/youzan/vant/blob/7cc499279866e74b117593abf612567d5a2eb28d/packages/vant-cli/site/desktop/components/Simulator.vue (licence in youzan_vant/LICENSE, MIT). The Check reported line 3 vuejs-accessibility/iframe-has-title. Labels agreed by two independent labellers: 4.1.2 fails at line 3: Iframe element lacks a title attribute or accessible name, F65, ACT cae760.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "file": "youzan_vant/packages/vant-cli/site/mobile/components/DemoNav.vue",
+      "languageId": "vue",
+      "note": "https://github.com/youzan/vant/blob/7cc499279866e74b117593abf612567d5a2eb28d/packages/vant-cli/site/mobile/components/DemoNav.vue (licence in youzan_vant/LICENSE, MIT). The Check reported line 4 vuejs-accessibility/click-events-have-key-events, line 4 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 fails at line 4: Clickable SVG element has no key event handler and is not keyboard focusable, F54, ACT 094738; 4.1.2 fails at line 4: Interactive SVG back button lacks role=\"button\" and accessible name, F59, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 4
+        },
+        {
+          "criterion": "4.1.2",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "file": "youzan_vant/packages/vant/src/dialog/demo/index.vue",
+      "languageId": "vue",
+      "note": "https://github.com/youzan/vant/blob/7cc499279866e74b117593abf612567d5a2eb28d/packages/vant/src/dialog/demo/index.vue (licence in youzan_vant/LICENSE, MIT). The Check reported line 115 vuejs-accessibility/alt-text. Labels agreed by two independent labellers: 1.1.1 fails at line 115: Img element is missing an alt attribute, F65, ACT 23a2a8.",
+      "expect": [
+        {
+          "criterion": "1.1.1",
+          "line": 115
+        }
+      ]
+    },
+    {
+      "file": "quasarframework_quasar/docs/src/components/DocApi.vue",
+      "languageId": "vue",
+      "note": "https://github.com/quasarframework/quasar/blob/7de7b9f8fd64848fa64b9dd5cb303ffa05e71f23/docs/src/components/DocApi.vue (licence in quasarframework_quasar/LICENSE, MIT). The Check reported line 6 vuejs-accessibility/click-events-have-key-events, line 6 vuejs-accessibility/no-static-element-interactions. Labels agreed by two independent labellers: 2.1.1 passes: Div click handler merely focuses inner native search input; search input is directly in keyboard tab order, ACT 094738; 4.1.2 passes: Div is a presentation wrapper around input and button; not an independent control requiring an interactive role, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        },
+        {
+          "criterion": "4.1.2",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "nuxt_nuxt.com/app/components/content/Browser.vue",
+      "languageId": "vue",
+      "note": "https://github.com/nuxt/nuxt.com/blob/02f11b4271ed9415591f441b45b68695c9bb4f60/app/components/content/Browser.vue (licence in nuxt_nuxt.com/LICENSE, MIT). The Check reported line 37 vuejs-accessibility/iframe-has-title. Labels agreed by two independent labellers: 4.1.2 fails at line 37: Iframe element is missing an accessible name or title attribute, F65, ACT cae760.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "file": "nuxt_nuxt.com/app/components/content/TryNuxi.vue",
+      "languageId": "vue",
+      "note": "https://github.com/nuxt/nuxt.com/blob/02f11b4271ed9415591f441b45b68695c9bb4f60/app/components/content/TryNuxi.vue (licence in nuxt_nuxt.com/LICENSE, MIT). The Check reported line 23 vuejs-accessibility/mouse-events-have-key-events. Labels agreed by two independent labellers: 2.1.1 passes: Native button element handles mouseenter/mouseleave for cosmetic icon animation while primary action is click, fully operable via keyboard, ACT 094738.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/notification/notification.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/notification/notification.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 36 @angular-eslint/template/elements-content. Labels agreed by two independent labellers: 4.1.2 fails at line 36: Native close button has no text content, aria-label, or title, F68, ACT 97a4e1.",
+      "expect": [
+        {
+          "criterion": "4.1.2",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/plus-menu/plus-menu.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/plus-menu/plus-menu.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 1 @angular-eslint/template/interactive-supports-focus, line 136 @angular-eslint/template/click-events-have-key-events, line 136 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 1, 136: Elements with role=button or click handlers lack tabindex and keyboard event handlers, F54, ACT 094738.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 1
+        },
+        {
+          "criterion": "2.1.1",
+          "line": 136
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/stepper/step.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/stepper/step.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 6 @angular-eslint/template/click-events-have-key-events, line 6 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 6: Step circle div with click handler is not focusable and lacks keyboard interaction, F54, ACT 094738.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "file": "swimlane_ngx-ui/projects/swimlane/ngx-ui/src/lib/components/tip/tip.component.html",
+      "languageId": "angular",
+      "note": "https://github.com/swimlane/ngx-ui/blob/071e5d8d65112437ec0bcef948b255791ba1bd13/projects/swimlane/ngx-ui/src/lib/components/tip/tip.component.html (licence in swimlane_ngx-ui/LICENSE, MIT). The Check reported line 11 @angular-eslint/template/click-events-have-key-events, line 11 @angular-eslint/template/interactive-supports-focus. Labels agreed by two independent labellers: 2.1.1 fails at line 11: Close icon div with click handler lacks tabindex and keyboard event listeners, F54, ACT 094738.",
+      "expect": [
+        {
+          "criterion": "2.1.1",
+          "line": 11
+        }
+      ]
     }
   ]
 }

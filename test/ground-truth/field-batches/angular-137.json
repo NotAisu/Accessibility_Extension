@@ -1,0 +1,528 @@
+[
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "components/upload/upload-list.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "scripts/site/doc/app/app.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "scripts/site/doc/app/codebox/codebox.component.html"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/shared/api-docs/api-docs-config.component.html"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/shared/component-wrapper/component-wrapper.component.html"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/shared/page-wrapper/page-wrapper.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/api-docs/api-doc-class/api-doc-class.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/api-docs/api-doc-config/api-doc-config.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/api-docs/api-doc/api-doc.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/common/add-nav/add-nav.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/common/breadCrumbs/breadCrumbs.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/common/discover/discover.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/common/schematics/schematics.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/common/search-input/search-input.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/common-docs/src/lib/common/sidebar/sidebar.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "src/accordion/accordion-group.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "src/carousel/carousel.component.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "src/rating/rating.component.html"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/experimental/components/search-results/search-history.component.html"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/experimental/components/search-results/search-results.component.html"
+  },
+  {
+    "repo": "akveo/nebular",
+    "commit": "060955469f72364b4c06d556b9cd206f238665f2",
+    "file": "docs/app/@theme/components/footer/footer.component.html"
+  },
+  {
+    "repo": "akveo/nebular",
+    "commit": "060955469f72364b4c06d556b9cd206f238665f2",
+    "file": "docs/app/blocks/components/components-overview-block/components-overview-block.component.html"
+  },
+  {
+    "repo": "akveo/nebular",
+    "commit": "060955469f72364b4c06d556b9cd206f238665f2",
+    "file": "src/framework/theme/components/menu/menu-item.component.html"
+  },
+  {
+    "repo": "akveo/nebular",
+    "commit": "060955469f72364b4c06d556b9cd206f238665f2",
+    "file": "src/framework/theme/components/select-with-autocomplete/select-with-autocomplete.component.html"
+  },
+  {
+    "repo": "akveo/nebular",
+    "commit": "060955469f72364b4c06d556b9cd206f238665f2",
+    "file": "src/framework/theme/components/select/select.component.html"
+  },
+  {
+    "repo": "akveo/nebular",
+    "commit": "060955469f72364b4c06d556b9cd206f238665f2",
+    "file": "src/framework/theme/components/stepper/stepper.component.html"
+  },
+  {
+    "repo": "carbon-design-system/carbon-components-angular",
+    "commit": "5b93f0866e0372bf99a143a6a4385f54ead7a4d7",
+    "file": "src/search/search.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/button-toggle/button-toggle-group.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/card/card-avatar/card-avatar.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/card/card.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/checkbox/checkbox.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/date-range-calendar/date-range-picker.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/dialog/large-format/large-format-dialog-content.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/hotkeys/hotkeys.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor-flat/orderable-inputs-list/orderable-inputs-list.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor/json-editor-node/json-editor-node.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor/json-editor-node/node-types/object-node/object-node.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/forms-custom-template-example/forms-custom-template-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/forms-with-options-example/forms-with-options-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/multi-select-custom-example/multi-select-custom-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/multi-select-template-example/multi-select-template-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/search-autocomplete-example/search-autocomplete-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/template-label-example/template-label-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/template-optgroup-example/template-optgroup-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/template-option-example/template-option-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/template-placeholder-example/template-placeholder-example.component.html"
+  },
+  {
+    "repo": "ng-select/ng-select",
+    "commit": "66136a618f9f6ef7b500d70c76bcdaa23df52a88",
+    "file": "src/demo/app/examples/template-search-example/template-search-example.component.html"
+  },
+  {
+    "repo": "angular-university/angular-material-course",
+    "commit": "1feb392b225fee0a8fa853c2508dfeaaaa694ed1",
+    "file": "src/app/about/about.component.html"
+  },
+  {
+    "repo": "angular-university/angular-material-course",
+    "commit": "1feb392b225fee0a8fa853c2508dfeaaaa694ed1",
+    "file": "src/app/course/course.component.html"
+  },
+  {
+    "repo": "angular-university/angular-material-course",
+    "commit": "1feb392b225fee0a8fa853c2508dfeaaaa694ed1",
+    "file": "src/app/courses-card-list/courses-card-list.component.html"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/addon-doc/components/theme-switcher/theme-switcher.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/addon-mobile/components/mobile-calendar-sheet/mobile-calendar-sheet.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/core/components/calendar/calendar-sheet.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/core/components/calendar/calendar-year.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/kit/components/calendar-month/calendar-month.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/kit/components/copy/copy.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/kit/components/input-pin/input-pin-content.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/kit/components/preview/preview.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/layout/components/navigation/aside-group.template.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/datepicker/demos/adapter/datepicker-adapter.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/datepicker/demos/customday/datepicker-customday.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/datepicker/demos/footertemplate/datepicker-footertemplate.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/datepicker/demos/multiple/datepicker-multiple.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/datepicker/demos/positiontarget/datepicker-positiontarget.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/dropdown/demos/split/dropdown-split.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/nav/demos/dynamic/nav-dynamic.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/doc-pages/buttons/src/lib/demos/checkbox-reactiveforms/checkbox-reactiveforms.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/doc-pages/buttons/src/lib/demos/radio-reactiveforms/radio-reactiveforms.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "components/upload/upload-btn.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "components/upload/upload.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "scripts/site/doc/app/component-meta/component-meta.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "scripts/site/doc/app/components-overview/components-overview.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "scripts/site/doc/app/header/header.component.html"
+  },
+  {
+    "repo": "NG-ZORRO/ng-zorro-antd",
+    "commit": "ac8f838a2ea02d4d5c3f516146270c53092792cb",
+    "file": "scripts/site/doc/app/side/side.component.html"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/app.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/accordion/overview/accordion-overview.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/datepicker/overview/datepicker-overview.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/nav/overview/nav-overview.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/pagination/overview/pagination-overview.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/scrollspy/overview/scrollspy-overview.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/table/overview/table-overview.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "ng-bootstrap/ng-bootstrap",
+    "commit": "2a45c97082c66c955ac9c4865cf66d8d4dfd27fc",
+    "file": "demo/src/app/components/toast/demos/howto-global/toast-global.component.html",
+    "languageId": "angular"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "src/tabs/tabset.component.html"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/addon-charts/components/bar-chart/bar-chart.template.html"
+  },
+  {
+    "repo": "taiga-family/taiga-ui",
+    "commit": "67b7507b4b2c91420fe0e046c3833485e1dacbfe",
+    "file": "projects/core/components/textfield/textfield-multi/textfield-multi.template.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/doc-pages/buttons/src/lib/demos/checkbox/checkbox.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/doc-pages/buttons/src/lib/demos/radio-with-group/radio-with-group.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/doc-pages/buttons/src/lib/demos/radio/radio.html"
+  },
+  {
+    "repo": "valor-software/ngx-bootstrap",
+    "commit": "fdeaccefb6344cb544971d6d2953f8534e7a2235",
+    "file": "libs/doc-pages/buttons/src/lib/demos/uncheckable-radio/uncheckable-radio.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/filter/filter.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor-flat/json-editor-node-flat/node-types/array-node-flat/array-node-flat.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor-flat/json-editor-node-flat/node-types/object-node-flat/object-node-flat.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/json-editor/json-editor/json-editor-node/node-types/array-node/array-node.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/notification/notification.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/plus-menu/plus-menu.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/radiobutton/radiobutton.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/select/select-dropdown.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/select/select-input.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/stepper/step.component.html"
+  },
+  {
+    "repo": "swimlane/ngx-ui",
+    "commit": "071e5d8d65112437ec0bcef948b255791ba1bd13",
+    "file": "projects/swimlane/ngx-ui/src/lib/components/tip/tip.component.html"
+  }
+]

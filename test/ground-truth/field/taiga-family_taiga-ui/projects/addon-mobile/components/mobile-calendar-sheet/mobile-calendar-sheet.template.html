@@ -1,0 +1,44 @@
+@let sheet = month() | tuiCalendarSheet;
+@for (_ of '-'.repeat(sheet.length); track $index) {
+    @let rowIndex = $index;
+    <div
+        automation-id="tui-primitive-calendar-mobile__row"
+        class="t-row"
+    >
+        @for (_ of '-'.repeat(7 - (sheet[rowIndex]?.length ?? 0)); track $index) {
+            <div class="t-cell t-cell_empty"></div>
+        }
+        @for (_ of '-'.repeat(sheet[rowIndex]?.length ?? 0); track $index) {
+            @if (sheet[rowIndex]?.[$index]; as item) {
+                <div
+                    automation-id="tui-primitive-calendar-mobile__cell"
+                    tuiRipple
+                    class="t-cell"
+                    [attr.data-range]="getItemRange(item)"
+                    [class.t-cell_disabled]="disabledItemHandler()(item)"
+                    [class.t-cell_today]="itemIsToday(item)"
+                    (click)="dayClick.emit(item)"
+                >
+                    {{ item.day }}
+                    @if (toMarkers(item, itemIsToday(item), getItemRange(item), markerHandler()); as markers) {
+                        <div class="t-dots">
+                            <div
+                                class="t-dot"
+                                [style.background]="markers[0]"
+                            ></div>
+                            @if (markers.length > 1) {
+                                <div
+                                    class="t-dot"
+                                    [style.background]="markers[1] || ''"
+                                ></div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        }
+        @for (_ of '-'.repeat(7 - (sheet[rowIndex]?.length ?? 0)); track $index) {
+            <div class="t-cell t-cell_empty"></div>
+        }
+    </div>
+}
