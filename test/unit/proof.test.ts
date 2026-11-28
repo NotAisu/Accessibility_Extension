@@ -1,6 +1,6 @@
 import * as assert from 'assert';
 import { analyse } from '../../src/core/analysis';
-import { BEST_PRACTICE_RULES, caseChanges, judgeCase, judgeMatches, lowerBound, proofStatus, repeatedEvidence } from '../ground-truth/proof';
+import { BEST_PRACTICE_RULES, MIN_FIELD_FILES, caseChanges, judgeCase, judgeMatches, lowerBound, proofStatus, repeatedEvidence } from '../ground-truth/proof';
 
 describe('proof of a rule\'s precision', () => {
     describe('the 95 % lower bound clears 0.95', () => {
@@ -123,6 +123,19 @@ describe('proof of a rule\'s precision', () => {
         assert.strictEqual(status.rules['jsx-a11y-x/tabindex-no-positive'].javascriptreact.proven, false);
         assert.strictEqual(status.rules['jsx-a11y-x/tabindex-no-positive'].vue.proven, true);
         assert.strictEqual(status.rules['jsx-a11y-x/alt-text'].javascriptreact.proven, true);
+    });
+
+    it('requires at least 100 field files in a language before any rule is Proven there', () => {
+        const evidence = new Map([
+            ['astro', new Map([['astro/jsx-a11y/alt-text', { correct: 120, wrong: 0 }]])],
+            ['vue', new Map([['vuejs-accessibility/alt-text', { correct: 120, wrong: 0 }]])]
+        ]);
+        const fieldFiles = new Map([['astro', MIN_FIELD_FILES - 1], ['vue', MIN_FIELD_FILES]]);
+        const status = proofStatus(evidence, {}, fieldFiles);
+
+        assert.strictEqual(MIN_FIELD_FILES, 100);
+        assert.strictEqual(status.rules['astro/jsx-a11y/alt-text'].astro.proven, false);
+        assert.strictEqual(status.rules['vuejs-accessibility/alt-text'].vue.proven, true);
     });
 
     it('marks positive tabindex and ambiguous link text as Best-practice rules in the bundled list', () => {

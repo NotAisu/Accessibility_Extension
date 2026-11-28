@@ -11,6 +11,8 @@ export const BEST_PRACTICE_RULES: Record<string, string[]> = bestPracticeRules;
 
 export const CONFIDENCE = 0.95;
 export const THRESHOLD = 0.95;
+/** Minimum unique field-set files in a language before any rule can be a Proven rule there (ADR 0005). */
+export const MIN_FIELD_FILES = 100;
 
 /** A Finding, or an Unproven rule's Needs Review entry, reduced to what the ground truth can judge. */
 export interface RuleMatch {
@@ -216,13 +218,26 @@ function upperTail(k: number, n: number, p: number): number {
     return sum;
 }
 
-/** The proof status of every rule with evidence, from its judged matches per language; a Best-practice rule is never proven. */
-export function proofStatus(judgedByLanguage: Map<string, Map<string, Judged>>, bestPractice: Record<string, string[]> = BEST_PRACTICE_RULES): ProofStatus {
+/**
+ * The proof status of every rule with evidence, from its judged matches per language.
+ * A rule is proven only when its precision lower bound clears THRESHOLD, it is not a Best-practice rule,
+ * and its language has at least MIN_FIELD_FILES unique field-set files (when fieldFiles is provided).
+ */
+export function proofStatus(
+    judgedByLanguage: Map<string, Map<string, Judged>>,
+    bestPractice: Record<string, string[]> = BEST_PRACTICE_RULES,
+    fieldFiles?: Map<string, number>
+): ProofStatus {
     const rules: ProofStatus['rules'] = {};
     for (const languageId of [...judgedByLanguage.keys()].sort()) {
+        const enoughField = fieldFiles === undefined || (fieldFiles.get(languageId) ?? 0) >= MIN_FIELD_FILES;
         for (const [ruleId, j] of [...judgedByLanguage.get(languageId)!].sort(([a], [b]) => a.localeCompare(b))) {
             const bound = lowerBound(j.correct, j.correct + j.wrong);
-            (rules[ruleId] ??= {})[languageId] = { ...j, lowerBound: Math.floor(bound * 1000) / 1000, proven: bound >= THRESHOLD && !bestPractice[languageId]?.includes(ruleId) };
+            (rules[ruleId] ??= {})[languageId] = {
+                ...j,
+                lowerBound: Math.floor(bound * 1000) / 1000,
+                proven: enoughField && bound >= THRESHOLD && !bestPractice[languageId]?.includes(ruleId)
+            };
         }
     }
     return { confidence: CONFIDENCE, threshold: THRESHOLD, rules: Object.fromEntries(Object.entries(rules).sort(([a], [b]) => a.localeCompare(b))) };

@@ -64,44 +64,38 @@ A rule reports Findings only once it has proven its precision on real code: on i
 
 | Language | Rule | Criteria | Correct | Precision at least |
 | --- | --- | --- | --- | --- |
-| Angular | `@angular-eslint/template/alt-text` | 1.1.1 | 84 of 84 | 96.4 % |
-| Angular | `@angular-eslint/template/elements-content` | 2.4.4, 4.1.2, 2.4.6, 1.3.1 | 159 of 159 | 98.1 % |
-| Angular | `@angular-eslint/template/label-has-associated-control` | 1.3.1, 4.1.2 | 82 of 82 | 96.4 % |
+| Angular | `@angular-eslint/template/alt-text` | 1.1.1 | 108 of 108 | 97.2 % |
+| Angular | `@angular-eslint/template/elements-content` | 2.4.4, 4.1.2, 2.4.6, 1.3.1 | 166 of 166 | 98.2 % |
 | Angular | `@angular-eslint/template/role-has-required-aria` | 4.1.2 | 80 of 80 | 96.3 % |
 | Angular | `allyproof/autocomplete-valid` | 1.3.5 | 78 of 78 | 96.2 % |
-| Astro | `allyproof/button-name` | 4.1.2 | 80 of 80 | 96.3 % |
-| Astro | `astro/jsx-a11y/alt-text` | 1.1.1 | 60 of 60 | 95.1 % |
-| Astro | `astro/jsx-a11y/anchor-has-content` | 2.4.4, 4.1.2 | 79 of 79 | 96.2 % |
+| Astro | `allyproof/button-name` | 4.1.2 | 88 of 88 | 96.6 % |
+| Astro | `astro/jsx-a11y/alt-text` | 1.1.1 | 109 of 109 | 97.2 % |
+| Astro | `astro/jsx-a11y/anchor-has-content` | 2.4.4, 4.1.2 | 105 of 105 | 97.1 % |
 | Astro | `astro/jsx-a11y/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | Astro | `astro/jsx-a11y/aria-proptypes` | 4.1.2 | 80 of 80 | 96.3 % |
 | Astro | `astro/jsx-a11y/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | Astro | `astro/jsx-a11y/heading-has-content` | 2.4.6, 1.3.1 | 78 of 78 | 96.2 % |
-| Astro | `astro/jsx-a11y/no-aria-hidden-on-focusable` | 4.1.2 | 80 of 80 | 96.3 % |
-| Astro | `astro/jsx-a11y/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
+| Astro | `astro/jsx-a11y/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | Astro | `astro/jsx-a11y/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | HTML | `aria-allowed-attr` | 4.1.2 | 78 of 78 | 96.2 % |
 | HTML | `aria-hidden-body` | 1.3.1, 4.1.2 | 80 of 80 | 96.3 % |
 | HTML | `aria-valid-attr` | 4.1.2 | 77 of 77 | 96.1 % |
 | HTML | `autocomplete-valid` | 1.3.5 | 85 of 85 | 96.5 % |
 | HTML | `button-name` | 4.1.2 | 74 of 74 | 96.0 % |
-| HTML | `document-title` | 2.4.2 | 84 of 84 | 96.4 % |
-| HTML | `html-has-lang` | 3.1.1 | 88 of 88 | 96.6 % |
 | HTML | `html-lang-valid` | 3.1.1 | 85 of 85 | 96.5 % |
 | HTML | `image-alt` | 1.1.1 | 205 of 205 | 98.5 % |
 | HTML | `label` | 4.1.2 | 85 of 85 | 96.5 % |
 | HTML | `link-name` | 2.4.4, 4.1.2 | 108 of 108 | 97.2 % |
 | HTML | `valid-lang` | 3.1.2 | 80 of 80 | 96.3 % |
-| JSX | `allyproof/button-name` | 4.1.2 | 80 of 80 | 96.3 % |
-| JSX | `jsx-a11y-x/alt-text` | 1.1.1 | 74 of 74 | 96.0 % |
-| JSX | `jsx-a11y-x/anchor-has-content` | 2.4.4, 4.1.2 | 80 of 80 | 96.3 % |
+| JSX | `allyproof/button-name` | 4.1.2 | 86 of 86 | 96.5 % |
+| JSX | `jsx-a11y-x/alt-text` | 1.1.1 | 89 of 89 | 96.6 % |
+| JSX | `jsx-a11y-x/anchor-has-content` | 2.4.4, 4.1.2 | 84 of 84 | 96.4 % |
 | JSX | `jsx-a11y-x/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/aria-proptypes` | 4.1.2 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/autocomplete-valid` | 1.3.5 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 76 of 76 | 96.1 % |
-| JSX | `jsx-a11y-x/label-has-associated-control` | 1.3.1, 4.1.2 | 76 of 76 | 96.1 % |
-| JSX | `jsx-a11y-x/no-aria-hidden-on-focusable` | 4.1.2 | 80 of 80 | 96.3 % |
-| JSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
+| JSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | JSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_consider_explicit_label` | 4.1.2, 2.4.4 | 119 of 119 | 97.5 % |
 | Svelte | `svelte/a11y_incorrect_aria_attribute_type_token` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -119,13 +113,12 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | TSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 63 of 63 | 95.3 % |
 | TSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
-| Vue | `vuejs-accessibility/alt-text` | 1.1.1 | 123 of 123 | 97.5 % |
-| Vue | `vuejs-accessibility/anchor-has-content` | 2.4.4, 4.1.2 | 81 of 81 | 96.3 % |
+| Vue | `vuejs-accessibility/alt-text` | 1.1.1 | 134 of 134 | 97.7 % |
+| Vue | `vuejs-accessibility/anchor-has-content` | 2.4.4, 4.1.2 | 86 of 86 | 96.5 % |
 | Vue | `vuejs-accessibility/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | Vue | `vuejs-accessibility/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | Vue | `vuejs-accessibility/heading-has-content` | 2.4.6, 1.3.1 | 79 of 79 | 96.2 % |
-| Vue | `vuejs-accessibility/iframe-has-title` | 4.1.2 | 65 of 65 | 95.4 % |
-| Vue | `vuejs-accessibility/label-has-for` | 1.3.1, 4.1.2 | 84 of 84 | 96.4 % |
+| Vue | `vuejs-accessibility/iframe-has-title` | 4.1.2 | 69 of 69 | 95.7 % |
 | Vue | `vuejs-accessibility/no-aria-hidden-on-focusable` | 4.1.2 | 82 of 82 | 96.4 % |
 | Vue | `vuejs-accessibility/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 

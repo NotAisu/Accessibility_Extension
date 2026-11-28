@@ -33,7 +33,7 @@ import * as source from '../../src/core/analysis';
 import type { Finding, NeedsReview, TextRange } from '../../src/core/analysis';
 import type { CheckOutput, Location } from '../../src/cli/output';
 import { GroundTruthSet, Tally, addTallies, precision, recall, scoreCase } from './ground-truth';
-import { CaseJudgements, Judged, ProofStatus, addJudged, caseChanges, judgeCase, judgeMatches, lineAt, proofChanges, proofStatus, repeatedEvidence, ruleMatches } from './proof';
+import { CaseJudgements, Judged, MIN_FIELD_FILES, ProofStatus, addJudged, caseChanges, judgeCase, judgeMatches, lineAt, proofChanges, proofStatus, repeatedEvidence, ruleMatches } from './proof';
 
 const SETS = ['act', 'jsx-a11y', 'vuejs-accessibility', 'own', 'svelte', 'astro', 'angular-eslint', 'field', 'injection']
     .filter(name => fs.existsSync(path.join(__dirname, name, 'expectations.json')));
@@ -57,11 +57,13 @@ interface Measured {
     scoresByLanguage: Map<string, Scores>;
     proof: ProofStatus;
     cases: CaseJudgements;
+    fieldFiles: Map<string, number>;
 }
 
 async function measure(analyse: Analyse, silent: Set<string>): Promise<Measured> {
     const totals = new Map<string, Map<string, Tally>>();
     const judged = new Map<string, Map<string, Judged>>();
+    const fieldFiles = new Map<string, number>();
     const cases: CaseJudgements = {};
     const failingCaseFindings = new Map<string, number>();
     const repeated = repeatedEvidence();
@@ -85,6 +87,7 @@ async function measure(analyse: Analyse, silent: Set<string>): Promise<Measured>
                 const earlier = repeated(testCase.languageId, `${name}/${testCase.file}`, text, testCase.expect);
                 if (earlier) repeats.push(`${name}/${testCase.file} repeats ${earlier}`);
                 else {
+                    if (name === 'field') fieldFiles.set(testCase.languageId, (fieldFiles.get(testCase.languageId) ?? 0) + 1);
                     if (!judged.has(testCase.languageId)) judged.set(testCase.languageId, new Map());
                     addJudged(judged.get(testCase.languageId)!, judgeMatches(testCase, matches));
                     const judgement = judgeCase(testCase, matches);
@@ -105,7 +108,7 @@ async function measure(analyse: Analyse, silent: Set<string>): Promise<Measured>
         }
         scoresByLanguage.set(languageId, scores);
     }
-    return { scoresByLanguage, proof: proofStatus(judged), cases };
+    return { scoresByLanguage, proof: proofStatus(judged, undefined, fieldFiles), cases, fieldFiles };
 }
 
 function round(value: number | null): number | null {
@@ -200,13 +203,19 @@ function writeMeasured(file: string, measured: Measured): void {
     fs.writeFileSync(file, JSON.stringify({
         scores: Object.fromEntries(measured.scoresByLanguage),
         proof: measured.proof,
-        cases: measured.cases
+        cases: measured.cases,
+        fieldFiles: Object.fromEntries(measured.fieldFiles)
     }) + '\n');
 }
 
 function readMeasured(file: string): Measured {
-    const parsed = JSON.parse(fs.readFileSync(file, 'utf-8')) as { scores: Record<string, Scores>; proof: ProofStatus; cases: CaseJudgements };
-    return { scoresByLanguage: new Map(Object.entries(parsed.scores)), proof: parsed.proof, cases: parsed.cases };
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf-8')) as { scores: Record<string, Scores>; proof: ProofStatus; cases: CaseJudgements; fieldFiles?: Record<string, number> };
+    return {
+        scoresByLanguage: new Map(Object.entries(parsed.scores)),
+        proof: parsed.proof,
+        cases: parsed.cases,
+        fieldFiles: new Map(Object.entries(parsed.fieldFiles ?? {}))
+    };
 }
 
 // Every score and the proof status through the server, which must equal the source's exactly
@@ -250,7 +259,7 @@ async function main() {
     const save = argValue('--save');
     const silent = new Set<string>();
     const measured = await measure(loadAnalyse(), silent);
-    const { scoresByLanguage, proof, cases } = measured;
+    const { scoresByLanguage, proof, cases, fieldFiles } = measured;
     const update = process.argv.includes('--update');
     const problems = [...silent].map(languageId => `${languageId}: no Findings on the cases that expect one`);
     if (update && problems.length > 0) {
@@ -275,6 +284,7 @@ async function main() {
             problems.push(...regressions(scores, baseline).map(problem => `${languageId} ${problem}`));
         }
     }
+    printFieldCounts(scoresByLanguage.keys(), fieldFiles);
     printProof(proof);
     const changes = caseChanges(readCaseBaselines(), cases);
     if (changes.length > 0) console.log(`\nPer-case changes against the baseline:\n  ${changes.join('\n  ')}`);
@@ -322,6 +332,14 @@ function writeCaseBaselines(cases: CaseJudgements): void {
     for (const [languageId, byFile] of Object.entries(cases)) {
         const lines = Object.keys(byFile).sort().map(file => `  ${JSON.stringify(file)}: ${JSON.stringify(byFile[file])}`);
         fs.writeFileSync(path.join(CASE_BASELINES, `${languageId}.json`), `{\n${lines.join(',\n')}\n}\n`);
+    }
+}
+
+function printFieldCounts(languages: Iterable<string>, fieldFiles: Map<string, number>): void {
+    console.log(`\nField set size per language (minimum ${MIN_FIELD_FILES} for Proven rules)`);
+    for (const languageId of [...languages].sort()) {
+        const count = fieldFiles.get(languageId) ?? 0;
+        console.log(`  ${languageId.padEnd(16)} ${String(count).padStart(4)} / ${MIN_FIELD_FILES}${count >= MIN_FIELD_FILES ? '' : '  below minimum'}`);
     }
 }
 
