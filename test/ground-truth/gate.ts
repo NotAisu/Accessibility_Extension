@@ -108,7 +108,7 @@ async function measure(analyse: Analyse, silent: Set<string>): Promise<Measured>
         }
         scoresByLanguage.set(languageId, scores);
     }
-    return { scoresByLanguage, proof: proofStatus(judged, undefined, fieldFiles), cases, fieldFiles };
+    return { scoresByLanguage, proof: proofStatus(judged, fieldFiles), cases, fieldFiles };
 }
 
 function round(value: number | null): number | null {

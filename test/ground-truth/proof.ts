@@ -221,16 +221,16 @@ function upperTail(k: number, n: number, p: number): number {
 /**
  * The proof status of every rule with evidence, from its judged matches per language.
  * A rule is proven only when its precision lower bound clears THRESHOLD, it is not a Best-practice rule,
- * and its language has at least MIN_FIELD_FILES unique field-set files (when fieldFiles is provided).
+ * and its language has at least MIN_FIELD_FILES unique field-set files (ADR 0005).
  */
 export function proofStatus(
     judgedByLanguage: Map<string, Map<string, Judged>>,
-    bestPractice: Record<string, string[]> = BEST_PRACTICE_RULES,
-    fieldFiles?: Map<string, number>
+    fieldFiles: Map<string, number>,
+    bestPractice: Record<string, string[]> = BEST_PRACTICE_RULES
 ): ProofStatus {
     const rules: ProofStatus['rules'] = {};
     for (const languageId of [...judgedByLanguage.keys()].sort()) {
-        const enoughField = fieldFiles === undefined || (fieldFiles.get(languageId) ?? 0) >= MIN_FIELD_FILES;
+        const enoughField = (fieldFiles.get(languageId) ?? 0) >= MIN_FIELD_FILES;
         for (const [ruleId, j] of [...judgedByLanguage.get(languageId)!].sort(([a], [b]) => a.localeCompare(b))) {
             const bound = lowerBound(j.correct, j.correct + j.wrong);
             (rules[ruleId] ??= {})[languageId] = {

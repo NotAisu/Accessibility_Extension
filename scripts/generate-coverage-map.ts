@@ -125,10 +125,7 @@ export function buildCoverageMap(): CoverageRow[] {
         }
     }
 
-    const sortProven = (items: ProvenRuleCoverage[]): ProvenRuleCoverage[] =>
-        [...items].sort((a, b) => a.languageLabel.localeCompare(b.languageLabel) || a.ruleId.localeCompare(b.ruleId));
-
-    const sortBestPractice = (items: BestPracticeRuleCoverage[]): BestPracticeRuleCoverage[] =>
+    const sortByLanguageAndRule = <T extends { languageLabel: string; ruleId: string }>(items: T[]): T[] =>
         [...items].sort((a, b) => a.languageLabel.localeCompare(b.languageLabel) || a.ruleId.localeCompare(b.ruleId));
 
     return TARGET_CRITERIA.map(criterion => {
@@ -141,8 +138,8 @@ export function buildCoverageMap(): CoverageRow[] {
             url: criterionUrl(criterion),
             level: assigned.level,
             layer: assigned.layer,
-            provenRules: isCheck ? sortProven(provenByCriterion.get(criterion) ?? []) : [],
-            bestPracticeRules: isCheck ? sortBestPractice(bestPracticeByCriterion.get(criterion) ?? []) : []
+            provenRules: isCheck ? sortByLanguageAndRule(provenByCriterion.get(criterion) ?? []) : [],
+            bestPracticeRules: isCheck ? sortByLanguageAndRule(bestPracticeByCriterion.get(criterion) ?? []) : []
         };
     });
 }

@@ -105,11 +105,13 @@ describe('proof of a rule\'s precision', () => {
         });
     });
 
+    const enoughField = (...languages: string[]) => new Map(languages.map(lang => [lang, MIN_FIELD_FILES]));
+
     it('proves a rule per language only on its own evidence', () => {
         const status = proofStatus(new Map([
             ['html', new Map([['image-alt', { correct: 59, wrong: 0 }], ['label', { correct: 10, wrong: 0 }]])],
             ['vue', new Map([['image-alt', { correct: 3, wrong: 1 }]])]
-        ]));
+        ]), enoughField('html', 'vue'));
         assert.strictEqual(status.rules['image-alt'].html.proven, true);
         assert.strictEqual(status.rules['image-alt'].vue.proven, false);
         assert.strictEqual(status.rules.label.html.proven, false);
@@ -119,7 +121,7 @@ describe('proof of a rule\'s precision', () => {
         const status = proofStatus(new Map([
             ['javascriptreact', new Map([['jsx-a11y-x/tabindex-no-positive', { correct: 300, wrong: 0 }], ['jsx-a11y-x/alt-text', { correct: 300, wrong: 0 }]])],
             ['vue', new Map([['jsx-a11y-x/tabindex-no-positive', { correct: 300, wrong: 0 }]])]
-        ]), { javascriptreact: ['jsx-a11y-x/tabindex-no-positive'] });
+        ]), enoughField('javascriptreact', 'vue'), { javascriptreact: ['jsx-a11y-x/tabindex-no-positive'] });
         assert.strictEqual(status.rules['jsx-a11y-x/tabindex-no-positive'].javascriptreact.proven, false);
         assert.strictEqual(status.rules['jsx-a11y-x/tabindex-no-positive'].vue.proven, true);
         assert.strictEqual(status.rules['jsx-a11y-x/alt-text'].javascriptreact.proven, true);
@@ -131,7 +133,7 @@ describe('proof of a rule\'s precision', () => {
             ['vue', new Map([['vuejs-accessibility/alt-text', { correct: 120, wrong: 0 }]])]
         ]);
         const fieldFiles = new Map([['astro', MIN_FIELD_FILES - 1], ['vue', MIN_FIELD_FILES]]);
-        const status = proofStatus(evidence, {}, fieldFiles);
+        const status = proofStatus(evidence, fieldFiles, {});
 
         assert.strictEqual(MIN_FIELD_FILES, 100);
         assert.strictEqual(status.rules['astro/jsx-a11y/alt-text'].astro.proven, false);
@@ -142,7 +144,7 @@ describe('proof of a rule\'s precision', () => {
         assert.ok(BEST_PRACTICE_RULES.html.includes('@html-eslint/no-positive-tabindex'));
         assert.ok(BEST_PRACTICE_RULES.typescriptreact.includes('jsx-a11y-x/anchor-ambiguous-text'));
         assert.ok(BEST_PRACTICE_RULES.astro.includes('astro/jsx-a11y/anchor-ambiguous-text'));
-        const status = proofStatus(new Map([['html', new Map([['@html-eslint/no-positive-tabindex', { correct: 300, wrong: 0 }]])]]));
+        const status = proofStatus(new Map([['html', new Map([['@html-eslint/no-positive-tabindex', { correct: 300, wrong: 0 }]])]]), enoughField('html'));
         assert.strictEqual(status.rules['@html-eslint/no-positive-tabindex'].html.proven, false);
     });
 });
