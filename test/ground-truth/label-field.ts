@@ -12,12 +12,13 @@
  * process per labeller; without it, run the two labellers yourself and run the command again.
  *
  * Once both labels exist, only the labels both agree on are written to the field set. A criterion one labeller
- * says fails and the other says passes, or whose failing lines differ at a line the Check reported, is a
- * disagreement: the case is reported and stays unlabelled. Close calls (an unsure verdict, a failure only one
- * labeller found where the Check reported nothing) leave that criterion unlabelled.
+ * says fails and the other says passes, or whose failing lines differ, is a disagreement: the case is reported
+ * and stays unlabelled. Close calls (an unsure verdict, or a criterion judged by one labeller only) leave that
+ * criterion unlabelled.
  */
 import '../esm-only-packages';
 import { execSync } from 'child_process';
+import * as crypto from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { analyse } from '../../src/core/analysis';
@@ -119,7 +120,8 @@ export async function labelField(options: LabelFieldOptions): Promise<LabelField
             report.rejected.push(`${name}: already in the field set`);
             continue;
         }
-        const id = caseFile.replace(/[\\/]/g, '__');
+        const hash = crypto.createHash('sha256').update(`${source.repo}\0${source.commit}\0${source.file}`).digest('hex').slice(0, 12);
+        const id = `${caseFile.replace(/[\\/]/g, '__')}--${hash}`;
         const candidateFile = path.join(options.workDir, 'candidates', `${id}.json`);
         if (fs.existsSync(candidateFile)) {
             // prepared by an earlier run: its text still counts, so a later repeat of it is rejected
@@ -145,7 +147,7 @@ export async function labelField(options: LabelFieldOptions): Promise<LabelField
         }
         if (!labels.first || !labels.second) continue;
 
-        const agreed = agree(candidate, labels.first, labels.second);
+        const agreed = agree(labels.first, labels.second);
         report.closeCalls.push(...agreed.closeCalls.map(c => `${name}: ${c}`));
         if (agreed.disagreements.length > 0) {
             report.disagreements.push(...agreed.disagreements.map(d => `${name}: ${d}, left unlabelled`));
@@ -282,13 +284,12 @@ interface Agreement {
 }
 
 /** The labels both labellers agree on, the criteria they disagree on and the close calls. */
-export function agree(candidate: Pick<Candidate, 'matches'>, first: Labels, second: Labels): Agreement {
+export function agree(first: Labels, second: Labels): Agreement {
     const result: Agreement = { expect: [], reasons: [], disagreements: [], closeCalls: [] };
     const criteria = [...new Set([...first.criteria, ...second.criteria].map(l => l.criterion))].sort(byCriterion);
     for (const criterion of criteria) {
         const a = first.criteria.find(l => l.criterion === criterion);
         const b = second.criteria.find(l => l.criterion === criterion);
-        const reported = new Set(candidate.matches.filter(m => m.criteria.includes(criterion)).map(m => m.line));
         if (!a || !b) {
             result.closeCalls.push(`${criterion} judged by one labeller only (${(a ?? b)!.verdict})`);
         } else if (a.verdict === 'unsure' || b.verdict === 'unsure') {
@@ -303,11 +304,10 @@ export function agree(candidate: Pick<Candidate, 'matches'>, first: Labels, seco
             const linesB = new Set(b.lines);
             const both = [...linesA].filter(l => linesB.has(l)).sort((x, y) => x - y);
             const disputed = [...new Set([...linesA, ...linesB])].filter(l => !(linesA.has(l) && linesB.has(l))).sort((x, y) => x - y);
-            if (disputed.some(l => reported.has(l))) {
+            if (disputed.length > 0) {
                 result.disagreements.push(`${criterion} fails at lines ${[...linesA].join(', ')} / ${[...linesB].join(', ')}`);
                 continue;
             }
-            if (disputed.length > 0) result.closeCalls.push(`${criterion} at line ${disputed.join(', ')} found by one labeller only`);
             if (both.length === 0) continue;
             result.expect.push(...both.map(line => ({ criterion, line })));
             result.reasons.push(`${criterion} fails at line ${both.join(', ')}: ${a.reason}`);

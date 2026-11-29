@@ -33,14 +33,24 @@ const indexHtmlPath = path.join(siteDir, 'index.html');
 const llmsTxtPath = path.join(siteDir, 'llms.txt');
 const pagesWorkflowPath = path.join(root, '.github', 'workflows', 'pages.yml');
 
-function provenRuleCount(): number {
+function provenTotals(): { count: number; correct: number; total: number } {
     let count = 0;
+    let correct = 0;
+    let total = 0;
     for (const langs of Object.values(proofStatus.rules)) {
         for (const entry of Object.values(langs)) {
-            if (entry.proven) count++;
+            if (entry.proven) {
+                count++;
+                correct += entry.correct;
+                total += entry.correct + entry.wrong;
+            }
         }
     }
-    return count;
+    return { count, correct, total };
+}
+
+function provenRuleCount(): number {
+    return provenTotals().count;
 }
 
 describe('Static documentation site, llms.txt and Pages workflow (#112)', () => {
@@ -99,6 +109,19 @@ describe('Static documentation site, llms.txt and Pages workflow (#112)', () => 
         assert.match(llms, /offline/i);
         assert.match(llms, /no telemetry|zero[- ]telemetry/i);
         assert.match(llms, /never execut|zero workspace.*execut|parsed, never run/i);
+
+        // Headline proof numbers and bound method match proof-status.json and ADR 0005
+        const totals = provenTotals();
+        assert.ok(
+            llms.includes(`${totals.count} Proven rules`),
+            `site/llms.txt must match proof-status.json (${totals.count} Proven rules)`
+        );
+        assert.ok(
+            llms.includes(`${totals.correct.toLocaleString('en-US')} of ${totals.total.toLocaleString('en-US')} correct`),
+            `site/llms.txt must match proof-status.json (${totals.correct.toLocaleString('en-US')} of ${totals.total.toLocaleString('en-US')} correct)`
+        );
+        assert.ok(llms.includes('Clopper-Pearson'), 'site/llms.txt must name the Clopper-Pearson lower bound (ADR 0005)');
+        assert.doesNotMatch(llms, /Wilson/i, 'site/llms.txt must not claim a Wilson bound');
     });
 
     it('keeps site/index.html strictly static with zero scripts, zero trackers/CDNs, and links to llms.txt', () => {

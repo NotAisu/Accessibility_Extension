@@ -56,7 +56,7 @@ Allyproof checks source code statically while you write, in CI, or inside coding
 
 ## Proof & Reproducible Agent Eval
 
-- Ground-truth evidence: `src/core/proof-status.json` and `test/ground-truth/` (57 Proven rules, 5,400/5,400 correct, 100% measured precision, >= 95% Wilson lower bound at 95% confidence).
+- Ground-truth evidence: `src/core/proof-status.json` and `test/ground-truth/` (57 Proven rules, 4,987/4,987 correct, 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence).
 - Local agent evaluation harness (without vs. with Allyproof MCP + Skill):
   - `npm run bundle`
   - `npm run eval:agent -- --dry-run --limit 1`

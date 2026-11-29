@@ -113,4 +113,35 @@ describe('field labelling with two labellers', () => {
         assert.deepStrictEqual(report.written, ['acme_shop/src/index.html']);
         assert.deepStrictEqual(report.waiting, []);
     });
+
+    it('leaves the case unlabelled when labellers disagree on failing lines even outside Check matches', async () => {
+        let call = 0;
+        const report = await run(() => JSON.stringify(call++ === 0
+            ? { criteria: [{ criterion: '1.1.1', verdict: 'fails', lines: [5, 6], reason: 'both imgs fail' }] }
+            : IMG_FAILS
+        ));
+
+        assert.deepStrictEqual(report.written, []);
+        assert.match(report.disagreements.join('\n'), /1\.1\.1 fails at lines 5, 6 \/ 5/);
+        assert.deepStrictEqual(field().cases, []);
+    });
+
+    it('keys cached candidates by commit so a new revision does not reuse earlier labels', async () => {
+        const commitB = 'b'.repeat(40);
+        const pageB = PAGE.replace('<img src="logo.png">', '<img src="hero.png">');
+        const shopB: FieldSource = { repo: 'acme/shop', commit: commitB, file: 'src/index.html' };
+        const servedB: Record<string, string> = {
+            ...files,
+            [`https://raw.githubusercontent.com/acme/shop/${commitB}/src/index.html`]: pageB,
+            [`https://raw.githubusercontent.com/acme/shop/${commitB}/LICENSE`]: MIT
+        };
+
+        const firstRun = await run(undefined, [shop], servedB);
+        assert.strictEqual(firstRun.waiting.length, 2);
+
+        const secondRun = await run(() => JSON.stringify(IMG_FAILS), [shopB], servedB);
+        assert.deepStrictEqual(secondRun.written, ['acme_shop/src/index.html']);
+        assert.match(field().cases[0].note!, new RegExp(`blob/${commitB}/src/index.html`));
+        assert.strictEqual(fs.readFileSync(path.join(fieldDir, 'acme_shop/src/index.html'), 'utf-8'), pageB);
+    });
 });
