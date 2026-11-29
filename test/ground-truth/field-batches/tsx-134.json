@@ -1,0 +1,622 @@
+[
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Platform/Webhooks/PlatformWebhooksEndpointList.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Settings/Database/DatabaseReadOnlyAlert.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/routes/integrations/vercel/install.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/ui/Charts/ComposedChart.utils.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/layouts/Navigation/LayoutHeader/FeedbackDropdown/FeedbackWidget.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Organization/GeneralSettings/DeleteOrganizationButton.SingleAck.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Home/ProjectList/ProjectTableRow.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Functions/TerminalInstructions.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Integrations/Vault/Secrets/SecretRow.tsx"
+  },
+  {
+    "repo": "supabase/supabase",
+    "commit": "4e589266af55a4937a676d3fe8ab5ee16ed02426",
+    "file": "apps/studio/components/interfaces/Storage/BucketFilePickerDialog/BucketFilePickerRow.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/topics/scatter/TopicMapCanvas.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/components/ui/IOSection.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/evals/v2/components/Evaluators/Judges/PromptVariableEditor/PromptVariableEditor.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/onboarding/components/OnboardingSurvey.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/traces/components/TraceSearchListItem.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/traces/components/VirtualizedTreeNodeWrapper.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/batch-actions/components/RunEvaluationDialog/EvaluatorSelectionStep.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/automations/components/AutomationSidebar.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/features/ai-gateway/components/TeamInviteFields/components/MemberSuggestionRow.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/components/design-system/internal/InputControl/InputControl.tsx"
+  },
+  {
+    "repo": "langfuse/langfuse",
+    "commit": "ab0535959f3d941d9c2e29574b0d2e19f1f661d5",
+    "file": "web/src/components/AsyncAutocompleteInput/AsyncAutocompleteInput.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/AppSidebar/SidebarResizeHandle.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/VideoPoster.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/CalendarView/CalendarGrid.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/AppSidebar/SpaceSwitcher.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/MemoMetadata/Attachment/AudioAttachmentItem.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/CalendarView/MonthPicker.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/MemoMetadata/Attachment/AttachmentCard.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/AttachmentLibrary/AttachmentMediaGrid.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/MemoMetadata/Relation/LinkMemoDialog.tsx"
+  },
+  {
+    "repo": "usememos/memos",
+    "commit": "09a874553a767d0b627c430b896809cf4cf8c3e6",
+    "file": "web/src/components/MemoEditor/edit/components/FocusModeOverlay.tsx"
+  },
+  {
+    "repo": "umami-software/umami",
+    "commit": "dbb8d606fbd4e99220fb83bcb4abad3e0f97f42a",
+    "file": "src/app/layout.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/session-recordings/player/controller/ClipRecording.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/web-analytics/tabs/marketing-analytics/frontend/components/settings/AttributionSettings.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/resource-transfer/ResourceTransfer.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/lib/integrations/PosthogConnect.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/web-analytics/CalendarHeatMap/CalendarHeatMapCell.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/web-analytics/WebAnalyticsHeaderButtons.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/debug/signals/SimulationControls.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/layout/navigation-3000/sidepanel/SidePanel.tsx"
+  },
+  {
+    "repo": "triggerdotdev/trigger.dev",
+    "commit": "5f330eee82239b9f7adc909abafd3280e0a25aec",
+    "file": "apps/webapp/app/components/primitives/Input.tsx"
+  },
+  {
+    "repo": "medusajs/medusa",
+    "commit": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+    "file": "packages/admin/dashboard/src/routes/products/common/components/category-combobox/category-combobox.tsx"
+  },
+  {
+    "repo": "medusajs/medusa",
+    "commit": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+    "file": "packages/admin/dashboard/src/routes/products/product-image-variants-edit/product-image-variants-edit.tsx"
+  },
+  {
+    "repo": "medusajs/medusa",
+    "commit": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+    "file": "packages/admin/dashboard/src/routes/products/product-detail/components/product-media-section/product-media-section.tsx"
+  },
+  {
+    "repo": "payloadcms/payload",
+    "commit": "9402c414cfb0b4b863d52a8ad3b5e99bad2025f9",
+    "file": "packages/ui/src/elements/CommandPalette/index.tsx"
+  },
+  {
+    "repo": "payloadcms/payload",
+    "commit": "9402c414cfb0b4b863d52a8ad3b5e99bad2025f9",
+    "file": "packages/ui/src/elements/FileManager/FilePreview/AudioPreview/index.tsx"
+  },
+  {
+    "repo": "payloadcms/payload",
+    "commit": "9402c414cfb0b4b863d52a8ad3b5e99bad2025f9",
+    "file": "packages/ui/src/elements/FileManager/FilePreview/VideoPreview/index.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/skeleton/Title.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/splitter/SplitBar.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/radio/radio.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/checkbox/Checkbox.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/form/FormItemLabel.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/popconfirm/PurePanel.tsx"
+  },
+  {
+    "repo": "ant-design/ant-design",
+    "commit": "933dfcf58fb056525b9a549b6d819b7ed84159f0",
+    "file": "components/layout/Sider.tsx"
+  },
+  {
+    "repo": "carbon-design-system/carbon",
+    "commit": "ee5f318855db9a30f7cc2e3d72b8da5c8fdab915",
+    "file": "packages/react/src/components/ProgressBar/ProgressBar.tsx"
+  },
+  {
+    "repo": "carbon-design-system/carbon",
+    "commit": "ee5f318855db9a30f7cc2e3d72b8da5c8fdab915",
+    "file": "packages/react/src/components/Copy/Copy-test.tsx"
+  },
+  {
+    "repo": "carbon-design-system/carbon",
+    "commit": "ee5f318855db9a30f7cc2e3d72b8da5c8fdab915",
+    "file": "packages/react/src/components/CopyButton/CopyButton-test.tsx"
+  },
+  {
+    "repo": "carbon-design-system/carbon",
+    "commit": "ee5f318855db9a30f7cc2e3d72b8da5c8fdab915",
+    "file": "packages/react/src/components/InlineCheckbox/InlineCheckbox.tsx"
+  },
+  {
+    "repo": "carbon-design-system/carbon",
+    "commit": "ee5f318855db9a30f7cc2e3d72b8da5c8fdab915",
+    "file": "packages/react/src/components/Toggle/Toggle.tsx"
+  },
+  {
+    "repo": "carbon-design-system/carbon",
+    "commit": "ee5f318855db9a30f7cc2e3d72b8da5c8fdab915",
+    "file": "packages/react/src/components/ListBox/ListBoxSelection.tsx"
+  },
+  {
+    "repo": "palantir/blueprint",
+    "commit": "3f30780f4e8239e2ac6e46383928171bee13f92c",
+    "file": "packages/core/src/components/tabs/tabs.tsx"
+  },
+  {
+    "repo": "palantir/blueprint",
+    "commit": "3f30780f4e8239e2ac6e46383928171bee13f92c",
+    "file": "packages/core/src/components/section/section.tsx"
+  },
+  {
+    "repo": "storybookjs/storybook",
+    "commit": "01e7d8eedaa63e879f6fae366f95ddf659c7d2c1",
+    "file": "code/core/src/components/components/Form/Select.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/desktop/dialogs/setting/workspace-setting/integration/readwise/import-dialog.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/components/affine/onboarding/articles/article-1.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/components/affine/onboarding/articles/article-0.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/components/affine/onboarding/articles/article-4.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/components/affine/onboarding/articles/article-2.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/components/affine/onboarding/articles/article-3.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/desktop/dialogs/setting/issue-feedback-modal/index.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/desktop/pages/workspace/detail-page/tabs/journal/calendar-events.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/components/affine/onboarding/switch-widgets/block.tsx"
+  },
+  {
+    "repo": "toeverything/AFFiNE",
+    "commit": "bae99fcecd83806c3c33a1c7028552fa65c610af",
+    "file": "packages/frontend/core/src/desktop/dialogs/collection-editor/edit-collection.tsx"
+  },
+  {
+    "repo": "vercel/commerce",
+    "commit": "f7521d57d29f0eb3d23c1399cf9bb299d61fcd21",
+    "file": "components/layout/search/filter/dropdown.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/Editor/CustomWidgetBuilder/Preview/Debugger/index.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/Templates/DatasourceChip.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/components/editorComponents/Debugger/LogItem/LogItem.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/widgets/wds/WDSCustomWidget/component/index.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/widgets/VideoWidget/component/PopoverVideo.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/widgets/TableWidget/component/TableFilterPaneContent.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/Editor/gitSync/Tabs/Deploy.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/Editor/CustomWidgetBuilder/Editor/References/events.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/widgets/ButtonWidget/component/index.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/Templates/TemplatesModal/TemplateDetailedView.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/AppIDE/components/AppSettings/components/DraggablePageList.tsx"
+  },
+  {
+    "repo": "appsmithorg/appsmith",
+    "commit": "76ace5ea8351f914b14efa1706a2b431819f65ad",
+    "file": "app/client/src/pages/Editor/CustomWidgetBuilder/Preview/Debugger/counter.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/components/RadioGroup/RadioGroup.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Graphing/DashboardOverview.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Player/PlayerCommentCanvas/PlayerSessionComment/PlayerSessionComment.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Graphing/components/LineChart.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/components/Header/UserDropdown/UserDropdown.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Player/Toolbar/TimelineIndicators/TimelinePopover/TimelinePopover.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Graphing/components/BarChart.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Buttons/CanvasV2.tsx"
+  },
+  {
+    "repo": "highlight/highlight",
+    "commit": "3bf002113e555d1ba3d4df648ed44e3503a27e96",
+    "file": "frontend/src/pages/Player/SessionView.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/store/src/components/auth/LoginView.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/auth-headless/src/pages/posts/create.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/base-headless/src/pages/posts/create.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/store/src/components/ui/Sidebar/Sidebar.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/pixels-admin/src/components/canvas/item.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/with-persist-query/src/pages/posts/list.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/blog-refine-daisyui/src/pages/products/edit.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/form-save-and-continue/src/pages/posts/create.tsx"
+  },
+  {
+    "repo": "refinedev/refine",
+    "commit": "2352eb5b6539e2f39ad9aef652279ad1dcf2c467",
+    "file": "examples/with-react-toastify/src/pages/posts/create.tsx"
+  },
+  {
+    "repo": "Infisical/infisical",
+    "commit": "33134ba39a3fbdcc560057e157970c96d745d6a1",
+    "file": "frontend/src/pages/cert-manager/CertificatesPage/components/SaveViewModal.tsx"
+  },
+  {
+    "repo": "Infisical/infisical",
+    "commit": "33134ba39a3fbdcc560057e157970c96d745d6a1",
+    "file": "frontend/src/pages/secret-manager/OverviewPage/components/SelectionPanel/components/BulkTagDialog/BulkTagDialog.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/app/builder/step-settings/code-settings/code-editor.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/app/builder/flow-canvas/nodes/note-node/note-drag-overlay.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/components/prompt-kit/file-upload.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/app/routes/platform/infra/workers/worker-groups/group-cards.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/components/custom/multi-select-piece-property.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/components/custom/home-button.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/features/chat/chat-input/file-input-preview.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/features/agents/agent-tools/components/mcp-tool.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/app/builder/piece-properties/text-input-with-mentions/components/function-search-popover.tsx"
+  },
+  {
+    "repo": "activepieces/activepieces",
+    "commit": "b541150a7d071d22a8d1ba9116b64ad638e38239",
+    "file": "packages/web/src/components/custom/markdown-input/index.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/notebooks/Notebook/NotebookJupyterToolbar.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/lib/components/ResultMenu/ResultMenu.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/experiments/ExperimentTabContent/CreateDraftExperimentCard.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/lib/components/Sharing/SharePasswordsTable.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/web-analytics/WebAnalyticsFilterPresets.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/max/messages/PlanningAnswer.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/web-analytics/CrossSellButtons/ReplayButton.tsx"
+  },
+  {
+    "repo": "PostHog/posthog",
+    "commit": "199f13f75412de1b4301402e3a7dee3cd93d3849",
+    "file": "frontend/src/scenes/data-warehouse/editor/QueryFiltersMenu.tsx"
+  }
+]

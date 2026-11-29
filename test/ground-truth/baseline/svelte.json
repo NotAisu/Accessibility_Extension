@@ -1,10 +1,10 @@
 {
   "1.1.1": {
     "precision": 1,
-    "recall": 1,
+    "recall": 0.978,
     "tp": 88,
     "fp": 0,
-    "fn": 0
+    "fn": 2
   },
   "1.2.2": {
     "precision": 1,
@@ -15,10 +15,10 @@
   },
   "1.3.1": {
     "precision": 1,
-    "recall": 1,
+    "recall": 0.947,
     "tp": 90,
     "fp": 0,
-    "fn": 0
+    "fn": 5
   },
   "1.3.5": {
     "precision": 1,
@@ -29,22 +29,29 @@
   },
   "1.4.3": {
     "precision": 1,
-    "recall": 1,
-    "tp": 2,
+    "recall": 0.429,
+    "tp": 6,
     "fp": 0,
-    "fn": 0
+    "fn": 8
   },
   "2.1.1": {
-    "precision": 1,
-    "recall": 1,
+    "precision": 0.923,
+    "recall": 0.857,
     "tp": 36,
-    "fp": 0,
-    "fn": 0
+    "fp": 3,
+    "fn": 6
   },
   "2.2.2": {
     "precision": 1,
     "recall": 1,
     "tp": 3,
+    "fp": 0,
+    "fn": 0
+  },
+  "2.4.1": {
+    "precision": null,
+    "recall": null,
+    "tp": 0,
     "fp": 0,
     "fn": 0
   },
@@ -69,6 +76,20 @@
     "fp": 0,
     "fn": 0
   },
+  "2.4.7": {
+    "precision": null,
+    "recall": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 1
+  },
+  "2.5.3": {
+    "precision": null,
+    "recall": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 1
+  },
   "2.5.8": {
     "precision": 1,
     "recall": 1,
@@ -83,6 +104,13 @@
     "fp": 0,
     "fn": 0
   },
+  "3.3.2": {
+    "precision": null,
+    "recall": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 1
+  },
   "3.3.8": {
     "precision": 1,
     "recall": 1,
@@ -92,9 +120,16 @@
   },
   "4.1.2": {
     "precision": 0.998,
-    "recall": 1,
-    "tp": 873,
+    "recall": 0.988,
+    "tp": 874,
     "fp": 2,
+    "fn": 11
+  },
+  "4.1.3": {
+    "precision": null,
+    "recall": null,
+    "tp": 0,
+    "fp": 0,
     "fn": 0
   }
 }

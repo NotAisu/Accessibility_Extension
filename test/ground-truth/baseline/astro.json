@@ -1,37 +1,44 @@
 {
   "1.1.1": {
-    "precision": 1,
+    "precision": 0.991,
     "recall": 1,
-    "tp": 61,
-    "fp": 0,
+    "tp": 110,
+    "fp": 1,
     "fn": 0
   },
   "1.3.1": {
-    "precision": 1,
+    "precision": 0.976,
     "recall": 0.984,
     "tp": 121,
-    "fp": 0,
+    "fp": 3,
     "fn": 2
   },
   "1.3.5": {
-    "precision": 1,
+    "precision": 0.979,
     "recall": 1,
     "tp": 47,
-    "fp": 0,
+    "fp": 1,
     "fn": 0
   },
   "1.4.3": {
+    "precision": 0.905,
+    "recall": 1,
+    "tp": 19,
+    "fp": 2,
+    "fn": 0
+  },
+  "1.4.11": {
     "precision": 1,
     "recall": 1,
-    "tp": 1,
+    "tp": 6,
     "fp": 0,
     "fn": 0
   },
   "2.1.1": {
-    "precision": 1,
+    "precision": 0.667,
     "recall": 1,
-    "tp": 1,
-    "fp": 0,
+    "tp": 2,
+    "fp": 1,
     "fn": 0
   },
   "2.4.3": {
@@ -42,9 +49,9 @@
     "fn": 0
   },
   "2.4.4": {
-    "precision": 0.972,
-    "recall": 0.991,
-    "tp": 106,
+    "precision": 0.978,
+    "recall": 0.992,
+    "tp": 132,
     "fp": 3,
     "fn": 1
   },
@@ -65,7 +72,7 @@
   "3.1.1": {
     "precision": 1,
     "recall": 1,
-    "tp": 1,
+    "tp": 5,
     "fp": 0,
     "fn": 0
   },
@@ -77,10 +84,10 @@
     "fn": 0
   },
   "4.1.2": {
-    "precision": 0.999,
-    "recall": 0.999,
-    "tp": 682,
-    "fp": 1,
-    "fn": 1
+    "precision": 0.977,
+    "recall": 0.996,
+    "tp": 725,
+    "fp": 17,
+    "fn": 3
   }
 }

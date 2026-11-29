@@ -1,0 +1,752 @@
+[
+  {
+    "repo": "creativetimofficial/material-tailwind-dashboard-react",
+    "commit": "721f312c444ee7caa300963a042915c6bdcc883b",
+    "file": "src/pages/auth/sign-in.jsx"
+  },
+  {
+    "repo": "creativetimofficial/material-tailwind-dashboard-react",
+    "commit": "721f312c444ee7caa300963a042915c6bdcc883b",
+    "file": "src/pages/auth/sign-up.jsx"
+  },
+  {
+    "repo": "preactjs/preact-www",
+    "commit": "f934b07c6929c03bc72701a9c141afdacfed481e",
+    "file": "src/components/tab-group/index.jsx"
+  },
+  {
+    "repo": "creativetimofficial/material-tailwind-kit-react",
+    "commit": "ced26a63621bfc90f0f6687a3e81107b87f5cbea",
+    "file": "src/pages/sign-in.jsx"
+  },
+  {
+    "repo": "creativetimofficial/material-tailwind-kit-react",
+    "commit": "ced26a63621bfc90f0f6687a3e81107b87f5cbea",
+    "file": "src/pages/home.jsx"
+  },
+  {
+    "repo": "creativetimofficial/material-tailwind-kit-react",
+    "commit": "ced26a63621bfc90f0f6687a3e81107b87f5cbea",
+    "file": "src/pages/sign-up.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "boilerplates/boilerplate-react/renderer/Link.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/base-url-cdn/renderer/PageShell.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/base-url-cdn-v1/renderer/PageShell.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/base-url-server/renderer/PageShell.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/base-url-server-v1/renderer/PageShell.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/base-url/renderer/PageShell.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/base-url-v1/renderer/PageShell.jsx"
+  },
+  {
+    "repo": "brillout/vite-plugin-ssr",
+    "commit": "c5948880ed4c5f2b4d88ed6c8bd387f75821ea6d",
+    "file": "examples/custom-preload-v1/renderer/PageLayout.jsx"
+  },
+  {
+    "repo": "lgf196/ant-simple-pro",
+    "commit": "f6613195ab949b067afa57cdf885373d8c6cc58e",
+    "file": "vue/src/components/for-editor/components/toolbar-right.jsx"
+  },
+  {
+    "repo": "itsDaiton/business-website-template",
+    "commit": "adf37c84bdede9f0022ddf7ac1985dc380cb0106",
+    "file": "src/components/Navbar.jsx"
+  },
+  {
+    "repo": "bensmithett/tropical",
+    "commit": "4e811f480bb2bd774e016785c99e75c1bb930a0d",
+    "file": "src/components/tropical/Picture/Picture.jsx"
+  },
+  {
+    "repo": "sanidhyy/apple-clone",
+    "commit": "95b4775d9923741d8e1515d01d9dade4bcab99ca",
+    "file": "src/components/Model.jsx"
+  },
+  {
+    "repo": "chatscope/chat-ui-kit-react",
+    "commit": "8c690cd3ced687551cf9f8eb9000e0a60f302af4",
+    "file": "src/components/StatusList/StatusList.jsx"
+  },
+  {
+    "repo": "salesforce/design-system-react",
+    "commit": "d12951af709681c8c9056f93d5911275633bc07f",
+    "file": "components/builder-header/__examples__/failed-save.jsx"
+  },
+  {
+    "repo": "amitmerchant1990/linksnatch",
+    "commit": "857f96ab53c868d5cea88b7f344f1594daa1ff4b",
+    "file": "src/components/AppHeader.jsx"
+  },
+  {
+    "repo": "amitmerchant1990/linksnatch",
+    "commit": "857f96ab53c868d5cea88b7f344f1594daa1ff4b",
+    "file": "src/components/LinkContainer.jsx"
+  },
+  {
+    "repo": "1337hero/faster-chat",
+    "commit": "f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de",
+    "file": "frontend/src/components/admin/CustomizeTab.jsx"
+  },
+  {
+    "repo": "1337hero/faster-chat",
+    "commit": "f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de",
+    "file": "frontend/src/components/admin/MemoryAdminSection.jsx"
+  },
+  {
+    "repo": "1337hero/faster-chat",
+    "commit": "f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de",
+    "file": "frontend/src/components/chat/VoiceSettings.jsx"
+  },
+  {
+    "repo": "1337hero/faster-chat",
+    "commit": "f3e56ca6b992d4d8041539fa8110b8f7dd8fc5de",
+    "file": "frontend/src/components/settings/FontSelector.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/FilmPlayer.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/SettingsModal.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/halloween/NightSheet.jsx"
+  },
+  {
+    "repo": "realstoman/nextjs-tailwindcss-portfolio",
+    "commit": "76082edd2fa6fc2381f42cada875570964aae086",
+    "file": "components/shared/AppBanner.jsx"
+  },
+  {
+    "repo": "realstoman/nextjs-tailwindcss-portfolio",
+    "commit": "76082edd2fa6fc2381f42cada875570964aae086",
+    "file": "components/shared/AppFooter.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/Footer.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/Navbar.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/announcements-page/Stats.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/Search.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/messages-page/ChatItem.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/landing-page/Hero.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/edit-post/ThumbnailsDND.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/home/HeroBanner.jsx"
+  },
+  {
+    "repo": "webeetle/windy",
+    "commit": "2342fc0c0330aeeab4d1449eb98190a6f73603a6",
+    "file": "src/components/Carousel/Carousel.jsx"
+  },
+  {
+    "repo": "denniskigen/react-weather",
+    "commit": "34a1287be3712556c35be9e5dd112006acc2b1e6",
+    "file": "src/components/theme-toggle.jsx"
+  },
+  {
+    "repo": "denniskigen/react-weather",
+    "commit": "34a1287be3712556c35be9e5dd112006acc2b1e6",
+    "file": "src/components/search.jsx"
+  },
+  {
+    "repo": "eurooooo/zephyrlin.me",
+    "commit": "cb559ade4463c7e983e0508aff46c2d28d0d2357",
+    "file": "components/ui/card.jsx"
+  },
+  {
+    "repo": "mojahidhasan/fullstack-nextjs-golobe-travel-agency",
+    "commit": "560c93c525dc049247a0fe50fdbd058d9b8a61bb",
+    "file": "components/pages/hotels.book/BookingReview.jsx"
+  },
+  {
+    "repo": "mojahidhasan/fullstack-nextjs-golobe-travel-agency",
+    "commit": "560c93c525dc049247a0fe50fdbd058d9b8a61bb",
+    "file": "components/pages/hotels.[slug]/sections/Map.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "app/exam-lobby/page.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/BadgeSystem.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/AudioFeedbackRecorder.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/ComplaintForm.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/CommentSection.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/ErrorBoundary.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/DataRetentionSettings.jsx"
+  },
+  {
+    "repo": "Premshaw23/Learnova",
+    "commit": "256b78115acc8c2d0422e42012c5a582a075684b",
+    "file": "components/EmotionRecognitionMonitor.jsx"
+  },
+  {
+    "repo": "Xeven777/valentine",
+    "commit": "66b46007fa6e69f4f0995c1de15ef56ca83090cc",
+    "file": "src/App.jsx"
+  },
+  {
+    "repo": "AbhiVarde/syncui",
+    "commit": "4c7af204751b1db48777c4557e9a442599e85325",
+    "file": "components/mdx-components.jsx"
+  },
+  {
+    "repo": "Bklieger/Claude-React-Jumpstart",
+    "commit": "ec7a179082892b92e97458fd9ba17fe3cb2f3323",
+    "file": "my-app/src/components/LLMModel.jsx"
+  },
+  {
+    "repo": "Bklieger/Claude-React-Jumpstart",
+    "commit": "ec7a179082892b92e97458fd9ba17fe3cb2f3323",
+    "file": "my-app/src/components/ui/card.jsx"
+  },
+  {
+    "repo": "Bklieger/Claude-React-Jumpstart",
+    "commit": "ec7a179082892b92e97458fd9ba17fe3cb2f3323",
+    "file": "LLMModel.jsx"
+  },
+  {
+    "repo": "uzairkath/gravityRecorder",
+    "commit": "1475decba44403023ce368b5a10cfeefbde6017f",
+    "file": "src/components/Modals/VideoPlayerModal.jsx"
+  },
+  {
+    "repo": "uzairkath/gravityRecorder",
+    "commit": "1475decba44403023ce368b5a10cfeefbde6017f",
+    "file": "src/components/Modals/SaveRecordingModal.jsx"
+  },
+  {
+    "repo": "KbWen/agent-virtual-office",
+    "commit": "afe67524fabeb1f4ed30968d8bc02e8d18bfae8b",
+    "file": "src/components/NarrowRoster.jsx"
+  },
+  {
+    "repo": "aman162000/kanban-board",
+    "commit": "a4008be7eee5b70cac1e221eec9b367274502215",
+    "file": "components/Navbar/Navbar.jsx"
+  },
+  {
+    "repo": "aman162000/kanban-board",
+    "commit": "a4008be7eee5b70cac1e221eec9b367274502215",
+    "file": "components/Card/CardDetails/CardDetails.jsx"
+  },
+  {
+    "repo": "aman162000/kanban-board",
+    "commit": "a4008be7eee5b70cac1e221eec9b367274502215",
+    "file": "components/Board/Board.jsx"
+  },
+  {
+    "repo": "aman162000/kanban-board",
+    "commit": "a4008be7eee5b70cac1e221eec9b367274502215",
+    "file": "components/Editable/Editable.jsx"
+  },
+  {
+    "repo": "HamishMW/portfolio",
+    "commit": "b7444bc16216f38c64f4afb8d2f53b8c4cbb2bda",
+    "file": "app/components/carousel/carousel.jsx"
+  },
+  {
+    "repo": "HamishMW/portfolio",
+    "commit": "b7444bc16216f38c64f4afb8d2f53b8c4cbb2bda",
+    "file": "app/routes/home/displacement-sphere.jsx"
+  },
+  {
+    "repo": "truethari/reactfolio",
+    "commit": "7429ed872c8b843b01ab84326272ddca758c487a",
+    "file": "src/pages/readArticle.jsx"
+  },
+  {
+    "repo": "ryanbalieiro/react-portfolio-template",
+    "commit": "81f0278a2fe9d7387c49b9fc22d1e293be9f7213",
+    "file": "src/components/buttons/CopyButton.jsx"
+  },
+  {
+    "repo": "ryanbalieiro/react-portfolio-template",
+    "commit": "81f0278a2fe9d7387c49b9fc22d1e293be9f7213",
+    "file": "src/components/buttons/CircularButton.jsx"
+  },
+  {
+    "repo": "ryanbalieiro/react-portfolio-template",
+    "commit": "81f0278a2fe9d7387c49b9fc22d1e293be9f7213",
+    "file": "src/components/buttons/AudioButton.jsx"
+  },
+  {
+    "repo": "CreateThrive/react-firebase-admin",
+    "commit": "0464be8b1181e7411416d31715c33f3135a81e44",
+    "file": "src/components/Table/index.jsx"
+  },
+  {
+    "repo": "CreateThrive/react-firebase-admin",
+    "commit": "0464be8b1181e7411416d31715c33f3135a81e44",
+    "file": "src/components/UserForm/index.jsx"
+  },
+  {
+    "repo": "CreateThrive/react-firebase-admin",
+    "commit": "0464be8b1181e7411416d31715c33f3135a81e44",
+    "file": "src/pages/Users/index.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Booking/BookingCheckout/CheckoutPage.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Blog/BlogDetails.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Blog/BlogComment.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Booking/PersonalInformation.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Doctor/Blogs/AddBlog.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Doctor/Blogs/BlogsEdit.jsx"
+  },
+  {
+    "repo": "Ujjalzaman/Doctor-Appointment",
+    "commit": "acc7a8ef6241419a28981d827213af48db3703b9",
+    "file": "src/components/Contact/Contact.jsx"
+  },
+  {
+    "repo": "foyzulkarim/mernboilerplate-antd",
+    "commit": "8c27bb88afb812aad092a42f24d9ff2286ee1c0a",
+    "file": "client-pro/src/pages/account/center/components/AvatarList/index.jsx"
+  },
+  {
+    "repo": "foyzulkarim/mernboilerplate-antd",
+    "commit": "8c27bb88afb812aad092a42f24d9ff2286ee1c0a",
+    "file": "client-pro/src/pages/dashboard/analysis/components/Charts/Pie/index.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/SideMenu.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/templates/template/BottomBar.jsx"
+  },
+  {
+    "repo": "issaafalkattan/React-Landing-Page-Template",
+    "commit": "25b0a543b9d676d85218eb8decf7b20d51008dfb",
+    "file": "src/components/header.jsx"
+  },
+  {
+    "repo": "TailGrids/tailgrids-react",
+    "commit": "a68e734d692976e8f5ea0badb110a80e0e342a45",
+    "file": "src/components/Alerts/InfoAlert3.jsx"
+  },
+  {
+    "repo": "TailGrids/tailgrids-react",
+    "commit": "a68e734d692976e8f5ea0badb110a80e0e342a45",
+    "file": "src/components/Alerts/AttentionAlert1.jsx"
+  },
+  {
+    "repo": "TailGrids/tailgrids-react",
+    "commit": "a68e734d692976e8f5ea0badb110a80e0e342a45",
+    "file": "src/components/Alerts/AttentionAlert3.jsx"
+  },
+  {
+    "repo": "TailGrids/tailgrids-react",
+    "commit": "a68e734d692976e8f5ea0badb110a80e0e342a45",
+    "file": "src/components/Breadcrumb/Breadcrumb11.jsx"
+  },
+  {
+    "repo": "preactjs/preact-render-to-string",
+    "commit": "8d8dad3d3092b125adde1b88cf5322b84cf63908",
+    "file": "demo/src/App.jsx"
+  },
+  {
+    "repo": "creativetimofficial/material-tailwind-dashboard-react",
+    "commit": "721f312c444ee7caa300963a042915c6bdcc883b",
+    "file": "src/widgets/layout/configurator.jsx"
+  },
+  {
+    "repo": "preactjs/preact-www",
+    "commit": "f934b07c6929c03bc72701a9c141afdacfed481e",
+    "file": "src/components/header/index.jsx"
+  },
+  {
+    "repo": "horizon-ui/horizon-tailwind-react",
+    "commit": "8f17779f2b45419112f32541bb555817dabc5b7c",
+    "file": "src/components/dropdown/index.jsx"
+  },
+  {
+    "repo": "horizon-ui/horizon-tailwind-react",
+    "commit": "8f17779f2b45419112f32541bb555817dabc5b7c",
+    "file": "src/components/navbar/index.jsx"
+  },
+  {
+    "repo": "horizon-ui/horizon-tailwind-react",
+    "commit": "8f17779f2b45419112f32541bb555817dabc5b7c",
+    "file": "src/components/navbar/RTL.jsx"
+  },
+  {
+    "repo": "konstaui/konsta",
+    "commit": "5b8e54d35ba7ace274cca450f808af570d258f57",
+    "file": "src/react/components/Actions.jsx"
+  },
+  {
+    "repo": "konstaui/konsta",
+    "commit": "5b8e54d35ba7ace274cca450f808af570d258f57",
+    "file": "src/react/components/Dialog.jsx"
+  },
+  {
+    "repo": "konstaui/konsta",
+    "commit": "5b8e54d35ba7ace274cca450f808af570d258f57",
+    "file": "src/react/components/Chip.jsx"
+  },
+  {
+    "repo": "lazarv/react-server",
+    "commit": "e58d437ca9db895b71a52c62c1552ad12a4cdf6f",
+    "file": "docs/src/components/ThemedImage.jsx"
+  },
+  {
+    "repo": "lgf196/ant-simple-pro",
+    "commit": "f6613195ab949b067afa57cdf885373d8c6cc58e",
+    "file": "vue/src/components/for-editor/index.jsx"
+  },
+  {
+    "repo": "lgf196/ant-simple-pro",
+    "commit": "f6613195ab949b067afa57cdf885373d8c6cc58e",
+    "file": "vue/src/components/context-menu/index.jsx"
+  },
+  {
+    "repo": "lgf196/ant-simple-pro",
+    "commit": "f6613195ab949b067afa57cdf885373d8c6cc58e",
+    "file": "vue/src/components/scrollbar/src/bar.jsx"
+  },
+  {
+    "repo": "preactjs/preact",
+    "commit": "45ed52692b5423ca94a6d1551009606980c53f7a",
+    "file": "demo/spiral.jsx"
+  },
+  {
+    "repo": "chatscope/chat-ui-kit-react",
+    "commit": "8c690cd3ced687551cf9f8eb9000e0a60f302af4",
+    "file": "src/components/ContentEditable/ContentEditable.jsx"
+  },
+  {
+    "repo": "chatscope/chat-ui-kit-react",
+    "commit": "8c690cd3ced687551cf9f8eb9000e0a60f302af4",
+    "file": "src/components/ExpansionPanel/ExpansionPanel.jsx"
+  },
+  {
+    "repo": "AKAspanion/ui-neumorphism",
+    "commit": "1a0f1a288278f0ca8a95f6759c639711aad2242c",
+    "file": "src/components/carousel/Carousel.jsx"
+  },
+  {
+    "repo": "AKAspanion/ui-neumorphism",
+    "commit": "1a0f1a288278f0ca8a95f6759c639711aad2242c",
+    "file": "src/components/chip/Chip.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/FavouriteButton.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/AddToChannel.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/SearchBox.jsx"
+  },
+  {
+    "repo": "amponce/archive-movie-browser",
+    "commit": "8c6b72848fc7b1d7d8d3927d9c8a456519b7a895",
+    "file": "src/components/halloween/Shelf.jsx"
+  },
+  {
+    "repo": "realstoman/nextjs-tailwindcss-portfolio",
+    "commit": "76082edd2fa6fc2381f42cada875570964aae086",
+    "file": "components/HireMeModal.jsx"
+  },
+  {
+    "repo": "realstoman/nextjs-tailwindcss-portfolio",
+    "commit": "76082edd2fa6fc2381f42cada875570964aae086",
+    "file": "components/shared/AppHeader.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/FollowModal.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/LikeModal.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/announcements-page/CTA.jsx"
+  },
+  {
+    "repo": "itsnitinr/driwwwle",
+    "commit": "24d0263e41bcefe36fa530bd7ba544862753b5e2",
+    "file": "components/messages-page/Search.jsx"
+  },
+  {
+    "repo": "webeetle/windy",
+    "commit": "2342fc0c0330aeeab4d1449eb98190a6f73603a6",
+    "file": "src/components/Dropdown/Dropdown.jsx"
+  },
+  {
+    "repo": "webeetle/windy",
+    "commit": "2342fc0c0330aeeab4d1449eb98190a6f73603a6",
+    "file": "src/components/Drawer/Drawer.vitro.jsx"
+  },
+  {
+    "repo": "webeetle/windy",
+    "commit": "2342fc0c0330aeeab4d1449eb98190a6f73603a6",
+    "file": "src/components/Table/Components/Pagination.jsx"
+  },
+  {
+    "repo": "denniskigen/react-weather",
+    "commit": "34a1287be3712556c35be9e5dd112006acc2b1e6",
+    "file": "src/components/units-toggle.jsx"
+  },
+  {
+    "repo": "mojahidhasan/fullstack-nextjs-golobe-travel-agency",
+    "commit": "560c93c525dc049247a0fe50fdbd058d9b8a61bb",
+    "file": "components/local-ui/ProgressStepper.jsx"
+  },
+  {
+    "repo": "mojahidhasan/fullstack-nextjs-golobe-travel-agency",
+    "commit": "560c93c525dc049247a0fe50fdbd058d9b8a61bb",
+    "file": "components/local-ui/HotelDestinationPopover.jsx"
+  },
+  {
+    "repo": "Felix-au/CursorX-Interactive-Cursor-Effects",
+    "commit": "ec54a5ccb7745d6bec44238d2b1a49771d58b1a4",
+    "file": "src/components/CodeModal.jsx"
+  },
+  {
+    "repo": "Felix-au/CursorX-Interactive-Cursor-Effects",
+    "commit": "ec54a5ccb7745d6bec44238d2b1a49771d58b1a4",
+    "file": "src/components/CursorSlide.jsx"
+  },
+  {
+    "repo": "uzairkath/gravityRecorder",
+    "commit": "1475decba44403023ce368b5a10cfeefbde6017f",
+    "file": "src/components/LandingPage/LandingPage.jsx"
+  },
+  {
+    "repo": "uzairkath/gravityRecorder",
+    "commit": "1475decba44403023ce368b5a10cfeefbde6017f",
+    "file": "src/App.jsx"
+  },
+  {
+    "repo": "uzairkath/gravityRecorder",
+    "commit": "1475decba44403023ce368b5a10cfeefbde6017f",
+    "file": "src/components/Sidebar/HistorySidebar.jsx"
+  },
+  {
+    "repo": "Oliveluo666/post-investment-platform",
+    "commit": "8189e28c01436ab9dd4a5668c14ff750296e0a6b",
+    "file": "src/pages/Dashboard.jsx"
+  },
+  {
+    "repo": "Oliveluo666/post-investment-platform",
+    "commit": "8189e28c01436ab9dd4a5668c14ff750296e0a6b",
+    "file": "src/layouts/MainLayout.jsx"
+  },
+  {
+    "repo": "aman162000/kanban-board",
+    "commit": "a4008be7eee5b70cac1e221eec9b367274502215",
+    "file": "components/Card/Card.jsx"
+  },
+  {
+    "repo": "aman162000/kanban-board",
+    "commit": "a4008be7eee5b70cac1e221eec9b367274502215",
+    "file": "components/Label/Label.jsx"
+  },
+  {
+    "repo": "uilibrary/matx-react",
+    "commit": "94c37b0c682c7d56110b8540943a9368bca25633",
+    "file": "src/app/components/MatxMenu.jsx"
+  },
+  {
+    "repo": "fireyy/react-antd-admin",
+    "commit": "7da893392511023941970ba5f1d20274fb3c51be",
+    "file": "src/components/Header/index.jsx"
+  },
+  {
+    "repo": "CreateThrive/react-firebase-admin",
+    "commit": "0464be8b1181e7411416d31715c33f3135a81e44",
+    "file": "src/components/Navigation/NavBar/index.jsx"
+  },
+  {
+    "repo": "CreateThrive/react-firebase-admin",
+    "commit": "0464be8b1181e7411416d31715c33f3135a81e44",
+    "file": "src/components/ConfirmationModal/index.jsx"
+  },
+  {
+    "repo": "CreateThrive/react-firebase-admin",
+    "commit": "0464be8b1181e7411416d31715c33f3135a81e44",
+    "file": "src/components/Navigation/Aside/index.jsx"
+  },
+  {
+    "repo": "foyzulkarim/mernboilerplate-antd",
+    "commit": "8c27bb88afb812aad092a42f24d9ff2286ee1c0a",
+    "file": "client-pro/src/components/HeaderSearch/index.jsx"
+  },
+  {
+    "repo": "foyzulkarim/mernboilerplate-antd",
+    "commit": "8c27bb88afb812aad092a42f24d9ff2286ee1c0a",
+    "file": "client-pro/src/components/RightContent/index.jsx"
+  },
+  {
+    "repo": "foyzulkarim/mernboilerplate-antd",
+    "commit": "8c27bb88afb812aad092a42f24d9ff2286ee1c0a",
+    "file": "client-pro/src/components/NoticeIcon/NoticeList.jsx"
+  },
+  {
+    "repo": "foyzulkarim/mernboilerplate-antd",
+    "commit": "8c27bb88afb812aad092a42f24d9ff2286ee1c0a",
+    "file": "client-pro/src/pages/TableList/index.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/ListComponents/ChildComp.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/EditStageController.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/NavController/HistoryButton.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/NavController/index.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/NavController/NewFileButton.jsx"
+  },
+  {
+    "repo": "ant-design/ant-design-landing",
+    "commit": "54f4360f0df75dd53e2febcd90b1b095801efb41",
+    "file": "site/edit/template/components/ListComponents/PropsComp.jsx"
+  },
+  {
+    "repo": "NervJS/nerv",
+    "commit": "aaa405e79de5926e30ff07a0bb1b94dc994e9446",
+    "file": "benchmarks/js-framwork-bench/src/Main.jsx"
+  },
+  {
+    "repo": "Tarunsaisrinivas/React-Cursor",
+    "commit": "3d018872cb8a419ec67bad6db955a8a0d6c92682",
+    "file": "app/containers/Navbar.jsx"
+  }
+]

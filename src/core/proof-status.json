@@ -4,42 +4,42 @@
   "rules": {
     "@angular-eslint/template/alt-text": {
       "angular": {
-        "correct": 84,
+        "correct": 108,
         "wrong": 0,
-        "lowerBound": 0.964,
+        "lowerBound": 0.972,
         "proven": true
       }
     },
     "@angular-eslint/template/click-events-have-key-events": {
       "angular": {
-        "correct": 0,
-        "wrong": 1,
-        "lowerBound": 0,
+        "correct": 20,
+        "wrong": 10,
+        "lowerBound": 0.5,
         "proven": false
       }
     },
     "@angular-eslint/template/elements-content": {
       "angular": {
-        "correct": 159,
+        "correct": 166,
         "wrong": 0,
-        "lowerBound": 0.981,
+        "lowerBound": 0.982,
         "proven": true
       }
     },
     "@angular-eslint/template/interactive-supports-focus": {
       "angular": {
-        "correct": 0,
-        "wrong": 4,
-        "lowerBound": 0,
+        "correct": 21,
+        "wrong": 16,
+        "lowerBound": 0.419,
         "proven": false
       }
     },
     "@angular-eslint/template/label-has-associated-control": {
       "angular": {
-        "correct": 82,
-        "wrong": 0,
-        "lowerBound": 0.964,
-        "proven": true
+        "correct": 84,
+        "wrong": 1,
+        "lowerBound": 0.945,
+        "proven": false
       }
     },
     "@angular-eslint/template/no-positive-tabindex": {
@@ -47,7 +47,7 @@
         "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
-        "proven": true
+        "proven": false
       }
     },
     "@angular-eslint/template/role-has-required-aria": {
@@ -98,35 +98,69 @@
     },
     "allyproof/button-name": {
       "astro": {
-        "correct": 80,
+        "correct": 88,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.966,
         "proven": true
       },
       "javascriptreact": {
-        "correct": 80,
+        "correct": 86,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.965,
         "proven": true
       },
       "typescriptreact": {
         "correct": 80,
+        "wrong": 1,
+        "lowerBound": 0.942,
+        "proven": false
+      }
+    },
+    "allyproof/non-text-contrast": {
+      "astro": {
+        "correct": 6,
         "wrong": 0,
-        "lowerBound": 0.963,
-        "proven": true
+        "lowerBound": 0.606,
+        "proven": false
+      },
+      "javascriptreact": {
+        "correct": 1,
+        "wrong": 0,
+        "lowerBound": 0.05,
+        "proven": false
+      }
+    },
+    "allyproof/password-autocomplete": {
+      "javascriptreact": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
       }
     },
     "allyproof/text-contrast": {
+      "astro": {
+        "correct": 18,
+        "wrong": 2,
+        "lowerBound": 0.717,
+        "proven": false
+      },
       "html": {
         "correct": 4,
         "wrong": 0,
         "lowerBound": 0.472,
         "proven": false
       },
-      "svelte": {
-        "correct": 1,
+      "javascriptreact": {
+        "correct": 19,
         "wrong": 0,
-        "lowerBound": 0.05,
+        "lowerBound": 0.854,
+        "proven": false
+      },
+      "svelte": {
+        "correct": 5,
+        "wrong": 0,
+        "lowerBound": 0.549,
         "proven": false
       },
       "typescriptreact": {
@@ -179,7 +213,7 @@
     "aria-required-attr": {
       "html": {
         "correct": 0,
-        "wrong": 2,
+        "wrong": 1,
         "lowerBound": 0,
         "proven": false
       }
@@ -226,9 +260,9 @@
     },
     "astro/jsx-a11y/alt-text": {
       "astro": {
-        "correct": 60,
+        "correct": 109,
         "wrong": 0,
-        "lowerBound": 0.951,
+        "lowerBound": 0.972,
         "proven": true
       }
     },
@@ -242,9 +276,9 @@
     },
     "astro/jsx-a11y/anchor-has-content": {
       "astro": {
-        "correct": 79,
+        "correct": 105,
         "wrong": 0,
-        "lowerBound": 0.962,
+        "lowerBound": 0.971,
         "proven": true
       }
     },
@@ -272,19 +306,19 @@
         "proven": true
       }
     },
-    "astro/jsx-a11y/aria-unsupported-elements": {
-      "astro": {
-        "correct": 0,
-        "wrong": 2,
-        "lowerBound": 0,
-        "proven": false
-      }
-    },
     "astro/jsx-a11y/autocomplete-valid": {
       "astro": {
         "correct": 47,
-        "wrong": 0,
-        "lowerBound": 0.938,
+        "wrong": 1,
+        "lowerBound": 0.904,
+        "proven": false
+      }
+    },
+    "astro/jsx-a11y/click-events-have-key-events": {
+      "astro": {
+        "correct": 1,
+        "wrong": 1,
+        "lowerBound": 0.025,
         "proven": false
       }
     },
@@ -296,25 +330,73 @@
         "proven": true
       }
     },
+    "astro/jsx-a11y/html-has-lang": {
+      "astro": {
+        "correct": 4,
+        "wrong": 0,
+        "lowerBound": 0.472,
+        "proven": false
+      }
+    },
+    "astro/jsx-a11y/iframe-has-title": {
+      "astro": {
+        "correct": 7,
+        "wrong": 0,
+        "lowerBound": 0.651,
+        "proven": false
+      }
+    },
+    "astro/jsx-a11y/img-redundant-alt": {
+      "astro": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
     "astro/jsx-a11y/label-has-associated-control": {
       "astro": {
         "correct": 41,
-        "wrong": 0,
-        "lowerBound": 0.929,
+        "wrong": 4,
+        "lowerBound": 0.808,
         "proven": false
       }
     },
     "astro/jsx-a11y/no-aria-hidden-on-focusable": {
       "astro": {
         "correct": 80,
-        "wrong": 0,
-        "lowerBound": 0.963,
-        "proven": true
+        "wrong": 4,
+        "lowerBound": 0.894,
+        "proven": false
+      }
+    },
+    "astro/jsx-a11y/no-noninteractive-element-interactions": {
+      "astro": {
+        "correct": 0,
+        "wrong": 6,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "astro/jsx-a11y/no-noninteractive-element-to-interactive-role": {
+      "astro": {
+        "correct": 0,
+        "wrong": 4,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "astro/jsx-a11y/no-static-element-interactions": {
+      "astro": {
+        "correct": 1,
+        "wrong": 1,
+        "lowerBound": 0.025,
+        "proven": false
       }
     },
     "astro/jsx-a11y/role-has-required-aria-props": {
       "astro": {
-        "correct": 80,
+        "correct": 81,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true
@@ -333,7 +415,7 @@
         "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
-        "proven": true
+        "proven": false
       }
     },
     "autocomplete-valid": {
@@ -363,9 +445,9 @@
     "document-title": {
       "html": {
         "correct": 84,
-        "wrong": 0,
-        "lowerBound": 0.964,
-        "proven": true
+        "wrong": 6,
+        "lowerBound": 0.872,
+        "proven": false
       }
     },
     "frame-title": {
@@ -379,9 +461,9 @@
     "html-has-lang": {
       "html": {
         "correct": 88,
-        "wrong": 0,
-        "lowerBound": 0.966,
-        "proven": true
+        "wrong": 6,
+        "lowerBound": 0.877,
+        "proven": false
       }
     },
     "html-lang-valid": {
@@ -410,30 +492,38 @@
     },
     "jsx-a11y-x/alt-text": {
       "javascriptreact": {
-        "correct": 74,
+        "correct": 89,
         "wrong": 0,
-        "lowerBound": 0.96,
+        "lowerBound": 0.966,
         "proven": true
       },
       "typescriptreact": {
-        "correct": 80,
+        "correct": 103,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.971,
         "proven": true
+      }
+    },
+    "jsx-a11y-x/anchor-ambiguous-text": {
+      "typescriptreact": {
+        "correct": 1,
+        "wrong": 4,
+        "lowerBound": 0.01,
+        "proven": false
       }
     },
     "jsx-a11y-x/anchor-has-content": {
       "javascriptreact": {
-        "correct": 80,
+        "correct": 84,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.964,
         "proven": true
       },
       "typescriptreact": {
         "correct": 78,
-        "wrong": 0,
-        "lowerBound": 0.962,
-        "proven": true
+        "wrong": 1,
+        "lowerBound": 0.941,
+        "proven": false
       }
     },
     "jsx-a11y-x/aria-props": {
@@ -493,10 +583,16 @@
       }
     },
     "jsx-a11y-x/click-events-have-key-events": {
+      "javascriptreact": {
+        "correct": 68,
+        "wrong": 10,
+        "lowerBound": 0.792,
+        "proven": false
+      },
       "typescriptreact": {
-        "correct": 1,
-        "wrong": 5,
-        "lowerBound": 0.008,
+        "correct": 29,
+        "wrong": 33,
+        "lowerBound": 0.358,
         "proven": false
       }
     },
@@ -508,10 +604,24 @@
         "proven": true
       },
       "typescriptreact": {
-        "correct": 62,
+        "correct": 63,
         "wrong": 0,
-        "lowerBound": 0.952,
+        "lowerBound": 0.953,
         "proven": true
+      }
+    },
+    "jsx-a11y-x/html-has-lang": {
+      "javascriptreact": {
+        "correct": 1,
+        "wrong": 0,
+        "lowerBound": 0.05,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 1,
+        "wrong": 1,
+        "lowerBound": 0.025,
+        "proven": false
       }
     },
     "jsx-a11y-x/iframe-has-title": {
@@ -522,41 +632,19 @@
         "proven": false
       },
       "typescriptreact": {
-        "correct": 7,
+        "correct": 9,
         "wrong": 0,
-        "lowerBound": 0.651,
+        "lowerBound": 0.716,
         "proven": false
       }
     },
-    "jsx-a11y-x/label-has-associated-control": {
+    "jsx-a11y-x/img-redundant-alt": {
       "javascriptreact": {
-        "correct": 76,
+        "correct": 2,
         "wrong": 0,
-        "lowerBound": 0.961,
-        "proven": true
-      },
-      "typescriptreact": {
-        "correct": 24,
-        "wrong": 0,
-        "lowerBound": 0.882,
+        "lowerBound": 0.223,
         "proven": false
-      }
-    },
-    "jsx-a11y-x/no-aria-hidden-on-focusable": {
-      "javascriptreact": {
-        "correct": 80,
-        "wrong": 0,
-        "lowerBound": 0.963,
-        "proven": true
       },
-      "typescriptreact": {
-        "correct": 79,
-        "wrong": 0,
-        "lowerBound": 0.962,
-        "proven": true
-      }
-    },
-    "jsx-a11y-x/no-noninteractive-element-interactions": {
       "typescriptreact": {
         "correct": 0,
         "wrong": 1,
@@ -564,17 +652,115 @@
         "proven": false
       }
     },
-    "jsx-a11y-x/no-static-element-interactions": {
+    "jsx-a11y-x/interactive-supports-focus": {
+      "javascriptreact": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
+      },
       "typescriptreact": {
-        "correct": 3,
+        "correct": 0,
+        "wrong": 4,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/label-has-associated-control": {
+      "javascriptreact": {
+        "correct": 113,
+        "wrong": 2,
+        "lowerBound": 0.946,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 48,
+        "wrong": 0,
+        "lowerBound": 0.939,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/media-has-caption": {
+      "javascriptreact": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 0,
+        "wrong": 4,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/mouse-events-have-key-events": {
+      "typescriptreact": {
+        "correct": 1,
+        "wrong": 0,
+        "lowerBound": 0.05,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/no-aria-hidden-on-focusable": {
+      "javascriptreact": {
+        "correct": 80,
+        "wrong": 1,
+        "lowerBound": 0.942,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 79,
+        "wrong": 1,
+        "lowerBound": 0.942,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/no-interactive-element-to-noninteractive-role": {
+      "javascriptreact": {
+        "correct": 1,
+        "wrong": 0,
+        "lowerBound": 0.05,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/no-noninteractive-element-interactions": {
+      "javascriptreact": {
+        "correct": 11,
         "wrong": 3,
-        "lowerBound": 0.153,
+        "lowerBound": 0.534,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 2,
+        "wrong": 9,
+        "lowerBound": 0.033,
+        "proven": false
+      }
+    },
+    "jsx-a11y-x/no-static-element-interactions": {
+      "javascriptreact": {
+        "correct": 46,
+        "wrong": 6,
+        "lowerBound": 0.784,
+        "proven": false
+      },
+      "typescriptreact": {
+        "correct": 30,
+        "wrong": 31,
+        "lowerBound": 0.38,
         "proven": false
       }
     },
     "jsx-a11y-x/role-has-required-aria-props": {
       "javascriptreact": {
-        "correct": 80,
+        "correct": 81,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true
@@ -594,7 +780,7 @@
         "proven": true
       },
       "typescriptreact": {
-        "correct": 80,
+        "correct": 81,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true
@@ -605,13 +791,13 @@
         "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
-        "proven": true
+        "proven": false
       },
       "typescriptreact": {
         "correct": 79,
-        "wrong": 0,
-        "lowerBound": 0.962,
-        "proven": true
+        "wrong": 3,
+        "lowerBound": 0.908,
+        "proven": false
       }
     },
     "label": {
@@ -702,6 +888,14 @@
         "proven": false
       }
     },
+    "svelte/a11y_click_events_have_key_events": {
+      "svelte": {
+        "correct": 0,
+        "wrong": 2,
+        "lowerBound": 0,
+        "proven": false
+      }
+    },
     "svelte/a11y_consider_explicit_label": {
       "svelte": {
         "correct": 119,
@@ -710,20 +904,20 @@
         "proven": true
       }
     },
-    "svelte/a11y_incorrect_aria_attribute_type_boolean": {
-      "svelte": {
-        "correct": 0,
-        "wrong": 4,
-        "lowerBound": 0,
-        "proven": false
-      }
-    },
     "svelte/a11y_incorrect_aria_attribute_type_token": {
       "svelte": {
         "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true
+      }
+    },
+    "svelte/a11y_interactive_supports_focus": {
+      "svelte": {
+        "correct": 0,
+        "wrong": 1,
+        "lowerBound": 0,
+        "proven": false
       }
     },
     "svelte/a11y_label_has_associated_control": {
@@ -750,12 +944,20 @@
         "proven": true
       }
     },
+    "svelte/a11y_no_static_element_interactions": {
+      "svelte": {
+        "correct": 1,
+        "wrong": 2,
+        "lowerBound": 0.016,
+        "proven": false
+      }
+    },
     "svelte/a11y_positive_tabindex": {
       "svelte": {
         "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
-        "proven": true
+        "proven": false
       }
     },
     "svelte/a11y_role_has_required_aria_props": {
@@ -768,9 +970,9 @@
     },
     "svelte/a11y_role_supports_aria_props_implicit": {
       "svelte": {
-        "correct": 80,
+        "correct": 79,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.962,
         "proven": true
       }
     },
@@ -816,17 +1018,17 @@
     },
     "vuejs-accessibility/alt-text": {
       "vue": {
-        "correct": 123,
+        "correct": 134,
         "wrong": 0,
-        "lowerBound": 0.975,
+        "lowerBound": 0.977,
         "proven": true
       }
     },
     "vuejs-accessibility/anchor-has-content": {
       "vue": {
-        "correct": 81,
+        "correct": 86,
         "wrong": 0,
-        "lowerBound": 0.963,
+        "lowerBound": 0.965,
         "proven": true
       }
     },
@@ -848,17 +1050,17 @@
     },
     "vuejs-accessibility/click-events-have-key-events": {
       "vue": {
-        "correct": 3,
-        "wrong": 0,
-        "lowerBound": 0.368,
+        "correct": 11,
+        "wrong": 6,
+        "lowerBound": 0.419,
         "proven": false
       }
     },
     "vuejs-accessibility/form-control-has-label": {
       "vue": {
-        "correct": 0,
-        "wrong": 2,
-        "lowerBound": 0,
+        "correct": 15,
+        "wrong": 12,
+        "lowerBound": 0.381,
         "proven": false
       }
     },
@@ -872,24 +1074,24 @@
     },
     "vuejs-accessibility/iframe-has-title": {
       "vue": {
-        "correct": 65,
+        "correct": 69,
         "wrong": 0,
-        "lowerBound": 0.954,
+        "lowerBound": 0.957,
         "proven": true
       }
     },
     "vuejs-accessibility/label-has-for": {
       "vue": {
-        "correct": 84,
-        "wrong": 0,
-        "lowerBound": 0.964,
-        "proven": true
+        "correct": 85,
+        "wrong": 1,
+        "lowerBound": 0.946,
+        "proven": false
       }
     },
     "vuejs-accessibility/mouse-events-have-key-events": {
       "vue": {
         "correct": 0,
-        "wrong": 1,
+        "wrong": 4,
         "lowerBound": 0,
         "proven": false
       }
@@ -912,9 +1114,9 @@
     },
     "vuejs-accessibility/no-static-element-interactions": {
       "vue": {
-        "correct": 8,
-        "wrong": 3,
-        "lowerBound": 0.435,
+        "correct": 17,
+        "wrong": 12,
+        "lowerBound": 0.417,
         "proven": false
       }
     },
@@ -931,7 +1133,7 @@
         "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
-        "proven": true
+        "proven": false
       }
     }
   }

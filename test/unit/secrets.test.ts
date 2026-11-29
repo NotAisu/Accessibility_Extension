@@ -18,7 +18,7 @@ const credentials: [string, RegExp][] = [
 
 describe('Tracked files carry no credentials', () => {
     it('finds no credential in any tracked text file, fixtures included', () => {
-        const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf-8' }).split('\0').filter(Boolean);
+        const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf-8', maxBuffer: 16 * 1024 * 1024 }).split('\0').filter(Boolean);
         const hits: string[] = [];
         for (const file of files) {
             const full = path.join(root, file);

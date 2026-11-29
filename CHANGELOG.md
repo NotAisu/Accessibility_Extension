@@ -2,6 +2,36 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
+## 0.4.0
+
+Honest proof and WCAG 2.2 A/AA Coverage map (phase 1).
+
+### Field ground truth and Proven rules
+
+Every supported language now has at least 100 independently double-labelled real-world field files (798 field files total, up from 284), and the proof gate enforces the 100-file minimum per language (ADR 0005). Rules that did not hold ≥ 95 % precision at 95 % confidence on real code, or that are Best-practice rules, now stay under Needs Review instead of reporting blocking Findings:
+
+| Language | Field files (0.2.1 → 0.4.0) | Proven rules (0.2.1 → 0.4.0) |
+| --- | --- | --- |
+| HTML | 153 → 159 | 12 → 10 |
+| JSX | 1 → 105 | 13 → 10 |
+| TSX | 12 → 118 | 12 → 8 |
+| Vue | 52 → 100 | 10 → 8 |
+| Svelte | 4 → 112 | 9 → 8 |
+| Astro | 15 → 102 | 11 → 9 |
+| Angular | 47 → 102 | 6 → 4 |
+| **Total** | **284 → 798** | **73 → 57** |
+
+### Precision and evidence infrastructure
+
+- **Open elements**: Elements with JSX/TSX/Astro spread props (`{...props}`), Vue object `v-bind` (`v-bind="props"`), or Svelte spread attributes (`{...props}`, `{...$$restProps}`) now demote attribute-dependent rule matches to Needs Review instead of reporting false Findings.
+- **Best-practice rules**: Positive `tabindex`, ambiguous link text, and redundant `alt` text (`src/core/best-practice-rules.json`) are always reported as Needs Review conventions and never promoted to Proven rules.
+- **Engine filters**: Filtered upstream false positives for Svelte valueless `aria-hidden`, axe `combobox` ARIA 1.2 requirements, and Astro `<script aria-hidden>`.
+- **Per-case gate diffs & two-labeller workflow**: `npm run test:gate` stores and prints per-case diffs (`test/ground-truth/baseline/cases/<language>.json`) and field counts against the 100-file minimum; `npm run label:field` drives independent two-labeller blind annotation.
+
+### WCAG 2.2 A/AA Coverage map
+
+- Added `src/core/wcag-coverage.json` and `npm run generate:coverage` assigning all 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing) to their primary verification layer, rendered in `site/index.html`, `site/llms.txt`, and linked from `README.md`.
+
 ## 0.2.1
 
 - Fixed Official MCP Registry namespace casing (`io.github.NotAisu/allyproof`) for GitHub OIDC publishing.
