@@ -2,6 +2,36 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
+## 1.0.0
+
+### Renamed from Allyproof
+
+Allyproof is now Allyward. Every name moves with it: extension `aisu.allyward`, npm package and CLI `allyward`, MCP server `allyward` (`io.github.NotAisu/allyward`), repository `NotAisu/allyward`, site `notaisu.github.io/allyward`. Settings and commands have no alias, so move them over:
+
+| Old | New |
+| --- | --- |
+| Extension `aisu.allyproof` | `aisu.allyward` |
+| `npx allyproof`, CLI `allyproof` | `npx allyward`, CLI `allyward` |
+| MCP server `allyproof` (`npx -y allyproof@0.4.0 mcp`) | `allyward` (`npx -y allyward@1.0.0 mcp`) |
+| MCP Registry `io.github.NotAisu/allyproof` | `io.github.NotAisu/allyward` |
+| MCP tool `allyproof_review`, resource `allyproof://rules/<ruleId>` | `allyward_review`, `allyward://rules/<ruleId>` |
+| Settings `allyproof.rules`, `allyproof.components`, `allyproof.polymorphicPropName`, `allyproof.check.fixOnSave` | `allyward.rules`, `allyward.components`, `allyward.polymorphicPropName`, `allyward.check.fixOnSave` |
+| Settings `allyproof.aiReview.auto`, `allyproof.aiReview.provider`, `allyproof.aiReview.localEndpoint`, `allyproof.aiReview.localModel` | `allyward.aiReview.auto`, `allyward.aiReview.provider`, `allyward.aiReview.localEndpoint`, `allyward.aiReview.localModel` |
+| Commands `allyproof.*` (Start AI Review, Check Workspace, Ignore Finding, …) | `allyward.*` |
+| Rule ids `allyproof/<rule>` | `allyward/<rule>` |
+| Ignore comment `allyproof-ignore <rule>` | `allyward-ignore <rule>` |
+| Default baseline file `.allyproof-baseline.json` | `.allyward-baseline.json` |
+| GitHub Action `NotAisu/Accessibility_Extension` | `NotAisu/allyward` |
+| Skills `skills/allyproof`, `skills/allyproof-browser-audit`; Cursor rule `.cursor/rules/allyproof.mdc` | `skills/allyward`, `skills/allyward-browser-audit`; `.cursor/rules/allyward.mdc` |
+| Claude Code and Cursor plugin `allyproof` | `allyward` |
+| Env vars `ALLYPROOF_CLI`, `ALLYPROOF_TRUST` | `ALLYWARD_CLI`, `ALLYWARD_TRUST` |
+
+Existing `allyproof-ignore` comments and `allyproof/…` rule ids in ignore comments, baseline files and the `allyward.rules` setting keep working; everything new is written as `allyward`. The settings keys themselves have no alias: rename `allyproof.*` to `allyward.*`. `allyward check` reads a baseline at the old default path `.allyproof-baseline.json` when `.allyward-baseline.json` is absent; `allyward baseline` writes `.allyward-baseline.json`, so rename the old file when you next record one.
+
+### Markdown report
+
+`allyward check --format markdown` and the editor command **Allyward: Export Check Report** (a new untitled document) write a deterministic Allyward Check report: project, date, version and files checked; summary counts; the Findings grouped by WCAG criterion with `file:line`, rule and message; Needs Review in its own section; the count of ignored Findings; and every WCAG 2.2 A and AA criterion with its Layer and, for the Check, its proof status per language. Its opening statement says how many criteria are checked in code (those with a Proven rule in at least one language), how many more give Needs Review only, and that it does not establish WCAG conformance or legal compliance. It holds no AI Review results. The JSON output counts ignored Findings per file and in the summary (`ignored`).
+
 ## 0.4.0
 
 Honest proof and WCAG 2.2 A/AA Coverage map (phase 1).

@@ -185,7 +185,7 @@ function onSaveDetail(reason: string): string {
     return `${reason}, so this large file is checked when you save. The last Findings stay.`;
 }
 
-/** The badge on the Allyproof icon: the Findings of every file, as the Problems panel counts its problems; no badge without Findings. */
+/** The badge on the Allyward icon: the Findings of every file, as the Problems panel counts its problems; no badge without Findings. */
 export function findingsBadge(files: FileFindings[]): { value: number; tooltip: string } | undefined {
     const total = files.reduce((sum, file) => sum + file.findings.length, 0);
     return total === 0 ? undefined : { value: total, tooltip: count(total, 'Finding') };

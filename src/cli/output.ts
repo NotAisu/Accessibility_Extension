@@ -1,4 +1,5 @@
-import type { AnalysisResult, FixEdit, Severity, TextRange } from '../core/analysis';
+import type { CheckOutcome } from '../analysis-worker';
+import { isChecked, type AnalysisDocument, type AnalysisResult, type FixEdit, type Severity, type TextRange } from '../core/analysis';
 import { lineOffsets } from '../core/offsets';
 
 export const SCHEMA_VERSION = 1;
@@ -47,6 +48,8 @@ export interface FileOutput {
     error?: string;
     findings: FindingOutput[];
     needsReview: NeedsReviewOutput[];
+    /** Findings an ignore comment drops. */
+    ignored: number;
 }
 
 export interface CheckOutput {
@@ -58,6 +61,8 @@ export interface CheckOutput {
         findings: number;
         blocking: number;
         baselined: number;
+        /** Findings an ignore comment drops. */
+        ignored: number;
         /** Baselined Findings that no longer occur in the checked files. */
         fixedSinceBaseline: number;
         needsReview: number;
@@ -70,6 +75,22 @@ export interface CheckOutput {
     truncated?: boolean;
     /** How to narrow a truncated result down. */
     hint?: string;
+}
+
+/**
+ * One file through the Check, as the command line and the editor's Check report both run it: undefined for a file
+ * the Check does not analyse, a failed file when `check` gives no result. `baselined` says which Findings the
+ * baseline covers, none without it.
+ */
+export async function checkedFile(file: string, languageId: string, text: string, check: (document: AnalysisDocument) => Promise<CheckOutcome>, baselined?: (result: AnalysisResult) => boolean[]): Promise<FileOutput | undefined> {
+    const document = { languageId, text };
+    if (!isChecked(document)) return undefined;
+    const outcome = await check(document);
+    if (outcome.status !== 'done') {
+        const error = outcome.status === 'paused' ? outcome.reason : 'The Check was interrupted';
+        return { file, languageId, status: 'failed', error, findings: [], needsReview: [], ignored: 0 };
+    }
+    return fileOutput(file, languageId, text, outcome.result, baselined?.(outcome.result) ?? outcome.result.findings.map(() => false));
 }
 
 /** A checked file's results with editor positions; `baselined` says which Findings the baseline covers. */
@@ -102,7 +123,8 @@ export function fileOutput(file: string, languageId: string, text: string, resul
             reason: entry.reason,
             ...entry.ruleId ? { ruleId: entry.ruleId, proof: 'unproven' as const } : {},
             ...entry.range ? { range: location(entry.range) } : {}
-        }))
+        })),
+        ignored: result.ignored ?? 0
     };
 }
 
@@ -132,7 +154,7 @@ export function helpBanner(version: string, options: FormatOptions = {}): string
     const c = Boolean(options.color);
     const paint = (code: string, value: string) => (c ? `${code}${value}${ANSI.reset}` : value);
     const lines = [
-        `  ${paint(ANSI.dim, '╭─────────╮')}  ${paint(ANSI.bold + ANSI.cyan, 'allyproof')} ${paint(ANSI.dim, `v${version}`)}`,
+        `  ${paint(ANSI.dim, '╭─────────╮')}  ${paint(ANSI.bold + ANSI.cyan, 'allyward')} ${paint(ANSI.dim, `v${version}`)}`,
         `  ${paint(ANSI.dim, '│')} ${paint(ANSI.green, '▓▓▓▓▓▓▓')} ${paint(ANSI.dim, '│')}  Local WCAG 2.2 AA accessibility checker`,
         `  ${paint(ANSI.dim, '│')} ${paint(ANSI.green, '▓  ✔  ▓')} ${paint(ANSI.dim, '│')}  ${paint(ANSI.dim, 'HTML · React · Vue · Svelte · Angular · Astro')}`,
         `  ${paint(ANSI.dim, '╰─────────╯')}  ${paint(ANSI.dim, 'Offline · Zero telemetry · Zero workspace code execution')}`,
@@ -145,7 +167,7 @@ export function text(output: CheckOutput, options: FormatOptions = {}): string {
     const c = Boolean(options.color);
     const paint = (code: string, value: string) => (c ? `${code}${value}${ANSI.reset}` : value);
     const lines: string[] = [];
-    if (c) lines.push(paint(ANSI.dim, '╭─ ') + paint(ANSI.bold + ANSI.cyan, 'allyproof') + paint(ANSI.dim, ' ───────────────────────────────────────'));
+    if (c) lines.push(paint(ANSI.dim, '╭─ ') + paint(ANSI.bold + ANSI.cyan, 'allyward') + paint(ANSI.dim, ' ───────────────────────────────────────'));
     for (const file of output.files) {
         if (file.status === 'failed') {
             lines.push(paint(ANSI.bold + ANSI.underline, file.file), `  ${paint(ANSI.red, 'could not be checked:')} ${file.error}`, '');
@@ -203,7 +225,7 @@ export function sarif(output: CheckOutput, version: string): unknown {
                 level: SARIF_LEVEL[f.severity],
                 message: { text: `${f.message} (WCAG ${f.criteria.join(', ')})` },
                 locations: at(file.file, f.range),
-                ...f.baselined ? { suppressions: [{ kind: 'external', justification: 'In the Allyproof baseline' }] } : {}
+                ...f.baselined ? { suppressions: [{ kind: 'external', justification: 'In the Allyward baseline' }] } : {}
             };
         }),
         ...file.needsReview.flatMap(e => e.range ? [{
@@ -213,7 +235,7 @@ export function sarif(output: CheckOutput, version: string): unknown {
             locations: at(file.file, e.range)
         }] : []),
         ...file.status === 'failed' ? [{
-            ruleId: 'allyproof/not-checked',
+            ruleId: 'allyward/not-checked',
             level: 'error',
             message: { text: `Could not be checked: ${file.error}` },
             locations: [{ physicalLocation: { artifactLocation: { uri: file.file } } }]
@@ -224,7 +246,7 @@ export function sarif(output: CheckOutput, version: string): unknown {
         $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
         version: '2.1.0',
         runs: [{
-            tool: { driver: { name: 'Allyproof', version, informationUri: 'https://github.com/NotAisu/Accessibility_Extension', rules: [...rules.values()] } },
+            tool: { driver: { name: 'Allyward', version, informationUri: 'https://github.com/NotAisu/allyward', rules: [...rules.values()] } },
             results
         }]
     };

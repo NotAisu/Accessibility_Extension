@@ -1,63 +1,64 @@
-# Allyproof
+# Allyward
 
 > Local, offline WCAG 2.2 A/AA static accessibility checker for HTML, React (JSX/TSX), Vue, Svelte, Angular, and Astro. Version 0.4.0, MIT-licensed, zero telemetry, zero accounts, and zero workspace code execution.
 
-Allyproof checks source code statically while you write, in CI, or inside coding agents. Only Proven rules (57 Proven rules across 7 formats; 4,987 of 4,987 correct = 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence) report blocking Findings. Unproven rules and runtime-only criteria (contrast, target size) are listed under Needs Review instead of silent passes.
+Allyward checks source code statically while you write, in CI, or inside coding agents. Only Proven rules (57 Proven rules across 7 formats; 4,987 of 4,987 correct = 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence) report blocking Findings. Unproven rules and runtime-only criteria (contrast, target size) are listed under Needs Review instead of silent passes.
 
 ## Guarantees
 
 - **100% local and offline Check:** The VS Code extension Check, npm CLI, GitHub Action, and local stdio MCP server make zero network requests and run no AI.
-- **No telemetry, no account:** Allyproof collects nothing and sends nothing about users or usage.
+- **No telemetry, no account:** Allyward collects nothing and sends nothing about users or usage.
 - **Zero workspace code execution:** Source files are parsed statically, never executed; repository lint configs are never loaded.
 - **Explicit optional AI Review:** In VS Code, AI Review runs only when explicitly invoked, using GitHub Copilot or a local OpenAI-compatible server (LM Studio / Ollama).
 
 ## Install & Configure
 
 ### VS Code Extension
-- VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=aisu.allyproof
-- Command: `code --install-extension aisu.allyproof`
-- Requires VS Code 1.123+. Contributes the built-in `a11y_check` language model tool and `skills/allyproof/SKILL.md`.
+- VS Code Marketplace: https://marketplace.visualstudio.com/items?itemName=aisu.allyward
+- Command: `code --install-extension aisu.allyward`
+- Requires VS Code 1.123+. Contributes the built-in `a11y_check` language model tool and `skills/allyward/SKILL.md`.
 
 ### Open VSX (Cursor, Windsurf, VSCodium)
-- Open VSX Registry: https://open-vsx.org/extension/aisu/allyproof
-- Command: `codium --install-extension aisu.allyproof`
+- Open VSX Registry: https://open-vsx.org/extension/aisu/allyward
+- Command: `codium --install-extension aisu.allyward`
 
 ### npm CLI (Node 24.15+)
-- Check repository: `npx allyproof check .`
-- Check staged Git changes: `npx allyproof check --staged`
-- Check diff against base branch (SARIF): `npx allyproof check --changed origin/main --format sarif > allyproof.sarif`
-- Baseline existing Findings: `npx allyproof baseline`
-- Explain a rule: `npx allyproof explain image-alt`
-- List rules and proof status: `npx allyproof rules --format json`
+- Check repository: `npx allyward check .`
+- Check staged Git changes: `npx allyward check --staged`
+- Check diff against base branch (SARIF): `npx allyward check --changed origin/main --format sarif > allyward.sarif`
+- Markdown Allyward Check report (Findings by WCAG criterion, Needs Review, ignored count, coverage table; no conformance claim): `npx allyward check --format markdown > allyward-check-report.md`
+- Baseline existing Findings: `npx allyward baseline`
+- Explain a rule: `npx allyward explain image-alt`
+- List rules and proof status: `npx allyward rules --format json`
 
 ### Local stdio MCP Server
-- Command: `npx -y allyproof@0.4.0 mcp`
-- Official MCP Registry: `io.github.NotAisu/allyproof`
+- Command: `npx -y allyward@1.0.0 mcp`
+- Official MCP Registry: `io.github.NotAisu/allyward`
 - Transport: stdio, offline, read-only (no network requests, no AI, no file writes).
-- Tools & resources: `check` (files, folders, or proposed code), `explain_rule`, `list_rules`, `allyproof://rules/<ruleId>`, and the `allyproof_review` prompt.
+- Tools & resources: `check` (files, folders, or proposed code), `explain_rule`, `list_rules`, `allyward://rules/<ruleId>`, and the `allyward_review` prompt.
 - Works with VS Code, Claude Code, Cursor, Codex, Windsurf, Cline, Roo Code, Zed, and Gemini CLI.
 
 ### Agent Skills
-- Core static check-first Skill: `skills/allyproof/SKILL.md` (https://github.com/NotAisu/Accessibility_Extension/blob/main/skills/allyproof/SKILL.md)
-- Optional Rendered Browser Audit Skill (for agents with Playwright/preview/DevTools): `skills/allyproof-browser-audit/SKILL.md` (https://github.com/NotAisu/Accessibility_Extension/blob/main/skills/allyproof-browser-audit/SKILL.md)
+- Core static check-first Skill: `skills/allyward/SKILL.md` (https://github.com/NotAisu/allyward/blob/main/skills/allyward/SKILL.md)
+- Optional Rendered Browser Audit Skill (for agents with Playwright/preview/DevTools): `skills/allyward-browser-audit/SKILL.md` (https://github.com/NotAisu/allyward/blob/main/skills/allyward-browser-audit/SKILL.md)
 
 ### Claude Code Plugin
-- Manifest: `.claude-plugin/plugin.json` and `.mcp.json` in `NotAisu/Accessibility_Extension`
-- Bundles the pinned stdio MCP server (`npx -y allyproof@0.4.0 mcp`), `skills/allyproof/SKILL.md`, and `skills/allyproof-browser-audit/SKILL.md`.
+- Manifest: `.claude-plugin/plugin.json` and `.mcp.json` in `NotAisu/allyward`
+- Bundles the pinned stdio MCP server (`npx -y allyward@1.0.0 mcp`), `skills/allyward/SKILL.md`, and `skills/allyward-browser-audit/SKILL.md`.
 
 ### Cursor Plugin
-- Manifest: `.cursor-plugin/plugin.json` and `.cursor/rules/allyproof.mdc` in `NotAisu/Accessibility_Extension`
-- Bundles the pinned stdio MCP server (`npx -y allyproof@0.4.0 mcp`), `skills/allyproof/SKILL.md`, and the check-first Cursor rule.
+- Manifest: `.cursor-plugin/plugin.json` and `.cursor/rules/allyward.mdc` in `NotAisu/allyward`
+- Bundles the pinned stdio MCP server (`npx -y allyward@1.0.0 mcp`), `skills/allyward/SKILL.md`, and the check-first Cursor rule.
 
 ### GitHub Action
-- Action: `NotAisu/Accessibility_Extension` (e.g. `uses: NotAisu/Accessibility_Extension@v0.4.0`)
+- Action: `NotAisu/allyward` (e.g. `uses: NotAisu/allyward@v0.4.0`)
 - Checks pull request diffs, fails on blocking Findings, and uploads SARIF code scanning alerts.
 - Inputs: `base`, `paths`, `baseline`, `fail-on`, `upload-sarif`.
 
 ## Proof & Reproducible Agent Eval
 
 - Ground-truth evidence: `src/core/proof-status.json` and `test/ground-truth/` (57 Proven rules, 4,987/4,987 correct, 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence).
-- Local agent evaluation harness (without vs. with Allyproof MCP + Skill):
+- Local agent evaluation harness (without vs. with Allyward MCP + Skill):
   - `npm run bundle`
   - `npm run eval:agent -- --dry-run --limit 1`
   - `npm run eval:agent -- --claude sonnet --limit 1`
@@ -77,7 +78,7 @@ All 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing), each
 - **1.3.2 Meaningful Sequence** (Level A) — Primary layer: AI Review — evidence pending
 - **1.3.3 Sensory Characteristics** (Level A) — Primary layer: AI Review — evidence pending
 - **1.3.4 Orientation** (Level AA) — Primary layer: Browser audit — evidence pending
-- **1.3.5 Identify Input Purpose** (Level AA) — Primary layer: Check — Proven: Angular: `allyproof/autocomplete-valid` (correct: 78, wrong: 0, lowerBound: 0.962); HTML: `autocomplete-valid` (correct: 85, wrong: 0, lowerBound: 0.965); JSX: `jsx-a11y-x/autocomplete-valid` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/autocomplete-valid` (correct: 65, wrong: 0, lowerBound: 0.954)
+- **1.3.5 Identify Input Purpose** (Level AA) — Primary layer: Check — Proven: Angular: `allyward/autocomplete-valid` (correct: 78, wrong: 0, lowerBound: 0.962); HTML: `autocomplete-valid` (correct: 85, wrong: 0, lowerBound: 0.965); JSX: `jsx-a11y-x/autocomplete-valid` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/autocomplete-valid` (correct: 65, wrong: 0, lowerBound: 0.954)
 - **1.4.1 Use of Color** (Level A) — Primary layer: AI Review — evidence pending
 - **1.4.2 Audio Control** (Level A) — Primary layer: Browser audit — evidence pending
 - **1.4.3 Contrast (Minimum)** (Level AA) — Primary layer: Browser audit — evidence pending
@@ -120,12 +121,12 @@ All 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing), each
 - **3.3.4 Error Prevention (Legal, Financial, Data)** (Level AA) — Primary layer: Person — evidence pending
 - **3.3.7 Redundant Entry** (Level A) — Primary layer: Person — evidence pending
 - **3.3.8 Accessible Authentication (Minimum)** (Level AA) — Primary layer: Person — evidence pending
-- **4.1.2 Name, Role, Value** (Level A) — Primary layer: Check — Proven: Angular: `@angular-eslint/template/elements-content` (correct: 166, wrong: 0, lowerBound: 0.982); Angular: `@angular-eslint/template/role-has-required-aria` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `allyproof/button-name` (correct: 88, wrong: 0, lowerBound: 0.966); Astro: `astro/jsx-a11y/anchor-has-content` (correct: 105, wrong: 0, lowerBound: 0.971); Astro: `astro/jsx-a11y/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/aria-proptypes` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/role-has-required-aria-props` (correct: 81, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/role-supports-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); HTML: `aria-allowed-attr` (correct: 78, wrong: 0, lowerBound: 0.962); HTML: `aria-hidden-body` (correct: 80, wrong: 0, lowerBound: 0.963); HTML: `aria-valid-attr` (correct: 77, wrong: 0, lowerBound: 0.961); HTML: `button-name` (correct: 74, wrong: 0, lowerBound: 0.96); HTML: `label` (correct: 85, wrong: 0, lowerBound: 0.965); HTML: `link-name` (correct: 108, wrong: 0, lowerBound: 0.972); JSX: `allyproof/button-name` (correct: 86, wrong: 0, lowerBound: 0.965); JSX: `jsx-a11y-x/anchor-has-content` (correct: 84, wrong: 0, lowerBound: 0.964); JSX: `jsx-a11y-x/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/aria-proptypes` (correct: 80, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/role-has-required-aria-props` (correct: 81, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/role-supports-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_consider_explicit_label` (correct: 119, wrong: 0, lowerBound: 0.975); Svelte: `svelte/a11y_incorrect_aria_attribute_type_token` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_missing_attribute` (correct: 81, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_role_has_required_aria_props` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_role_supports_aria_props_implicit` (correct: 79, wrong: 0, lowerBound: 0.962); Svelte: `svelte/a11y_unknown_aria_attribute` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_unknown_role` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/aria-proptypes` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/role-has-required-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/role-supports-aria-props` (correct: 81, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/anchor-has-content` (correct: 86, wrong: 0, lowerBound: 0.965); Vue: `vuejs-accessibility/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/iframe-has-title` (correct: 69, wrong: 0, lowerBound: 0.957); Vue: `vuejs-accessibility/no-aria-hidden-on-focusable` (correct: 82, wrong: 0, lowerBound: 0.964); Vue: `vuejs-accessibility/role-has-required-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963)
+- **4.1.2 Name, Role, Value** (Level A) — Primary layer: Check — Proven: Angular: `@angular-eslint/template/elements-content` (correct: 166, wrong: 0, lowerBound: 0.982); Angular: `@angular-eslint/template/role-has-required-aria` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `allyward/button-name` (correct: 88, wrong: 0, lowerBound: 0.966); Astro: `astro/jsx-a11y/anchor-has-content` (correct: 105, wrong: 0, lowerBound: 0.971); Astro: `astro/jsx-a11y/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/aria-proptypes` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/role-has-required-aria-props` (correct: 81, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/role-supports-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); HTML: `aria-allowed-attr` (correct: 78, wrong: 0, lowerBound: 0.962); HTML: `aria-hidden-body` (correct: 80, wrong: 0, lowerBound: 0.963); HTML: `aria-valid-attr` (correct: 77, wrong: 0, lowerBound: 0.961); HTML: `button-name` (correct: 74, wrong: 0, lowerBound: 0.96); HTML: `label` (correct: 85, wrong: 0, lowerBound: 0.965); HTML: `link-name` (correct: 108, wrong: 0, lowerBound: 0.972); JSX: `allyward/button-name` (correct: 86, wrong: 0, lowerBound: 0.965); JSX: `jsx-a11y-x/anchor-has-content` (correct: 84, wrong: 0, lowerBound: 0.964); JSX: `jsx-a11y-x/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/aria-proptypes` (correct: 80, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/role-has-required-aria-props` (correct: 81, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/role-supports-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_consider_explicit_label` (correct: 119, wrong: 0, lowerBound: 0.975); Svelte: `svelte/a11y_incorrect_aria_attribute_type_token` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_missing_attribute` (correct: 81, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_role_has_required_aria_props` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_role_supports_aria_props_implicit` (correct: 79, wrong: 0, lowerBound: 0.962); Svelte: `svelte/a11y_unknown_aria_attribute` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_unknown_role` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/aria-proptypes` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/role-has-required-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/role-supports-aria-props` (correct: 81, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/anchor-has-content` (correct: 86, wrong: 0, lowerBound: 0.965); Vue: `vuejs-accessibility/aria-props` (correct: 80, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/aria-role` (correct: 80, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/iframe-has-title` (correct: 69, wrong: 0, lowerBound: 0.957); Vue: `vuejs-accessibility/no-aria-hidden-on-focusable` (correct: 82, wrong: 0, lowerBound: 0.964); Vue: `vuejs-accessibility/role-has-required-aria-props` (correct: 80, wrong: 0, lowerBound: 0.963)
 - **4.1.3 Status Messages** (Level AA) — Primary layer: AI Review — evidence pending
 
 ## Links
 
-- Repository: https://github.com/NotAisu/Accessibility_Extension
+- Repository: https://github.com/NotAisu/allyward
 - Documentation site: ./index.html
-- JSON output schema: https://github.com/NotAisu/Accessibility_Extension/blob/main/schema/check-result.v1.json
-- Issues: https://github.com/NotAisu/Accessibility_Extension/issues
+- JSON output schema: https://github.com/NotAisu/allyward/blob/main/schema/check-result.v1.json
+- Issues: https://github.com/NotAisu/allyward/issues

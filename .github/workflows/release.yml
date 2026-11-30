@@ -32,19 +32,19 @@ jobs:
       - run: npm run verify
       - run: xvfb-run -a npm run test:extension-host
       # One universal VSIX (ADR 0003): no --target
-      - run: npx vsce package ${{ steps.version.outputs.pre-release == 'true' && '--pre-release' || '' }} --out allyproof.vsix
+      - run: npx vsce package ${{ steps.version.outputs.pre-release == 'true' && '--pre-release' || '' }} --out allyward.vsix
       # The command line's npm package (#79), bundled again from the same commit
-      - run: npm run package:npm && npm pack ./out/npm && mv allyproof-*.tgz allyproof-cli.tgz
+      - run: npm run package:npm && npm pack ./out/npm && mv allyward-*.tgz allyward-cli.tgz
       - uses: ./.github/actions/sbom
         with:
-          path: allyproof.cdx.json
+          path: allyward.cdx.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
           path: |
-            allyproof.vsix
-            allyproof-cli.tgz
-            allyproof.cdx.json
+            allyward.vsix
+            allyward-cli.tgz
+            allyward.cdx.json
           if-no-files-found: error
 
   publish:
@@ -70,56 +70,65 @@ jobs:
         with:
           name: release
       # --skip-duplicate: a re-run after a later step failed does not fail on the version already published
-      - run: npx vsce publish --oidc --skip-duplicate --packagePath allyproof.vsix ${PRE_RELEASE:+--pre-release}
+      - run: npx vsce publish --oidc --skip-duplicate --packagePath allyward.vsix ${PRE_RELEASE:+--pre-release}
       # The first publish creates the namespace's extension with a one-time token (OVSX_FIRST_PUBLISH_TOKEN on the
       # release environment). Delete the secret and the token afterwards: later publishes use trusted publishing.
       - env:
           OVSX_PAT: ${{ secrets.OVSX_FIRST_PUBLISH_TOKEN }}
         run: |
           if [ -n "$OVSX_PAT" ]; then
-            npx ovsx publish allyproof.vsix --skip-duplicate -p "$OVSX_PAT" ${PRE_RELEASE:+--pre-release}
+            npx ovsx publish allyward.vsix --skip-duplicate -p "$OVSX_PAT" ${PRE_RELEASE:+--pre-release}
           else
-            npx ovsx publish allyproof.vsix --skip-duplicate --trusted-publishing ${PRE_RELEASE:+--pre-release}
+            npx ovsx publish allyward.vsix --skip-duplicate --trusted-publishing ${PRE_RELEASE:+--pre-release}
           fi
       # Trusted publishing (this workflow and environment, set on npmjs.com); skipped when the version is already there.
-      # A pre-release goes to the next tag, so npx allyproof keeps installing the latest stable release
+      # A pre-release goes to the next tag, so npx allyward keeps installing the latest stable release
       - run: |
           version=${GITHUB_REF_NAME#v}
-          if [ "$(npm view "allyproof@$version" version 2>/dev/null)" != "$version" ]; then
-            npm publish allyproof-cli.tgz --provenance --access public --tag "$([ -n "$PRE_RELEASE" ] && echo next || echo latest)"
+          if [ "$(npm view "allyward@$version" version 2>/dev/null)" != "$version" ]; then
+            npm publish allyward-cli.tgz --provenance --access public --tag "$([ -n "$PRE_RELEASE" ] && echo next || echo latest)"
           fi
       # Official MCP Registry (#110) via GitHub OIDC; skipped when this version is already published
       - run: |
           version=${GITHUB_REF_NAME#v}
-          if curl -fsS -o /dev/null "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.NotAisu%2Fallyproof/versions/$version"; then
-            echo "io.github.NotAisu/allyproof@$version is already published to the MCP Registry"
+          if curl -fsS -o /dev/null "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.NotAisu%2Fallyward/versions/$version"; then
+            echo "io.github.NotAisu/allyward@$version is already published to the MCP Registry"
             exit 0
           fi
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.16/mcp-publisher_linux_amd64.tar.gz" \
             | tar -xz mcp-publisher
           ./mcp-publisher login github-oidc
-          # The registry validates against npm, which can take minutes to show the version npm publish just pushed
-          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+          # The registry validates against npm, which can take minutes to show the version npm publish just pushed:
+          # wait for npm to serve it, then retry publishing while the registry's own npm lookup still lags behind.
+          # One budget (attempts, 30s apart) for both waits
+          attempts=20
+          package=$(jq -r '.packages[0].identifier' server.json)
+          for attempt in $(seq "$attempts"); do
+            curl -fsS -o /dev/null "https://registry.npmjs.org/$package/$version" && break
+            [ "$attempt" = "$attempts" ] && { echo "npm still does not show $package@$version after $((attempts / 2)) minutes"; exit 1; }
+            echo "npm does not show $package@$version yet (attempt $attempt of $attempts); retrying in 30s"
+            sleep 30
+          done
+          for attempt in $(seq "$attempts"); do
             if output=$(./mcp-publisher publish 2>&1); then
               echo "$output"
               exit 0
             fi
             echo "$output"
+            # A rerun can find the version published but not yet listed: that is success, not a failure
             if echo "$output" | grep -qiE 'already exists|409|duplicate'; then
               echo "Version already published; skipping"
               exit 0
             fi
-            if ! echo "$output" | grep -qi 'was not found'; then
-              exit 1
-            fi
-            echo "npm does not show allyproof@$version to the registry yet (attempt $attempt of 10); retrying in 30s"
+            echo "$output" | grep -qi 'was not found' || exit 1
+            [ "$attempt" = "$attempts" ] && { echo "The MCP Registry still does not find $package@$version on npm after $((attempts / 2)) minutes"; exit 1; }
+            echo "The MCP Registry does not find $package@$version on npm yet (attempt $attempt of $attempts); retrying in 30s"
             sleep 30
           done
-          exit 1
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=${GITHUB_REF_NAME#v}
           awk -v h="## $version" 'index($0, h) == 1 { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" allyproof.vsix allyproof-cli.tgz allyproof.cdx.json --title "$GITHUB_REF_NAME" \
+          gh release create "$GITHUB_REF_NAME" allyward.vsix allyward-cli.tgz allyward.cdx.json --title "$GITHUB_REF_NAME" \
             --notes-file notes.md ${{ needs.build.outputs.pre-release == 'true' && '--prerelease' || '' }}

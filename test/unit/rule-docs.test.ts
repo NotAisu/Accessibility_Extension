@@ -15,15 +15,15 @@ import { analyse } from './every-rule';
 
 const union = (table: Record<string, string[]>) => [...new Set(Object.values(table).flat())];
 
-// The own rules: every `${PREFIX}name` in a core file whose PREFIX is 'allyproof/'
+// The own rules: every `${PREFIX}name` in a core file whose PREFIX is 'allyward/'
 function ownRules(): Record<string, string[]> {
     const core = path.join(__dirname, '..', '..', 'src', 'core');
     const rules: Record<string, string[]> = {};
     for (const file of fs.readdirSync(core).filter(name => name.endsWith('.ts'))) {
         const source = fs.readFileSync(path.join(core, file), 'utf-8');
-        if (!source.includes("const PREFIX = 'allyproof/'")) continue;
+        if (!source.includes("const PREFIX = 'allyward/'")) continue;
         for (const [, criteria, rule] of source.matchAll(/criteria: (\[[^\]]*\]),\s*ruleId: `\$\{PREFIX\}([a-z-]+)`/g)) {
-            rules[`allyproof/${rule}`] = JSON.parse(criteria.replace(/'/g, '"')) as string[];
+            rules[`allyward/${rule}`] = JSON.parse(criteria.replace(/'/g, '"')) as string[];
         }
     }
     return rules;
@@ -62,8 +62,8 @@ describe('rule docs', () => {
             assert.ok(ids.some(id => id.startsWith(prefix)), prefix);
         }
         assert.ok(ids.includes('image-alt'));
-        assert.ok(ids.includes('allyproof/password-autocomplete'));
-        assert.ok(ids.includes('allyproof/autocomplete-valid'));
+        assert.ok(ids.includes('allyward/password-autocomplete'));
+        assert.ok(ids.includes('allyward/autocomplete-valid'));
         assert.ok(!ids.includes('color-contrast'), 'layout rules never run');
     });
 
@@ -73,12 +73,12 @@ describe('rule docs', () => {
     });
 
     it('has an entry for the static contrast rules', () => {
-        assert.ok(ruleDoc('allyproof/text-contrast')?.details);
-        assert.ok(ruleDoc('allyproof/non-text-contrast')?.details);
+        assert.ok(ruleDoc('allyward/text-contrast')?.details);
+        assert.ok(ruleDoc('allyward/non-text-contrast')?.details);
     });
 
     it('fills every field of every entry, with a bad and a good snippet per framework', () => {
-        for (const id of [...Object.keys(rules), 'allyproof/text-contrast', 'allyproof/non-text-contrast']) {
+        for (const id of [...Object.keys(rules), 'allyward/text-contrast', 'allyward/non-text-contrast']) {
             const doc = ruleDoc(id)!;
             for (const field of ['message', 'why', 'fix'] as const) {
                 assert.ok(doc[field].trim(), `${id}: ${field}`);

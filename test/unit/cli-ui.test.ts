@@ -21,7 +21,8 @@ const SAMPLE_OUTPUT: CheckOutput = {
             },
             baselined: false
         }],
-        needsReview: []
+        needsReview: [],
+        ignored: 0
     }],
     summary: {
         files: 1,
@@ -29,6 +30,7 @@ const SAMPLE_OUTPUT: CheckOutput = {
         findings: 1,
         blocking: 1,
         baselined: 0,
+        ignored: 0,
         fixedSinceBaseline: 0,
         needsReview: 0
     }
@@ -39,7 +41,7 @@ const ANSI_ESCAPE = new RegExp(`${String.fromCharCode(0x1b)}\\[[0-9;]*m`);
 describe('CLI ASCII banner and TTY formatting', () => {
     it('renders the ASCII help banner cleanly without ANSI codes when color is off', () => {
         const plain = helpBanner('0.2.0', { color: false });
-        assert.ok(plain.includes('allyproof v0.2.0'));
+        assert.ok(plain.includes('allyward v0.2.0'));
         assert.ok(plain.includes('✔'));
         assert.doesNotMatch(plain, ANSI_ESCAPE);
 

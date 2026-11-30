@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Allyproof — Accessible code, verified before it ships</title>
+  <title>Allyward — Accessible code, verified before it ships</title>
   <meta name="description" content="Local, offline WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular, and Astro. 57 Proven rules, zero false alarms, VS Code, CLI, local stdio MCP, and GitHub Action.">
   <style>
     :root {
@@ -903,18 +903,18 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#main">
-        <span>Allyproof</span>
+        <span>Allyward</span>
         <span class="version-pill">v0.4.0</span>
       </a>
       <nav aria-label="Primary">
         <ul class="nav-list">
-          <li><a href="#why">Why Allyproof</a></li>
+          <li><a href="#why">Why Allyward</a></li>
           <li><a href="#install">Install</a></li>
           <li><a href="#coverage">Coverage</a></li>
           <li><a href="#comparison">Compare</a></li>
           <li><a href="#verification">Verification</a></li>
           <li><a class="nav-mono" href="./llms.txt">llms.txt</a></li>
-          <li><a href="https://github.com/NotAisu/Accessibility_Extension">GitHub</a></li>
+          <li><a href="https://github.com/NotAisu/allyward">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -925,34 +925,34 @@
       <div class="container">
         <div class="hero-copy">
           <h1 id="hero-heading">Accessible code, verified before it ships.</h1>
-          <p class="hero-lead">Allyproof checks HTML, React, Vue, Svelte, Angular, and Astro against WCAG 2.2 AA right on your machine — across VS Code, CLI, CI, and AI coding agents. Free, offline, and open source.</p>
+          <p class="hero-lead">Allyward checks HTML, React, Vue, Svelte, Angular, and Astro against WCAG 2.2 AA right on your machine — across VS Code, CLI, CI, and AI coding agents. Free, offline, and open source.</p>
           <div class="hero-actions">
-            <a class="pill-primary" href="https://marketplace.visualstudio.com/items?itemName=aisu.allyproof">Install in VS Code</a>
+            <a class="pill-primary" href="https://marketplace.visualstudio.com/items?itemName=aisu.allyward">Install in VS Code</a>
             <a class="pill-secondary" href="#install">Set up CLI &amp; MCP</a>
           </div>
         </div>
 
-        <div class="sculpture" aria-label="Live example of Allyproof terminal check distinguishing verified Findings from Needs Review">
+        <div class="sculpture" aria-label="Live example of Allyward terminal check distinguishing verified Findings from Needs Review">
           <div class="sculpture-bar">
             <span class="win-dots" aria-hidden="true">
               <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
             </span>
-            <span>allyproof check · offline · zero code execution</span>
+            <span>allyward check · offline · zero code execution</span>
           </div>
           <div class="sculpture-body">
             <div class="crest-wrap">
               <div class="crest-scan" aria-hidden="true"></div>
-              <pre class="crest-art" role="img" aria-label="ASCII Allyproof shield emblem">  <span class="d">╭───────────╮</span>
+              <pre class="crest-art" role="img" aria-label="ASCII Allyward shield emblem">  <span class="d">╭───────────╮</span>
   <span class="d">│</span>  <span class="g">▓▓▓▓▓▓▓</span>  <span class="d">│</span>
   <span class="d">│</span>  <span class="g">▓</span>  <span class="g">✔</span>  <span class="g">▓</span>  <span class="d">│</span>
   <span class="d">│</span>  <span class="g">▓▓▓▓▓▓▓</span>  <span class="d">│</span>
   <span class="d">╰─────┬─────╯</span>
-    ALLYPROOF</pre>
+    ALLYWARD</pre>
             </div>
             <div class="term-panel">
               <div class="term-line">
                 <span class="term-prompt" aria-hidden="true">$</span>
-                <span class="term-typed">npx allyproof check src/</span>
+                <span class="term-typed">npx allyward check src/</span>
                 <span class="term-cursor" aria-hidden="true"></span>
               </div>
               <div class="term-card">
@@ -980,7 +980,7 @@
       <div class="container">
         <div class="section-head centered">
           <h2 id="why-heading">Accessibility that never cries wolf.</h2>
-          <p>Most linters flood teams with noisy false alarms until everyone turns them off. Allyproof only blocks on rules proven to be right.</p>
+          <p>Most linters flood teams with noisy false alarms until everyone turns them off. Allyward only blocks on rules proven to be right.</p>
         </div>
 
         <div class="bento">
@@ -1004,7 +1004,7 @@
 
           <div class="tile span-7">
             <h3>Seven frameworks. Zero configuration.</h3>
-            <p>Works immediately on HTML, React (JSX/TSX), Vue, Svelte, Angular templates, and Astro. Your files are parsed statically as data — Allyproof never executes your project's code or loads repository lint configs.</p>
+            <p>Works immediately on HTML, React (JSX/TSX), Vue, Svelte, Angular templates, and Astro. Your files are parsed statically as data — Allyward never executes your project's code or loads repository lint configs.</p>
           </div>
 
           <div class="tile tile-dark span-5">
@@ -1027,28 +1027,28 @@
           <div class="tile span-6">
             <h3>VS Code &amp; Open VSX</h3>
             <p>Live inline diagnostics as you type, deterministic quick fixes, Findings tree, built-in Copilot <code>a11y_check</code> tool, and opt-in AI Review (Copilot, Ollama, or LM Studio).</p>
-            <pre><code>code --install-extension aisu.allyproof</code></pre>
-            <p><a href="https://marketplace.visualstudio.com/items?itemName=aisu.allyproof">VS Code Marketplace</a> · <a href="https://open-vsx.org/extension/aisu/allyproof">Open VSX (Cursor, Windsurf, VSCodium)</a></p>
+            <pre><code>code --install-extension aisu.allyward</code></pre>
+            <p><a href="https://marketplace.visualstudio.com/items?itemName=aisu.allyward">VS Code Marketplace</a> · <a href="https://open-vsx.org/extension/aisu/allyward">Open VSX (Cursor, Windsurf, VSCodium)</a></p>
           </div>
 
           <div class="tile span-6">
             <h3>Command Line (Node 24.15+)</h3>
-            <p>Check an entire repo, staged Git files, or a PR diff with text, JSON, or SARIF 2.1.0 output and baselining for legacy codebases.</p>
-            <pre><code>npx allyproof check .</code></pre>
-            <p>Also: <code>--staged</code>, <code>--changed origin/main --format sarif</code>, <code>baseline</code>, <code>explain</code></p>
+            <p>Check an entire repo, staged Git files, or a PR diff with text, JSON, SARIF 2.1.0, or Markdown report output and baselining for legacy codebases.</p>
+            <pre><code>npx allyward check .</code></pre>
+            <p>Also: <code>--staged</code>, <code>--changed origin/main --format sarif</code>, <code>--format markdown</code>, <code>baseline</code>, <code>explain</code></p>
           </div>
 
           <div class="tile tile-dark span-6">
             <h3>Local stdio MCP for Coding Agents</h3>
-            <p>Offline, read-only MCP server with <code>check</code> (files, folders, or proposed code before writing), <code>explain_rule</code>, <code>list_rules</code>, and the <code>allyproof_review</code> prompt.</p>
-            <pre><code>npx -y allyproof@0.4.0 mcp</code></pre>
+            <p>Offline, read-only MCP server with <code>check</code> (files, folders, or proposed code before writing), <code>explain_rule</code>, <code>list_rules</code>, and the <code>allyward_review</code> prompt.</p>
+            <pre><code>npx -y allyward@1.0.0 mcp</code></pre>
             <p>Works with Claude Code, Cursor, Codex, VS Code, Windsurf, Cline, Roo Code, Zed, and Gemini CLI.</p>
           </div>
 
           <div class="tile span-6">
             <h3>GitHub Action</h3>
             <p>Checks pull request diffs automatically, blocks on verified Findings, and uploads SARIF alerts directly to GitHub Code Scanning.</p>
-            <pre><code>uses: NotAisu/Accessibility_Extension@v0.4.0</code></pre>
+            <pre><code>uses: NotAisu/allyward@v0.4.0</code></pre>
             <p>Inputs: <code>base</code>, <code>paths</code>, <code>baseline</code>, <code>fail-on</code>, <code>upload-sarif</code></p>
           </div>
         </div>
@@ -1057,19 +1057,19 @@
           <details>
             <summary>Claude Code plugin &amp; Agent Skills</summary>
             <div class="details-body">
-              <p>Bundles <code>.claude-plugin/plugin.json</code>, <code>.mcp.json</code> (pinned <code>npx -y allyproof@0.4.0 mcp</code>), the core check-first Skill (<code>skills/allyproof/SKILL.md</code>), and the optional rendered browser audit Skill (<code>skills/allyproof-browser-audit/SKILL.md</code>).</p>
+              <p>Bundles <code>.claude-plugin/plugin.json</code>, <code>.mcp.json</code> (pinned <code>npx -y allyward@1.0.0 mcp</code>), the core check-first Skill (<code>skills/allyward/SKILL.md</code>), and the optional rendered browser audit Skill (<code>skills/allyward-browser-audit/SKILL.md</code>).</p>
             </div>
           </details>
           <details>
             <summary>Cursor plugin &amp; check-first rule</summary>
             <div class="details-body">
-              <p>Bundles <code>.cursor-plugin/plugin.json</code>, <code>.cursor/rules/allyproof.mdc</code>, <code>skills/allyproof/SKILL.md</code>, and <code>npx -y allyproof@0.4.0 mcp</code> so Cursor checks markup before and after every edit.</p>
+              <p>Bundles <code>.cursor-plugin/plugin.json</code>, <code>.cursor/rules/allyward.mdc</code>, <code>skills/allyward/SKILL.md</code>, and <code>npx -y allyward@1.0.0 mcp</code> so Cursor checks markup before and after every edit.</p>
             </div>
           </details>
           <details>
             <summary>Codex, Zed, Windsurf, Cline, Roo Code &amp; Gemini CLI</summary>
             <div class="details-body">
-              <p>Register <code>npx -y allyproof@0.4.0 mcp</code> as a local stdio MCP server and add <code>skills/allyproof/SKILL.md</code> to your agent's skills directory. See <a href="./llms.txt">llms.txt</a> or the <a href="https://github.com/NotAisu/Accessibility_Extension#readme">README</a> for ready-to-paste configs.</p>
+              <p>Register <code>npx -y allyward@1.0.0 mcp</code> as a local stdio MCP server and add <code>skills/allyward/SKILL.md</code> to your agent's skills directory. See <a href="./llms.txt">llms.txt</a> or the <a href="https://github.com/NotAisu/allyward#readme">README</a> for ready-to-paste configs.</p>
             </div>
           </details>
         </div>
@@ -1184,7 +1184,7 @@
                 <td><span class="cov-level">AA</span></td>
                 <td><span class="cov-layer layer-check">Check</span></td>
                 <td><ul class="cov-rule-list">
-                  <li><span class="cov-lang">Angular</span> <code>allyproof/autocomplete-valid</code> <span class="cov-stats">(78 correct, 0 wrong, &ge; 96.2%)</span></li>
+                  <li><span class="cov-lang">Angular</span> <code>allyward/autocomplete-valid</code> <span class="cov-stats">(78 correct, 0 wrong, &ge; 96.2%)</span></li>
                   <li><span class="cov-lang">HTML</span> <code>autocomplete-valid</code> <span class="cov-stats">(85 correct, 0 wrong, &ge; 96.5%)</span></li>
                   <li><span class="cov-lang">JSX</span> <code>jsx-a11y-x/autocomplete-valid</code> <span class="cov-stats">(80 correct, 0 wrong, &ge; 96.3%)</span></li>
                   <li><span class="cov-lang">TSX</span> <code>jsx-a11y-x/autocomplete-valid</code> <span class="cov-stats">(65 correct, 0 wrong, &ge; 95.4%)</span></li>
@@ -1485,7 +1485,7 @@
                 <td><ul class="cov-rule-list">
                   <li><span class="cov-lang">Angular</span> <code>@angular-eslint/template/elements-content</code> <span class="cov-stats">(166 correct, 0 wrong, &ge; 98.2%)</span></li>
                   <li><span class="cov-lang">Angular</span> <code>@angular-eslint/template/role-has-required-aria</code> <span class="cov-stats">(80 correct, 0 wrong, &ge; 96.3%)</span></li>
-                  <li><span class="cov-lang">Astro</span> <code>allyproof/button-name</code> <span class="cov-stats">(88 correct, 0 wrong, &ge; 96.6%)</span></li>
+                  <li><span class="cov-lang">Astro</span> <code>allyward/button-name</code> <span class="cov-stats">(88 correct, 0 wrong, &ge; 96.6%)</span></li>
                   <li><span class="cov-lang">Astro</span> <code>astro/jsx-a11y/anchor-has-content</code> <span class="cov-stats">(105 correct, 0 wrong, &ge; 97.1%)</span></li>
                   <li><span class="cov-lang">Astro</span> <code>astro/jsx-a11y/aria-props</code> <span class="cov-stats">(80 correct, 0 wrong, &ge; 96.3%)</span></li>
                   <li><span class="cov-lang">Astro</span> <code>astro/jsx-a11y/aria-proptypes</code> <span class="cov-stats">(80 correct, 0 wrong, &ge; 96.3%)</span></li>
@@ -1498,7 +1498,7 @@
                   <li><span class="cov-lang">HTML</span> <code>button-name</code> <span class="cov-stats">(74 correct, 0 wrong, &ge; 96.0%)</span></li>
                   <li><span class="cov-lang">HTML</span> <code>label</code> <span class="cov-stats">(85 correct, 0 wrong, &ge; 96.5%)</span></li>
                   <li><span class="cov-lang">HTML</span> <code>link-name</code> <span class="cov-stats">(108 correct, 0 wrong, &ge; 97.2%)</span></li>
-                  <li><span class="cov-lang">JSX</span> <code>allyproof/button-name</code> <span class="cov-stats">(86 correct, 0 wrong, &ge; 96.5%)</span></li>
+                  <li><span class="cov-lang">JSX</span> <code>allyward/button-name</code> <span class="cov-stats">(86 correct, 0 wrong, &ge; 96.5%)</span></li>
                   <li><span class="cov-lang">JSX</span> <code>jsx-a11y-x/anchor-has-content</code> <span class="cov-stats">(84 correct, 0 wrong, &ge; 96.4%)</span></li>
                   <li><span class="cov-lang">JSX</span> <code>jsx-a11y-x/aria-props</code> <span class="cov-stats">(80 correct, 0 wrong, &ge; 96.3%)</span></li>
                   <li><span class="cov-lang">JSX</span> <code>jsx-a11y-x/aria-proptypes</code> <span class="cov-stats">(80 correct, 0 wrong, &ge; 96.3%)</span></li>
@@ -1542,12 +1542,12 @@
       <div class="container">
         <div class="section-head">
           <h2 id="comparison-heading">Open source by design.</h2>
-          <p>Allyproof pairs naturally with rendered browser testing by catching high-precision WCAG 2.2 source issues offline across seven frameworks under an MIT license.</p>
+          <p>Allyward pairs naturally with rendered browser testing by catching high-precision WCAG 2.2 source issues offline across seven frameworks under an MIT license.</p>
         </div>
 
         <div class="table-wrap">
           <table>
-            <caption>Comparison of Allyproof with common accessibility tools</caption>
+            <caption>Comparison of Allyward with common accessibility tools</caption>
             <thead>
               <tr>
                 <th scope="col">Tool</th>
@@ -1560,11 +1560,11 @@
             </thead>
             <tbody>
               <tr class="highlight-row">
-                <th scope="row">Allyproof</th>
+                <th scope="row">Allyward</th>
                 <td>HTML, JSX, TSX, Vue, Svelte, Angular, Astro</td>
                 <td>Yes (no browser or build needed)</td>
                 <td>57 Proven rules (100% measured precision); uncertain &rarr; Needs Review</td>
-                <td>Yes (<code>npx -y allyproof@0.4.0 mcp</code> + Skills)</td>
+                <td>Yes (<code>npx -y allyward@1.0.0 mcp</code> + Skills)</td>
                 <td>MIT, free</td>
               </tr>
               <tr>
@@ -1601,7 +1601,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="eval-heading">Verify everything yourself.</h2>
-          <p>Every commit runs the full accuracy suite on both source and unpacked release bundles. You can also benchmark how your own coding agent performs with and without Allyproof locally.</p>
+          <p>Every commit runs the full accuracy suite on both source and unpacked release bundles. You can also benchmark how your own coding agent performs with and without Allyward locally.</p>
         </div>
 
         <pre><code>npm run bundle
@@ -1615,13 +1615,13 @@ npm run eval:agent -- --claude sonnet --limit 1</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Allyproof <code>v0.4.0</code> · MIT License · Local, offline WCAG 2.2 AA checking</p>
+      <p>Allyward <code>v0.4.0</code> · MIT License · Local, offline WCAG 2.2 AA checking</p>
       <ul class="footer-links">
         <li><a href="./llms.txt">llms.txt</a></li>
-        <li><a href="https://github.com/NotAisu/Accessibility_Extension">GitHub</a></li>
-        <li><a href="https://marketplace.visualstudio.com/items?itemName=aisu.allyproof">VS Code Marketplace</a></li>
-        <li><a href="https://open-vsx.org/extension/aisu/allyproof">Open VSX</a></li>
-        <li><a href="https://github.com/NotAisu/Accessibility_Extension/issues">Issues</a></li>
+        <li><a href="https://github.com/NotAisu/allyward">GitHub</a></li>
+        <li><a href="https://marketplace.visualstudio.com/items?itemName=aisu.allyward">VS Code Marketplace</a></li>
+        <li><a href="https://open-vsx.org/extension/aisu/allyward">Open VSX</a></li>
+        <li><a href="https://github.com/NotAisu/allyward/issues">Issues</a></li>
       </ul>
     </div>
   </footer>

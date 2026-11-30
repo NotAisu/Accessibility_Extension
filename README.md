@@ -1,25 +1,103 @@
-# Allyproof – WCAG 2.2 Accessibility Checker
+# Allyward – WCAG 2.2 Accessibility Checker
 
-[![Install in VS Code](https://img.shields.io/visual-studio-marketplace/v/aisu.allyproof?label=VS%20Code%20Marketplace&logo=visualstudiocode&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=aisu.allyproof)
-[![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=allyproof&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22allyproof%400.4.0%22%2C%22mcp%22%5D%7D)
-[![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyproof&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHlwcm9vZkAwLjQuMCIsIm1jcCJdfQ==)
+[![Install in VS Code](https://img.shields.io/visual-studio-marketplace/v/aisu.allyward?label=VS%20Code%20Marketplace&logo=visualstudiocode&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=aisu.allyward)
+[![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=allyward&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22allyward%401.0.0%22%2C%22mcp%22%5D%7D)
+[![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyward&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHl3YXJkQDEuMC4wIiwibWNwIl19)
+[![npm](https://img.shields.io/npm/v/allyward?logo=npm&color=CB3837)](https://www.npmjs.com/package/allyward)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-Allyproof checks your HTML, React, Vue, Svelte, Angular and Astro code against WCAG 2.2 A/AA while you write it, and can ask an AI model to review what a static Check cannot decide.
+**Find accessibility barriers in your frontend code while you write it: in VS Code, in your commit hook and CI, and in your AI coding agent.**
+
+![VS Code with an HTML file open: the hover on an icon-only button names the barrier (WCAG 4.1.2), explains why it matters and how to fix it, with a bad and a good example; the Problems panel lists four Findings with their WCAG criteria.](https://raw.githubusercontent.com/NotAisu/allyward/main/media/screenshot-editor.png)
+
+Allyward checks HTML, React (JSX/TSX), Vue, Svelte, Angular and Astro source code against WCAG 2.2 Level A and AA. It reports a barrier only when the rule behind it has proven itself on real, labelled code. What source code alone cannot decide is listed as Needs Review, never guessed.
 
 **No telemetry, no account.** The Check runs offline and free. Your code leaves your machine only when you start an AI Review, and only to the provider you chose.
 
-> The coverage section below says exactly what is checked, what is listed as Needs Review and what is left to AI Review or to you.
+Formerly Allyproof; the [CHANGELOG](CHANGELOG.md) lists the old and new names of settings and commands.
 
-Allyproof helps you find accessibility barriers early. It is not a WCAG conformance audit or certification: a static check of source code finds only some barriers, so test the rendered page with people and assistive technology before you claim conformance.
+## Why Allyward
+
+- **Findings you can trust.** A rule reports Findings only once it is a Proven rule: at least 95 % precision (95 % confidence) on independently labelled real code. Every Finding names its WCAG 2.2 success criterion and explains how to fix it.
+- **Honest about its limits.** Contrast from stylesheets, target size and other things only the rendered page decides are listed as Needs Review, so a clean Check never pretends to be a clean audit.
+- **One Check everywhere.** The editor, the command line, the GitHub Action and the MCP server for coding agents run the same engines and rules with the same settings, so your agent, your CI and you see the same result.
+- **Safe for any codebase.** Your files are parsed, never executed, and your workspace's own lint config is never loaded.
+
+## Quick start
+
+### In your editor
+
+1. Install **Allyward** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=aisu.allyward), or from [Open VSX](https://open-vsx.org/extension/aisu/allyward) in Cursor, Windsurf or VSCodium.
+2. Open an HTML, JSX, TSX, Vue, Svelte, Astro or Angular file.
+3. Findings appear in the Problems panel and as squiggles. Hover one for the WCAG criterion, why it matters and how to fix it; the lightbulb offers a fix where exactly one edit is right.
+
+```html
+<!-- Finding: this button has no accessible name (WCAG 2.2 SC 4.1.2 Name, Role, Value) -->
+<button><svg aria-hidden="true">…</svg></button>
+
+<!-- Fixed -->
+<button aria-label="Close dialog"><svg aria-hidden="true">…</svg></button>
+```
+
+Run **Allyward: Check Workspace** to check the whole project, or **Allyward: Export Check Report** for a Markdown report.
+
+![The Allyward Findings view groups a React component's results by WCAG criterion: one Finding for an image without alt text, and Needs Review items for contrast and target size that only the rendered page can decide.](https://raw.githubusercontent.com/NotAisu/allyward/main/media/screenshot-findings.png)
+
+### On the command line and in CI
+
+```sh
+npx allyward check                 # check the repository (needs Node 24.15+)
+npx allyward check --staged        # only what is about to be committed
+```
+
+In GitHub Actions, the Allyward action fails a pull request that adds Findings and shows them as code scanning alerts on the changed lines:
+
+```yaml
+permissions:
+  contents: read
+  security-events: write
+steps:
+  - uses: actions/checkout@v7
+    with:
+      fetch-depth: 0
+  - uses: NotAisu/allyward@v1.0.0
+```
+
+**Allyward: Set Up Commit Check** in the editor adds the check to lefthook, Husky, lint-staged, pre-commit or a plain Git hook for you. Details: [Block inaccessible commits](#block-inaccessible-commits).
+
+### In your AI coding agent
+
+Give your agent the Check as an MCP server, so it verifies its own fixes before writing them:
+
+```sh
+npx -y allyward@1.0.0 mcp
+```
+
+Use the install badges above for VS Code and Cursor, or see [Use the Skill and MCP server in your own agent](#use-the-skill-and-mcp-server-in-your-own-agent) for Claude Code, Codex, Windsurf, Cline, Roo Code, Zed and Gemini CLI.
+
+## What Allyward checks, and what it does not
+
+Automated checking covers only part of WCAG 2.2. Allyward says exactly which part, and assigns every criterion to the layer that can verify it:
+
+| Layer | What it covers | Where you see it |
+| --- | --- | --- |
+| **Check** | Failures the source decides, such as a missing `alt`, an unnamed button or an invalid ARIA attribute, reported only by Proven rules | Problems panel, CLI, CI, MCP |
+| **Needs Review** | Likely failures a rule is not yet proven for, and criteria only the rendered page decides (contrast from stylesheets, target size) | Findings tree, report, CLI output |
+| **AI Review** (optional) | Meaning: alt text that does not describe its image, vague link text, a custom control without a label | Information marked "AI" |
+| **Browser audit / Person** | Focus visibility, reflow, keyboard traps, captions and anything that needs the running page or a human | The optional browser audit Skill, and you |
+
+The **[WCAG 2.2 A & AA Coverage Map](https://notaisu.github.io/allyward/#coverage)** lists all 55 criteria with their layer and the evidence per language. Details are under [Coverage](#coverage) below.
+
+Allyward helps you find accessibility barriers early. It is not a WCAG conformance audit or certification and gives no legal assurance: test the rendered page with people and assistive technology before you claim conformance.
 
 ## Features
 
 - **Check while you type**: Findings appear in the Problems panel for HTML, Vue, Svelte, JSX, TSX and Astro files and Angular component templates (`*.component.html` or an inline `template`). Each language runs its own accessibility linter. Only Proven rules report Findings: rules whose precision on labelled real code is at least 95 % at 95 % confidence; the others list their matches as likely failures under Needs Review. Every Finding names its WCAG 2.2 success criterion, and a hover explains why it is a problem and how to fix it, with links to the criterion. Your file is parsed, never executed, and your workspace's own lint config is never loaded.
 - **Needs Review instead of silent passes**: criteria the Check cannot decide from source, such as text contrast or target size, are listed per file in the Findings tree, not guessed.
 - **Static contrast**: where both colors are certain from literal values (inline styles, Tailwind's default palette and arbitrary values), a contrast below the WCAG 2.x ratio is reported with the measured ratio, under Needs Review until the rule is a Proven rule.
-- **Quick fixes**: deterministic fixes for problems with exactly one right edit, such as removing `aria-hidden` from `<body>`. Fix on save is opt-in (`allyproof.check.fixOnSave`, off by default).
+- **Quick fixes**: deterministic fixes for problems with exactly one right edit, such as removing `aria-hidden` from `<body>`. Fix on save is opt-in (`allyward.check.fixOnSave`, off by default).
 - **Findings tree**: an Activity Bar view grouped by file and criterion, filtered by Check, AI and Needs Review, plus a status bar summary of the current file. **Check Workspace** checks every supported file in the project.
-- **Ignore and configure**: ignore one Finding with a comment (`<!-- allyproof-ignore image-alt -->`, in JSX `{/* allyproof-ignore … */}`), turn rules off or change their severity in `allyproof.rules`, and map your components to the native elements they render in `allyproof.components`. Ignoring a Finding and disabling its rule are offered in the lightbulb.
+- **Ignore and configure**: ignore one Finding with a comment (`<!-- allyward-ignore image-alt -->`, in JSX `{/* allyward-ignore … */}`), turn rules off or change their severity in `allyward.rules`, and map your components to the native elements they render in `allyward.components`. Ignoring a Finding and disabling its rule are offered in the lightbulb.
 - **AI Review** (optional): reviews the current file or selection for semantic problems with GitHub Copilot (including models you added to Copilot with your own key) or a local model through LM Studio or Ollama. With Copilot it uses the cheapest capable model your plan offers: Claude Haiku 5.5, then GPT-6 Luna, GPT-5.6 Luna or GPT-5 mini. A Relevance Gate sends only regions with markup that changed since the last review. Its Findings appear as information marked "AI".
 - **AI fixes**: every Finding has a "Fix with AI" quick fix, never the preferred one. The Check re-runs on the proposed edit and discards a fix that adds Findings; the fix is then shown as a diff you apply or discard.
 - **Skill for your own agent**: the same review instructions the AI Review uses, plus the `a11y_check` tool, ready for Copilot chat and agent mode and as a file for Claude Code, Cursor and other agents.
@@ -35,16 +113,157 @@ Allyproof helps you find accessibility barriers early. It is not a WCAG conforma
 | Astro | `astro` |
 | Angular component templates | `*.component.html`, inline `template` in `*.ts` |
 
-Allyproof needs **VS Code 1.123** or later, or an editor built on it. Releases go to two registries:
+Allyward needs **VS Code 1.123** or later, or an editor built on it. Releases go to two registries:
 
 - **VS Code**: the VS Code Marketplace.
 - **Cursor** (3.x), **Windsurf** and **VSCodium**: Open VSX, the registry these editors install extensions from.
 
 Editors without the language model API (some VS Code forks) run the Check and hide AI Review, the Skill and the tool. It runs in remote setups (SSH, WSL, dev containers, Codespaces) as well as locally.
 
+## Use the Skill and MCP server in your own agent
+
+The AI Review and your own agent use the same Skill, [`skills/allyward/SKILL.md`](skills/allyward/SKILL.md), and the same deterministic Check.
+
+For coding agents with browser automation tools (Playwright, preview tools or DevTools), this repository also includes an optional rendered browser audit Skill, [`skills/allyward-browser-audit/SKILL.md`](skills/allyward-browser-audit/SKILL.md) (`allyward-browser-audit`). It runs the static Check first and fixes Proven Findings before auditing the running app, separating deterministic DOM/style measurements (1.4.3/1.4.11 contrast, 2.5.8 target size, 2.4.7/2.4.11 focus visible and not obscured, 1.4.10 reflow at 320px, computed accessibility tree, modal focus traps and live regions) from visual AI judgment. Copy `skills/allyward-browser-audit` alongside `skills/allyward` in your agent's skills folder; Claude Code installs both with the plugin.
+
+- **MCP server (`npx allyward mcp`)**: runs over stdio with no network requests, no AI and no file writes. It exposes `check` (files, folders with summary + `limit`, or proposed `code`), `explain_rule`, `list_rules`, each rule's docs as `allyward://rules/<ruleId>` and the Skill as the `allyward_review` prompt. Paths stay inside the client's MCP roots (or the project root when the client sends none); symlinks leaving a root are rejected.
+- **Claude Code**: this repository is a Claude Code plugin (`.claude-plugin/plugin.json`, `.mcp.json` and `skills/allyward/SKILL.md`) that installs the pinned MCP server and the Skill together. Or copy `skills/allyward` into `.claude/skills/allyward/`.
+- **Codex**: add the MCP server in `~/.codex/config.toml` (or `.codex/config.toml`) and copy `skills/allyward` into `.agents/skills/allyward/`:
+  ```toml
+  [mcp_servers.allyward]
+  command = "npx"
+  args = ["-y", "allyward@1.0.0", "mcp"]
+  ```
+- **Cursor**: this repository is a Cursor plugin (`.cursor-plugin/plugin.json`, `.cursor/rules/allyward.mdc` and `skills/allyward/SKILL.md`) that bundles the pinned MCP server, the Skill and the check-first rule. Or use the one-click **Install MCP in Cursor** badge above, or add to `.cursor/mcp.json`:
+  ```json
+  {
+    "mcpServers": {
+      "allyward": {
+        "command": "npx",
+        "args": ["-y", "allyward@1.0.0", "mcp"]
+      }
+    }
+  }
+  ```
+- **Windsurf**: add to `~/.codeium/windsurf/mcp_config.json` and copy `skills/allyward` into `.windsurf/skills/allyward/`:
+  ```json
+  {
+    "mcpServers": {
+      "allyward": {
+        "command": "npx",
+        "args": ["-y", "allyward@1.0.0", "mcp"]
+      }
+    }
+  }
+  ```
+- **Cline / Roo Code**: add to Cline's `cline_mcp_settings.json` or Roo Code's `.roo/mcp.json`, and copy `skills/allyward/SKILL.md` into `.clinerules/` or `.roo/rules/`:
+  ```json
+  {
+    "mcpServers": {
+      "allyward": {
+        "command": "npx",
+        "args": ["-y", "allyward@1.0.0", "mcp"]
+      }
+    }
+  }
+  ```
+- **Zed**: add to `settings.json`:
+  ```json
+  {
+    "context_servers": {
+      "allyward": {
+        "command": "npx",
+        "args": ["-y", "allyward@1.0.0", "mcp"]
+      }
+    }
+  }
+  ```
+- **VS Code**: the extension contributes the Skill and `a11y_check` automatically for Copilot chat and agent mode. To connect the MCP server directly (for any agent in VS Code), use the **Install MCP in VS Code** badge above or add to `.vscode/mcp.json`:
+  ```json
+  {
+    "servers": {
+      "allyward": {
+        "type": "stdio",
+        "command": "npx",
+        "args": ["-y", "allyward@1.0.0", "mcp"]
+      }
+    }
+  }
+  ```
+- **Gemini CLI**: add to `~/.gemini/settings.json` (or `.gemini/settings.json`) and copy `skills/allyward` into `.gemini/skills/allyward/`:
+  ```json
+  {
+    "mcpServers": {
+      "allyward": {
+        "command": "npx",
+        "args": ["-y", "allyward@1.0.0", "mcp"]
+      }
+    }
+  }
+  ```
+- **Your repository**: **Allyward: Add Skill to Repository** writes the Skill to `.github/skills/allyward/SKILL.md` (and optionally `.claude/skills` and `.agents/skills`), carrying the extension version in its `metadata`; an existing Skill file is only replaced after you confirm.
+
+`a11y_check` (in VS Code) and `check` (over MCP) run the Check on files or proposed code so an agent can verify its fix before writing it. Outside MCP and VS Code, the agent runs the same Check from the command line (`allyward check <file> --format json`, or `--stdin --stdin-filename <file>`).
+
+## Block inaccessible commits
+
+The command line runs the editor's Check, with the same engines, the rule settings and Component Mapping from `.vscode/settings.json`, and the same ignore comments. It needs Node 24.15, makes no network requests, runs no AI and never executes your code.
+
+```sh
+npx allyward check                    # the repository, or the paths you name
+npx allyward check --staged           # what is about to be committed, from Git's index
+npx allyward check --changed origin/main --format sarif > allyward.sarif
+npx allyward check --format markdown > allyward-check-report.md
+npx allyward baseline                 # accept today's Findings; only new ones block
+npx allyward explain image-alt        # what a rule checks, why, how to fix it, and its proof
+npx allyward rules --format json      # every rule, its criteria and its proof status
+```
+
+Only Findings block; Needs Review is listed and never blocks. `--fail-on error|warning|information` sets the lowest severity that blocks (`warning`, so every Finding, by default). Exit codes: **0** no blocking Findings, **1** blocking Findings, **2** a usage or configuration error, **3** a file could not be checked (a parse error, an engine crash or a deadline), so a commit never passes with a file left unchecked. `--format json` follows the JSON Schema in [`schema/check-result.v1.json`](schema/check-result.v1.json) and carries each Finding's fix edits and proof status. `--format markdown` writes a report of the Check: the Findings grouped by WCAG criterion, Needs Review in its own section, the count of ignored Findings and every WCAG 2.2 A and AA criterion with the Layer that verifies it and its proof status per language. It states what automated checking covers and claims no conformance; `SOURCE_DATE_EPOCH` fixes its date. The baseline (`.allyward-baseline.json`) records each Finding by rule, file and start tag, so it survives lines moving, and the summary counts how many baselined Findings were fixed. Git's own `--no-verify` is the only way to skip a hook.
+
+- **Set it up**: **Allyward: Set Up Commit Check** adds the check to lefthook, to lint-staged under Husky, to Husky's `pre-commit` hook or to the pre-commit framework (as a local hook), or writes a plain Git hook, and can add a GitHub Actions workflow. It shows every file it will create or change and writes only after you confirm; existing entries are kept.
+- **GitHub Actions**: the `NotAisu/allyward` action checks the files a pull request changes, fails the job on blocking Findings, and uploads SARIF, so Findings appear as code scanning alerts on the changed lines. Check out with `fetch-depth: 0`, grant `security-events: write`, and make the job a required status check to enforce it. Inputs: `base`, `paths`, `baseline`, `fail-on`, `upload-sarif`.
+- **Other CI**: run `npx allyward check --changed <base>` and use the exit code; SARIF and JSON work with any code scanning or report tool.
+
+## Commands
+
+All commands are in the Command Palette under **Allyward**:
+
+- Check Workspace: checks every supported file that `files.exclude` and `.gitignore` leave and lists the Findings in the Findings tree; files that are not open get no diagnostics in the editor. Running it again re-checks only the files that changed.
+- Export Check Report: checks every supported file of the workspace, open files with their unsaved changes, and opens the Allyward Check report of `allyward check --format markdown` as a new untitled document.
+- Filter Findings
+- Start AI Review, Cancel AI Review, Clear AI Review Cache
+- Add Skill to Repository
+- Set Up Commit Check
+- Show Log
+- Report Issue
+
+## Settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `allyward.rules` | `{}` | Turn rules off or change their severity by rule id, for example `{ "image-alt": "off" }` |
+| `allyward.components` | `{}` | Component Mapping: the native element each of your components renders, so `<Button>` is checked like a `<button>` |
+| `allyward.polymorphicPropName` | `""` | The prop that names the rendered element, such as `as` for `<Link as="a">` |
+| `allyward.check.fixOnSave` | `false` | Apply deterministic fixes that guess nothing when a file is saved |
+| `allyward.aiReview.provider` | `copilot` | Where AI Review sends code: GitHub Copilot or a local model |
+| `allyward.aiReview.auto` | `false` | Also start an AI Review when a file is saved |
+| `allyward.aiReview.localEndpoint` | `http://localhost:1234/v1` | The local model server: LM Studio, or `http://localhost:11434/v1` for Ollama |
+| `allyward.aiReview.localModel` | `""` | The local model to use; empty uses the first one the server lists |
+
+The command line reads the same `allyward.*` settings from `.vscode/settings.json`.
+
+## Privacy
+
+- **No telemetry, no account.** Allyward collects nothing and sends nothing about you or your usage.
+- The Check runs locally and offline. Your project's code and lint config are never executed.
+- AI Review sends code only when you start it (`allyward.aiReview.auto` also starts it on save and is off by default). Before the first review Allyward tells you which provider will see your code. With a local model your code stays on your machine.
+- In an untrusted workspace AI Review uses only GitHub Copilot, so a repository cannot redirect your code to another endpoint through workspace settings.
+- **Allyward: Report Issue** opens a prefilled issue with your environment and no code.
+
 ## Coverage
 
-See the full **[WCAG 2.2 A & AA Coverage Map](https://notaisu.github.io/Accessibility_Extension/#coverage)** (and machine-readable [`site/llms.txt`](site/llms.txt)) for all 55 WCAG 2.2 Level A and AA criteria assigned to their primary layer (`Check`, `AI Review`, `Browser audit`, or `Person`), with Proven rule evidence per language and Best-practice rules marked clearly.
+See the full **[WCAG 2.2 A & AA Coverage Map](https://notaisu.github.io/allyward/#coverage)** (and machine-readable [`site/llms.txt`](site/llms.txt)) for all 55 WCAG 2.2 Level A and AA criteria assigned to their primary layer (`Check`, `AI Review`, `Browser audit`, or `Person`), with Proven rule evidence per language and Best-practice rules marked clearly.
 
 The Check reports only what the source decides. Each language runs its own static accessibility linter; these are the WCAG 2.2 A/AA criteria they check:
 
@@ -67,8 +286,8 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Angular | `@angular-eslint/template/alt-text` | 1.1.1 | 108 of 108 | 97.2 % |
 | Angular | `@angular-eslint/template/elements-content` | 2.4.4, 4.1.2, 2.4.6, 1.3.1 | 166 of 166 | 98.2 % |
 | Angular | `@angular-eslint/template/role-has-required-aria` | 4.1.2 | 80 of 80 | 96.3 % |
-| Angular | `allyproof/autocomplete-valid` | 1.3.5 | 78 of 78 | 96.2 % |
-| Astro | `allyproof/button-name` | 4.1.2 | 88 of 88 | 96.6 % |
+| Angular | `allyward/autocomplete-valid` | 1.3.5 | 78 of 78 | 96.2 % |
+| Astro | `allyward/button-name` | 4.1.2 | 88 of 88 | 96.6 % |
 | Astro | `astro/jsx-a11y/alt-text` | 1.1.1 | 109 of 109 | 97.2 % |
 | Astro | `astro/jsx-a11y/anchor-has-content` | 2.4.4, 4.1.2 | 105 of 105 | 97.1 % |
 | Astro | `astro/jsx-a11y/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -87,7 +306,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | HTML | `label` | 4.1.2 | 85 of 85 | 96.5 % |
 | HTML | `link-name` | 2.4.4, 4.1.2 | 108 of 108 | 97.2 % |
 | HTML | `valid-lang` | 3.1.2 | 80 of 80 | 96.3 % |
-| JSX | `allyproof/button-name` | 4.1.2 | 86 of 86 | 96.5 % |
+| JSX | `allyward/button-name` | 4.1.2 | 86 of 86 | 96.5 % |
 | JSX | `jsx-a11y-x/alt-text` | 1.1.1 | 89 of 89 | 96.6 % |
 | JSX | `jsx-a11y-x/anchor-has-content` | 2.4.4, 4.1.2 | 84 of 84 | 96.4 % |
 | JSX | `jsx-a11y-x/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -124,15 +343,15 @@ A rule reports Findings only once it has proven its precision on real code: on i
 
 The evidence of every rule, proven or not, is in [`src/core/proof-status.json`](src/core/proof-status.json), and the labelled files are in [`test/ground-truth`](test/ground-truth).
 
-Allyproof's own rules add what the engines miss, in every language and from literal values only (a bound value such as `:autocomplete="mode"` or `style={{ width: 16 }}` is never guessed):
+Allyward's own rules add what the engines miss, in every language and from literal values only (a bound value such as `:autocomplete="mode"` or `style={{ width: 16 }}` is never guessed):
 
-| Criterion | Allyproof |
+| Criterion | Allyward |
 | --- | --- |
-| 1.3.5 Identify Input Purpose (Vue, Angular) | `allyproof/autocomplete-valid`: an `autocomplete` value that is not an HTML autofill token sequence, such as `autocomplete="emal"`; the other languages' engines check 1.3.5 themselves |
-| 1.4.3 Contrast (Minimum) | `allyproof/text-contrast`: text whose color and background are both certain from inline styles or Tailwind classes, on the element or a static ancestor, and fail 4.5:1 (3:1 for large text) |
-| 1.4.11 Non-text Contrast | `allyproof/non-text-contrast`: a text field whose border and background are both certain and neither reaches 3:1 against its surroundings |
-| 3.3.8 Accessible Authentication (Minimum) | `allyproof/password-autocomplete`: a password field with `autocomplete="off"` |
-| 4.1.2 Name, Role, Value (JSX, TSX, Astro) | `allyproof/button-name`: a `<button>` with no visible text, accessible name attribute or potentially naming child |
+| 1.3.5 Identify Input Purpose (Vue, Angular) | `allyward/autocomplete-valid`: an `autocomplete` value that is not an HTML autofill token sequence, such as `autocomplete="emal"`; the other languages' engines check 1.3.5 themselves |
+| 1.4.3 Contrast (Minimum) | `allyward/text-contrast`: text whose color and background are both certain from inline styles or Tailwind classes, on the element or a static ancestor, and fail 4.5:1 (3:1 for large text) |
+| 1.4.11 Non-text Contrast | `allyward/non-text-contrast`: a text field whose border and background are both certain and neither reaches 3:1 against its surroundings |
+| 3.3.8 Accessible Authentication (Minimum) | `allyward/password-autocomplete`: a password field with `autocomplete="off"` |
+| 4.1.2 Name, Role, Value (JSX, TSX, Astro) | `allyward/button-name`: a `<button>` with no visible text, accessible name attribute or potentially naming child |
 
 ### Needs Review
 
@@ -153,133 +372,19 @@ The Check does not decide criteria that depend on meaning, behaviour or other pa
 
 AI Review sees only source code. It looks for semantic problems the Check cannot detect, such as alt text that does not describe its image, vague link text or a missing label for a custom control. Its Findings are probable, not certain, and are reported as information marked "AI". It never reports contrast (1.4.3, 1.4.11) or target size (2.5.8): from source those would be guesses, so they stay with the Check and Needs Review.
 
-## Privacy
+## FAQ
 
-- **No telemetry, no account.** Allyproof collects nothing and sends nothing about you or your usage.
-- The Check runs locally and offline. Your project's code and lint config are never executed.
-- AI Review sends code only when you start it (`allyproof.aiReview.auto` also starts it on save and is off by default). Before the first review Allyproof tells you which provider will see your code. With a local model your code stays on your machine.
-- In an untrusted workspace AI Review uses only GitHub Copilot, so a repository cannot redirect your code to another endpoint through workspace settings.
-- **Allyproof: Report Issue** opens a prefilled issue with your environment and no code.
+**Does a clean Check mean my site is WCAG compliant?** No. It means the Check found no failure it can prove from source. Many criteria need the rendered page or a person; the [Coverage](#coverage) section and every Check report say which.
 
-## Use the Skill and MCP server in your own agent
+**Why does a rule list Needs Review instead of an error?** It has not yet reached 95 % precision on labelled real code in that language, so its matches are likely failures for you to verify rather than Findings that block a commit.
 
-The AI Review and your own agent use the same Skill, [`skills/allyproof/SKILL.md`](skills/allyproof/SKILL.md), and the same deterministic Check.
+**Does my code leave my machine?** Not for the Check, the command line, the GitHub Action or the MCP server. Only AI Review sends code, only when you start it, and only to the provider you chose.
 
-For coding agents with browser automation tools (Playwright, preview tools or DevTools), this repository also includes an optional rendered browser audit Skill, [`skills/allyproof-browser-audit/SKILL.md`](skills/allyproof-browser-audit/SKILL.md) (`allyproof-browser-audit`). It runs the static Check first and fixes Proven Findings before auditing the running app, separating deterministic DOM/style measurements (1.4.3/1.4.11 contrast, 2.5.8 target size, 2.4.7/2.4.11 focus visible and not obscured, 1.4.10 reflow at 320px, computed accessibility tree, modal focus traps and live regions) from visual AI judgment. Copy `skills/allyproof-browser-audit` alongside `skills/allyproof` in your agent's skills folder; Claude Code installs both with the plugin.
-
-- **MCP server (`npx allyproof mcp`)**: runs over stdio with no network requests, no AI and no file writes. It exposes `check` (files, folders with summary + `limit`, or proposed `code`), `explain_rule`, `list_rules`, each rule's docs as `allyproof://rules/<ruleId>` and the Skill as the `allyproof_review` prompt. Paths stay inside the client's MCP roots (or the project root when the client sends none); symlinks leaving a root are rejected.
-- **Claude Code**: this repository is a Claude Code plugin (`.claude-plugin/plugin.json`, `.mcp.json` and `skills/allyproof/SKILL.md`) that installs the pinned MCP server and the Skill together. Or copy `skills/allyproof` into `.claude/skills/allyproof/`.
-- **Codex**: add the MCP server in `~/.codex/config.toml` (or `.codex/config.toml`) and copy `skills/allyproof` into `.agents/skills/allyproof/`:
-  ```toml
-  [mcp_servers.allyproof]
-  command = "npx"
-  args = ["-y", "allyproof@0.4.0", "mcp"]
-  ```
-- **Cursor**: this repository is a Cursor plugin (`.cursor-plugin/plugin.json`, `.cursor/rules/allyproof.mdc` and `skills/allyproof/SKILL.md`) that bundles the pinned MCP server, the Skill and the check-first rule. Or use the one-click **Install MCP in Cursor** badge above, or add to `.cursor/mcp.json`:
-  ```json
-  {
-    "mcpServers": {
-      "allyproof": {
-        "command": "npx",
-        "args": ["-y", "allyproof@0.4.0", "mcp"]
-      }
-    }
-  }
-  ```
-- **Windsurf**: add to `~/.codeium/windsurf/mcp_config.json` and copy `skills/allyproof` into `.windsurf/skills/allyproof/`:
-  ```json
-  {
-    "mcpServers": {
-      "allyproof": {
-        "command": "npx",
-        "args": ["-y", "allyproof@0.4.0", "mcp"]
-      }
-    }
-  }
-  ```
-- **Cline / Roo Code**: add to Cline's `cline_mcp_settings.json` or Roo Code's `.roo/mcp.json`, and copy `skills/allyproof/SKILL.md` into `.clinerules/` or `.roo/rules/`:
-  ```json
-  {
-    "mcpServers": {
-      "allyproof": {
-        "command": "npx",
-        "args": ["-y", "allyproof@0.4.0", "mcp"]
-      }
-    }
-  }
-  ```
-- **Zed**: add to `settings.json`:
-  ```json
-  {
-    "context_servers": {
-      "allyproof": {
-        "command": "npx",
-        "args": ["-y", "allyproof@0.4.0", "mcp"]
-      }
-    }
-  }
-  ```
-- **VS Code**: the extension contributes the Skill and `a11y_check` automatically for Copilot chat and agent mode. To connect the MCP server directly (for any agent in VS Code), use the **Install MCP in VS Code** badge above or add to `.vscode/mcp.json`:
-  ```json
-  {
-    "servers": {
-      "allyproof": {
-        "type": "stdio",
-        "command": "npx",
-        "args": ["-y", "allyproof@0.4.0", "mcp"]
-      }
-    }
-  }
-  ```
-- **Gemini CLI**: add to `~/.gemini/settings.json` (or `.gemini/settings.json`) and copy `skills/allyproof` into `.gemini/skills/allyproof/`:
-  ```json
-  {
-    "mcpServers": {
-      "allyproof": {
-        "command": "npx",
-        "args": ["-y", "allyproof@0.4.0", "mcp"]
-      }
-    }
-  }
-  ```
-- **Your repository**: **Allyproof: Add Skill to Repository** writes the Skill to `.github/skills/allyproof/SKILL.md` (and optionally `.claude/skills` and `.agents/skills`), carrying the extension version in its `metadata`; an existing Skill file is only replaced after you confirm.
-
-`a11y_check` (in VS Code) and `check` (over MCP) run the Check on files or proposed code so an agent can verify its fix before writing it. Outside MCP and VS Code, the agent runs the same Check from the command line (`allyproof check <file> --format json`, or `--stdin --stdin-filename <file>`).
-
-## Block inaccessible commits
-
-The command line runs the editor's Check, with the same engines, the rule settings and Component Mapping from `.vscode/settings.json`, and the same ignore comments. It needs Node 24.15, makes no network requests, runs no AI and never executes your code.
-
-```sh
-npx allyproof check                    # the repository, or the paths you name
-npx allyproof check --staged           # what is about to be committed, from Git's index
-npx allyproof check --changed origin/main --format sarif > allyproof.sarif
-npx allyproof baseline                 # accept today's Findings; only new ones block
-npx allyproof explain image-alt        # what a rule checks, why, how to fix it, and its proof
-npx allyproof rules --format json      # every rule, its criteria and its proof status
-```
-
-Only Findings block; Needs Review is listed and never blocks. `--fail-on error|warning|information` sets the lowest severity that blocks (`warning`, so every Finding, by default). Exit codes: **0** no blocking Findings, **1** blocking Findings, **2** a usage or configuration error, **3** a file could not be checked (a parse error, an engine crash or a deadline), so a commit never passes with a file left unchecked. `--format json` follows the JSON Schema in [`schema/check-result.v1.json`](schema/check-result.v1.json) and carries each Finding's fix edits and proof status. The baseline (`.allyproof-baseline.json`) records each Finding by rule, file and start tag, so it survives lines moving, and the summary counts how many baselined Findings were fixed. Git's own `--no-verify` is the only way to skip a hook.
-
-- **Set it up**: **Allyproof: Set Up Commit Check** adds the check to lefthook, to lint-staged under Husky, to Husky's `pre-commit` hook or to the pre-commit framework (as a local hook), or writes a plain Git hook, and can add a GitHub Actions workflow. It shows every file it will create or change and writes only after you confirm; existing entries are kept.
-- **GitHub Actions**: the `NotAisu/Accessibility_Extension` action checks the files a pull request changes, fails the job on blocking Findings, and uploads SARIF, so Findings appear as code scanning alerts on the changed lines. Check out with `fetch-depth: 0`, grant `security-events: write`, and make the job a required status check to enforce it. Inputs: `base`, `paths`, `baseline`, `fail-on`, `upload-sarif`.
-- **Other CI**: run `npx allyproof check --changed <base>` and use the exit code; SARIF and JSON work with any code scanning or report tool.
-
-## Commands
-
-All commands are in the Command Palette under **Allyproof**:
-
-- Check Workspace: checks every supported file that `files.exclude` and `.gitignore` leave and lists the Findings in the Findings tree; files that are not open get no diagnostics in the editor. Running it again re-checks only the files that changed.
-- Filter Findings
-- Start AI Review, Cancel AI Review, Clear AI Review Cache
-- Add Skill to Repository
-- Set Up Commit Check
-- Show Log
-- Report Issue
+**Which frameworks are supported?** HTML, React (JSX/TSX), Vue, Svelte, Angular templates and Astro. See [Supported languages and editors](#supported-languages-and-editors).
 
 ## Feedback
 
-Found a false positive, a missed problem or a bug? [Report Issue](https://github.com/NotAisu/Accessibility_Extension/issues), or run **Allyproof: Report Issue** to open one prefilled with your environment.
+Found a false positive, a missed problem or a bug? [Report Issue](https://github.com/NotAisu/allyward/issues), or run **Allyward: Report Issue** to open one prefilled with your environment.
 
 ## Development
 
@@ -290,7 +395,7 @@ npm run bundle      # dist/extension.mjs, dist/worker.mjs (the analysis worker) 
 npm run test:unit
 npm run test:gate   # Check precision/recall per language against ground truth
 npm run test:bundle-gate  # the same gate against the packaged VSIX, unpacked without node_modules
-npm run package     # allyproof-<version>.vsix
+npm run package     # allyward-<version>.vsix
 npm run icon        # media/icon.png from media/icon.svg
 ```
 
@@ -298,7 +403,7 @@ After an intended change in Check quality, store the new scores with `npm run te
 
 ### AI benchmark
 
-The Skill that ships is chosen by a local benchmark that never runs in CI, because it sends code to models and costs tokens. It reviews the AccessGuru semantic subset (fetched at bench time) and the W3C ACT cases that need judgment, wrapped into Vue and Svelte components and marked synthetic, with every Skill Variant (the shipped `skills/allyproof/SKILL.md` and each `test/bench/variants/*.md`) on every model, and reports recall, precision and tokens per Variant and model.
+The Skill that ships is chosen by a local benchmark that never runs in CI, because it sends code to models and costs tokens. It reviews the AccessGuru semantic subset (fetched at bench time) and the W3C ACT cases that need judgment, wrapped into Vue and Svelte components and marked synthetic, with every Skill Variant (the shipped `skills/allyward/SKILL.md` and each `test/bench/variants/*.md`) on every model, and reports recall, precision and tokens per Variant and model.
 
 ```sh
 # Local models: load them in LM Studio, or pull them with Ollama
@@ -308,11 +413,11 @@ npm run bench -- --local qwen2.5-coder-7b-instruct --copilot
 npm run bench -- --help
 ```
 
-The winner has the highest recall over all models among the Variants with a precision of at least 0.8; fewer tokens break a tie. The benchmark prints the command that ships it (`cp test/bench/variants/<name>.md skills/allyproof/SKILL.md`), and writes the full results to `out/bench/results.json` for the PR that ships it.
+The winner has the highest recall over all models among the Variants with a precision of at least 0.8; fewer tokens break a tie. The benchmark prints the command that ships it (`cp test/bench/variants/<name>.md skills/allyward/SKILL.md`), and writes the full results to `out/bench/results.json` for the PR that ships it.
 
 ### Agent eval
 
-A second local evaluation, also never in CI and not part of `npm run verify`, measures whether a coding agent with the Allyproof MCP server and the Skill fixes accessibility problems. Each task is a whole file from the `field` or `injection` ground truth whose labelled Findings the Check reports, given to the agent with "Fix the accessibility problems in this file" in an empty folder holding only that file, the Skill Variant as the project's Skill and `allyproof mcp` as its only MCP server (no shell, no web). The agent ends with the Findings it claims fixed, and the Check scores every run:
+A second local evaluation, also never in CI and not part of `npm run verify`, measures whether a coding agent with the Allyward MCP server and the Skill fixes accessibility problems. Each task is a whole file from the `field` or `injection` ground truth whose labelled Findings the Check reports, given to the agent with "Fix the accessibility problems in this file" in an empty folder holding only that file, the Skill Variant as the project's Skill and `allyward mcp` as its only MCP server (no shell, no web). The agent ends with the Findings it claims fixed, and the Check scores every run:
 
 - fixed: labelled Findings the Check no longer reports;
 - added: Findings reported after but not before; a run with any fails;

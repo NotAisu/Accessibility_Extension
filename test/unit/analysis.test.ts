@@ -79,7 +79,7 @@ describe('analyse (HTML)', () => {
     it('returns nothing for languages without a Check yet', async () => {
         const result = await analyse({ languageId: 'plaintext', text: '<img src="a.png">' });
 
-        assert.deepStrictEqual(result, { findings: [], needsReview: [] });
+        assert.deepStrictEqual(result, { findings: [], needsReview: [], ignored: 0 });
     });
 
     it('ignores aria-required-attr on unexpanded comboboxes while still reporting expanded comboboxes missing aria-controls and other missing required ARIA attributes', async () => {
@@ -682,8 +682,8 @@ describe('analyse (Angular)', () => {
         const plain = "const template = '<img src=\"x\">';\nexport class Logo {}\n";
         const external = "@Component({ templateUrl: './logo.component.html' })\nexport class LogoComponent {}\n";
 
-        assert.deepStrictEqual(await analyse({ languageId: 'typescript', text: plain }), { findings: [], needsReview: [] });
-        assert.deepStrictEqual(await analyse({ languageId: 'typescript', text: external }), { findings: [], needsReview: [] });
+        assert.deepStrictEqual(await analyse({ languageId: 'typescript', text: plain }), { findings: [], needsReview: [], ignored: 0 });
+        assert.deepStrictEqual(await analyse({ languageId: 'typescript', text: external }), { findings: [], needsReview: [], ignored: 0 });
     });
 
     it('maps each rule to its WCAG criterion, reading bindings and control flow', async () => {
@@ -761,7 +761,7 @@ describe('analyse (Angular)', () => {
         const text = [
             '@Component({',
             '    template: `',
-            '        <!-- allyproof-ignore @angular-eslint/template/alt-text -->',
+            '        <!-- allyward-ignore @angular-eslint/template/alt-text -->',
             '        <img src="spacer.png">',
             '        <img src="chart.png">',
             '    `',

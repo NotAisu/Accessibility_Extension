@@ -21,7 +21,7 @@ function astroWasiBinding() {
     const locked = JSON.parse(fs.readFileSync('package-lock.json', 'utf8')).packages[`node_modules/${name}`];
     // Laid out as an installed package inside node_modules, so its own requires resolve to the installed runtime
     // packages and the third-party notices find its manifest
-    const cache = path.resolve('node_modules', '.cache', 'allyproof', `astro-wasi-${locked.version}`);
+    const cache = path.resolve('node_modules', '.cache', 'allyward', `astro-wasi-${locked.version}`);
     const dir = path.join(cache, 'node_modules', name);
     const entry = path.join(dir, 'astro.wasi.cjs');
     if (fs.existsSync(entry)) return entry;

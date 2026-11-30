@@ -3,7 +3,7 @@ description: Writes a CycloneDX SBOM of the shipped (non-dev) dependencies; the 
 inputs:
   path:
     description: File to write the SBOM to
-    default: allyproof.cdx.json
+    default: allyward.cdx.json
 outputs:
   path:
     description: The written SBOM file

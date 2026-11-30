@@ -5,13 +5,12 @@ import { analyse } from '../../src/core/analysis';
 import proofStatus from '../../src/core/proof-status.json';
 import wcagCoverage from '../../src/core/wcag-coverage.json';
 import { TARGET_CRITERIA } from '../../src/core/wcag';
+import { buildCoverageMap, COVERAGE_LAYERS } from '../../src/core/coverage';
 import { buildNpmManifest } from '../../scripts/npm-package';
 import {
-    COVERAGE_LAYERS,
     HTML_END_MARKER,
     HTML_START_MARKER,
     LLMS_COVERAGE_HEADING,
-    buildCoverageMap,
     extractHtmlCoverageSection,
     extractLlmsCoverageSection,
     renderCoverageHtml,
@@ -27,6 +26,9 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'ut
     homepage?: string;
     repository?: unknown;
 };
+
+// The release the npx pins name: the top CHANGELOG section, ahead of package.json until the release bumps it
+const release = /^## (\d+\.\d+\.\d+)/m.exec(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf-8'))![1];
 
 const siteDir = path.join(root, 'site');
 const indexHtmlPath = path.join(siteDir, 'index.html');
@@ -60,10 +62,10 @@ describe('Static documentation site, llms.txt and Pages workflow (#112)', () => 
 
         for (const [label, filePath] of [['site/index.html', indexHtmlPath], ['site/llms.txt', llmsTxtPath]] as const) {
             const content = fs.readFileSync(filePath, 'utf-8');
-            const pins = [...content.matchAll(/allyproof@(\d+\.\d+\.\d+)/g)].map(m => m[1]);
-            assert.ok(pins.length > 0, `${label} must pin allyproof@<version>`);
+            const pins = [...content.matchAll(/allyward@(\d+\.\d+\.\d+)/g)].map(m => m[1]);
+            assert.ok(pins.length > 0, `${label} must pin allyward@<version>`);
             for (const version of pins) {
-                assert.strictEqual(version, manifest.version, `${label} has stale version pin allyproof@${version}`);
+                assert.strictEqual(version, release, `${label} has stale version pin allyward@${version}`);
             }
         }
     });
@@ -82,20 +84,20 @@ describe('Static documentation site, llms.txt and Pages workflow (#112)', () => 
             'site/llms.txt must include Open VSX URL'
         );
         // 3. npm CLI
-        assert.ok(llms.includes('npx allyproof check'), 'site/llms.txt must include npm CLI install/run command');
+        assert.ok(llms.includes('npx allyward check'), 'site/llms.txt must include npm CLI install/run command');
         // 4. stdio MCP + Official MCP Registry
         assert.ok(
-            llms.includes(`npx -y allyproof@${manifest.version} mcp`),
+            llms.includes(`npx -y allyward@${release} mcp`),
             'site/llms.txt must include pinned stdio MCP command'
         );
         assert.ok(
-            llms.includes('io.github.NotAisu/allyproof'),
+            llms.includes('io.github.NotAisu/allyward'),
             'site/llms.txt must include Official MCP Registry identifier'
         );
         // 5. Agent Skill + optional Browser Audit Skill
-        assert.ok(llms.includes('skills/allyproof/SKILL.md'), 'site/llms.txt must include Agent Skill path');
+        assert.ok(llms.includes('skills/allyward/SKILL.md'), 'site/llms.txt must include Agent Skill path');
         assert.ok(
-            llms.includes('skills/allyproof-browser-audit/SKILL.md'),
+            llms.includes('skills/allyward-browser-audit/SKILL.md'),
             'site/llms.txt must include optional Browser Audit Skill path'
         );
         // 6. Claude Code plugin
@@ -103,7 +105,7 @@ describe('Static documentation site, llms.txt and Pages workflow (#112)', () => 
         // 7. Cursor plugin
         assert.ok(llms.includes('.cursor-plugin/plugin.json'), 'site/llms.txt must document Cursor plugin');
         // 8. GitHub Action
-        assert.ok(llms.includes('NotAisu/Accessibility_Extension'), 'site/llms.txt must document GitHub Action');
+        assert.ok(llms.includes('NotAisu/allyward'), 'site/llms.txt must document GitHub Action');
 
         // Local/offline/no-telemetry and zero workspace code execution guarantees
         assert.match(llms, /offline/i);
@@ -146,13 +148,13 @@ describe('Static documentation site, llms.txt and Pages workflow (#112)', () => 
         );
     });
 
-    it('passes Allyproof static HTML Check on site/index.html with zero Findings', async () => {
+    it('passes Allyward static HTML Check on site/index.html with zero Findings', async () => {
         const html = fs.readFileSync(indexHtmlPath, 'utf-8');
         const result = await analyse({ languageId: 'html', text: html });
         assert.deepStrictEqual(
             result.findings,
             [],
-            `site/index.html must have 0 Allyproof Findings, got: ${result.findings.map(f => `${f.ruleId}: ${f.message}`).join('; ')}`
+            `site/index.html must have 0 Allyward Findings, got: ${result.findings.map(f => `${f.ruleId}: ${f.message}`).join('; ')}`
         );
     });
 
@@ -253,8 +255,8 @@ describe('WCAG 2.2 A/AA Coverage map (#139)', () => {
     it('points to the Coverage map from README.md', () => {
         const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf-8');
         assert.ok(
-            readme.includes('https://notaisu.github.io/Accessibility_Extension/#coverage'),
-            'README.md must link to https://notaisu.github.io/Accessibility_Extension/#coverage'
+            readme.includes('https://notaisu.github.io/allyward/#coverage'),
+            'README.md must link to https://notaisu.github.io/allyward/#coverage'
         );
         assert.ok(
             readme.includes('site/llms.txt'),

@@ -219,7 +219,7 @@ export function labellerPrompt(candidate: Candidate, text: string): string {
     const lines = text.split('\n');
     const width = String(lines.length).length;
     const criteria = [...new Set(matches.flatMap(m => m.criteria))].sort();
-    return `# Label a field case for the Allyproof ground truth
+    return `# Label a field case for the Allyward ground truth
 
 You are one of two independent labellers. Judge on your own; there are no earlier labels.
 

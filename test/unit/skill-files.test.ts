@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { addSkill, ConfirmReplace, ExistingSkill, SkillFiles, skillVersion, versionedSkill } from '../../src/skill-files';
 
-const shipped = fs.readFileSync(path.join(__dirname, '..', '..', 'skills', 'allyproof', 'SKILL.md'), 'utf-8');
+const shipped = fs.readFileSync(path.join(__dirname, '..', '..', 'skills', 'allyward', 'SKILL.md'), 'utf-8');
 const skill = versionedSkill(shipped, '0.3.0');
 
 function repository(initial: Record<string, string> = {}): SkillFiles & { files: Map<string, string> } {
@@ -31,62 +31,62 @@ describe('Add Skill to Repository', () => {
         const repo = repository();
         const added = await addSkill(['.github/skills', '.claude/skills'], skill, repo, answering(true));
 
-        assert.deepStrictEqual([...repo.files.keys()], ['.github/skills/allyproof/SKILL.md', '.claude/skills/allyproof/SKILL.md']);
+        assert.deepStrictEqual([...repo.files.keys()], ['.github/skills/allyward/SKILL.md', '.claude/skills/allyward/SKILL.md']);
         for (const text of repo.files.values()) assert.strictEqual(text, skill);
-        assert.deepStrictEqual(added, { written: ['.github/skills/allyproof/SKILL.md', '.claude/skills/allyproof/SKILL.md'], unchanged: [], kept: [] });
+        assert.deepStrictEqual(added, { written: ['.github/skills/allyward/SKILL.md', '.claude/skills/allyward/SKILL.md'], unchanged: [], kept: [] });
     });
 
     it('writes the Skill to .agents/skills too', async () => {
         const repo = repository();
         await addSkill(['.agents/skills'], skill, repo, answering(true));
-        assert.deepStrictEqual([...repo.files.keys()], ['.agents/skills/allyproof/SKILL.md']);
+        assert.deepStrictEqual([...repo.files.keys()], ['.agents/skills/allyward/SKILL.md']);
     });
 
     it('never replaces an existing Skill file without confirmation', async () => {
-        const edited = '---\nname: allyproof\ndescription: our own\n---\n\nTeam rules.\n';
-        const repo = repository({ '.github/skills/allyproof/SKILL.md': edited });
+        const edited = '---\nname: allyward\ndescription: our own\n---\n\nTeam rules.\n';
+        const repo = repository({ '.github/skills/allyward/SKILL.md': edited });
         const confirm = answering(false);
         const added = await addSkill(['.github/skills', '.claude/skills'], skill, repo, confirm);
 
-        assert.deepStrictEqual(confirm.asked, [[{ path: '.github/skills/allyproof/SKILL.md', version: undefined }]]);
-        assert.strictEqual(repo.files.get('.github/skills/allyproof/SKILL.md'), edited);
-        assert.strictEqual(repo.files.get('.claude/skills/allyproof/SKILL.md'), skill);
-        assert.deepStrictEqual(added?.kept, ['.github/skills/allyproof/SKILL.md']);
+        assert.deepStrictEqual(confirm.asked, [[{ path: '.github/skills/allyward/SKILL.md', version: undefined }]]);
+        assert.strictEqual(repo.files.get('.github/skills/allyward/SKILL.md'), edited);
+        assert.strictEqual(repo.files.get('.claude/skills/allyward/SKILL.md'), skill);
+        assert.deepStrictEqual(added?.kept, ['.github/skills/allyward/SKILL.md']);
     });
 
     it('writes nothing when the confirmation is dismissed', async () => {
         const older = versionedSkill(shipped, '0.1.0');
-        const repo = repository({ '.github/skills/allyproof/SKILL.md': older });
+        const repo = repository({ '.github/skills/allyward/SKILL.md': older });
         const confirm = answering(undefined);
         const added = await addSkill(['.github/skills', '.claude/skills'], skill, repo, confirm);
 
         assert.strictEqual(added, undefined);
-        assert.deepStrictEqual(confirm.asked, [[{ path: '.github/skills/allyproof/SKILL.md', version: '0.1.0' }]]);
-        assert.deepStrictEqual([...repo.files], [['.github/skills/allyproof/SKILL.md', older]]);
+        assert.deepStrictEqual(confirm.asked, [[{ path: '.github/skills/allyward/SKILL.md', version: '0.1.0' }]]);
+        assert.deepStrictEqual([...repo.files], [['.github/skills/allyward/SKILL.md', older]]);
     });
 
     it('replaces an existing Skill file once confirmed', async () => {
-        const repo = repository({ '.github/skills/allyproof/SKILL.md': versionedSkill(shipped, '0.1.0') });
+        const repo = repository({ '.github/skills/allyward/SKILL.md': versionedSkill(shipped, '0.1.0') });
         const added = await addSkill(['.github/skills'], skill, repo, answering(true));
 
-        assert.strictEqual(repo.files.get('.github/skills/allyproof/SKILL.md'), skill);
-        assert.deepStrictEqual(added?.written, ['.github/skills/allyproof/SKILL.md']);
+        assert.strictEqual(repo.files.get('.github/skills/allyward/SKILL.md'), skill);
+        assert.deepStrictEqual(added?.written, ['.github/skills/allyward/SKILL.md']);
     });
 
     it('asks nothing when the file already holds this Skill', async () => {
-        const repo = repository({ '.github/skills/allyproof/SKILL.md': skill });
+        const repo = repository({ '.github/skills/allyward/SKILL.md': skill });
         const confirm = answering(true);
         const added = await addSkill(['.github/skills'], skill, repo, confirm);
 
         assert.deepStrictEqual(confirm.asked, []);
-        assert.deepStrictEqual(added, { written: [], unchanged: ['.github/skills/allyproof/SKILL.md'], kept: [] });
+        assert.deepStrictEqual(added, { written: [], unchanged: ['.github/skills/allyward/SKILL.md'], kept: [] });
     });
 
     it('writes the Skill carrying its version, and otherwise exactly the shipped Skill', () => {
         assert.strictEqual(skillVersion(skill), '0.3.0');
         assert.strictEqual(skillVersion(shipped), undefined);
         assert.strictEqual(skill.replace('metadata:\n  version: "0.3.0"\n', ''), shipped);
-        assert.match(skill, /^---\nname: allyproof\ndescription: .+\nmetadata:\n {2}version: "0\.3\.0"\n---\n/);
+        assert.match(skill, /^---\nname: allyward\ndescription: .+\nmetadata:\n {2}version: "0\.3\.0"\n---\n/);
     });
 
     it('ships a Skill that verifies Needs Review criteria in a browser when the agent can', () => {

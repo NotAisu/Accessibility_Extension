@@ -1,8 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/NotAisu/Accessibility_Extension/schema/check-result.v1.json",
-  "title": "Allyproof check result, schema version 1",
-  "description": "The output of `allyproof check --format json`. Additions keep the version; a breaking change raises it.",
+  "$id": "https://github.com/NotAisu/allyward/schema/check-result.v1.json",
+  "title": "Allyward check result, schema version 1",
+  "description": "The output of `allyward check --format json`. Additions keep the version; a breaking change raises it.",
   "type": "object",
   "required": ["schemaVersion", "files", "summary"],
   "properties": {
@@ -17,6 +17,7 @@
         "findings": { "type": "integer", "minimum": 0 },
         "blocking": { "type": "integer", "minimum": 0 },
         "baselined": { "type": "integer", "minimum": 0 },
+        "ignored": { "type": "integer", "minimum": 0, "description": "Findings an ignore comment drops; since 1.0.0" },
         "fixedSinceBaseline": { "type": "integer", "minimum": 0 },
         "needsReview": { "type": "integer", "minimum": 0 },
         "byFile": { "$ref": "#/definitions/counts", "description": "Findings per file; set when a folder is checked through the MCP server" },
@@ -87,7 +88,8 @@
         "status": { "enum": ["checked", "failed"] },
         "error": { "type": "string" },
         "findings": { "type": "array", "items": { "$ref": "#/definitions/finding" } },
-        "needsReview": { "type": "array", "items": { "$ref": "#/definitions/needsReview" } }
+        "needsReview": { "type": "array", "items": { "$ref": "#/definitions/needsReview" } },
+        "ignored": { "type": "integer", "minimum": 0, "description": "Findings an ignore comment drops; since 1.0.0" }
       }
     }
   }

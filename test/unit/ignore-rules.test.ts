@@ -13,7 +13,7 @@ const page = (body: string) => [
 describe('ignore comments', () => {
     it('ignore the named rule\'s Findings on the next line of HTML', async () => {
         const text = page([
-            '<!-- allyproof-ignore image-alt -->',
+            '<!-- allyward-ignore image-alt -->',
             '<img src="decorative.png">',
             '<img src="chart.png">'
         ].join('\n'));
@@ -23,11 +23,22 @@ describe('ignore comments', () => {
         assert.deepStrictEqual(findings.map(f => text.slice(f.range.start, f.range.end)), ['<img src="chart.png">']);
     });
 
+    it('count the Findings they ignore, for the report', async () => {
+        const text = page([
+            '<!-- allyward-ignore image-alt -->',
+            '<img src="decorative.png">',
+            '<img src="chart.png">'
+        ].join('\n'));
+
+        assert.strictEqual((await analyse({ languageId: 'html', text })).ignored, 1);
+        assert.strictEqual((await analyse({ languageId: 'html', text: page('<img src="chart.png">') })).ignored, 0);
+    });
+
     it('ignore the named rule\'s Findings on the next line of JSX, in an expression comment', async () => {
         const text = [
             'export const Charts = () => (',
             '    <div>',
-            '        {/* allyproof-ignore jsx-a11y-x/alt-text */}',
+            '        {/* allyward-ignore jsx-a11y-x/alt-text */}',
             '        <img src={decorative} />',
             '        <img src={chart} />',
             '    </div>',
@@ -41,8 +52,8 @@ describe('ignore comments', () => {
     });
 
     for (const [languageId, text, ruleId, element] of [
-        ['vue', '<template>\n    <!-- allyproof-ignore vuejs-accessibility/alt-text -->\n    <img :src="decorative">\n    <img :src="chart">\n</template>\n', 'vuejs-accessibility/alt-text', '<img :src="chart">'],
-        ['svelte', '<script>\n    let { decorative, chart } = $props();\n</script>\n\n<!-- allyproof-ignore svelte/a11y_missing_attribute -->\n<img src={decorative}>\n<img src={chart}>\n', 'svelte/a11y_missing_attribute', '<img src={chart}>']
+        ['vue', '<template>\n    <!-- allyward-ignore vuejs-accessibility/alt-text -->\n    <img :src="decorative">\n    <img :src="chart">\n</template>\n', 'vuejs-accessibility/alt-text', '<img :src="chart">'],
+        ['svelte', '<script>\n    let { decorative, chart } = $props();\n</script>\n\n<!-- allyward-ignore svelte/a11y_missing_attribute -->\n<img src={decorative}>\n<img src={chart}>\n', 'svelte/a11y_missing_attribute', '<img src={chart}>']
     ]) {
         it(`ignore the named rule's Findings on the next line of ${languageId}, in a markup comment`, async () => {
             const { findings } = await analyse({ languageId, text });
@@ -53,8 +64,8 @@ describe('ignore comments', () => {
 
     it('ignore the next line below a stack of ignore comments', async () => {
         const text = page([
-            '<!-- allyproof-ignore image-alt -->',
-            '<!-- allyproof-ignore @html-eslint/no-positive-tabindex -->',
+            '<!-- allyward-ignore image-alt -->',
+            '<!-- allyward-ignore @html-eslint/no-positive-tabindex -->',
             '<img src="chart.png" tabindex="3">'
         ].join('\n'));
 
@@ -64,11 +75,39 @@ describe('ignore comments', () => {
     });
 
     it('keep the Findings of rules the comment does not name', async () => {
-        const text = page('<!-- allyproof-ignore image-alt -->\n<button tabindex="3">Save</button>');
+        const text = page('<!-- allyward-ignore image-alt -->\n<button tabindex="3">Save</button>');
 
         const { findings } = await analyse({ languageId: 'html', text });
 
         assert.deepStrictEqual(findings.map(f => f.ruleId), ['@html-eslint/no-positive-tabindex']);
+    });
+
+    it('still honour the ignore comments written before the rename to Allyward', async () => {
+        const text = page([
+            '<!-- allyproof-ignore image-alt -->',
+            '<img src="decorative.png">',
+            '<img src="chart.png">'
+        ].join('\n'));
+
+        const { findings } = await analyse({ languageId: 'html', text });
+
+        assert.deepStrictEqual(findings.map(f => text.slice(f.range.start, f.range.end)), ['<img src="chart.png">']);
+    });
+
+    it('still match the allyproof/ rule ids written before the rename to Allyward', async () => {
+        const text = page([
+            '<!-- allyward-ignore allyproof/password-autocomplete -->',
+            '<label>Old <input type="password" autocomplete="off"></label>',
+            '<label>Password <input type="password" autocomplete="off"></label>'
+        ].join('\n'));
+
+        const { findings } = await analyse({ languageId: 'html', text });
+
+        assert.deepStrictEqual(
+            findings.filter(f => f.ruleId === 'allyward/password-autocomplete').map(f => text.slice(f.range.start, f.range.end)),
+            ['<input type="password" autocomplete="off">']
+        );
+        assert.ok(findings.find(f => f.ruleId === 'allyward/password-autocomplete')!.range.start > text.indexOf('Password'));
     });
 });
 
@@ -92,13 +131,13 @@ async function ignored(languageId: string, text: string): Promise<string | undef
 
 describe('ignoreLine', () => {
     for (const [languageId, text, comment] of [
-        ['html', page('<img src="chart.png">'), '<!-- allyproof-ignore image-alt -->'],
-        ['vue', '<template>\n    <img :src="chart">\n</template>', '<!-- allyproof-ignore vuejs-accessibility/alt-text -->'],
-        ['svelte', '<img src={chart}>', '<!-- allyproof-ignore svelte/a11y_missing_attribute -->'],
-        ['typescriptreact', 'export const Chart = () => (\n    <div>\n        <img src={chart} />\n    </div>\n);', '{/* allyproof-ignore jsx-a11y-x/alt-text */}'],
-        ['typescriptreact', 'export function Chart() {\n    return (\n        <img src={chart} />\n    );\n}', '/* allyproof-ignore jsx-a11y-x/alt-text */'],
-        ['javascriptreact', 'export const Save = () => (\n    <div>\n        <button\n            tabIndex={3}\n        >Save</button>\n    </div>\n);', '/* allyproof-ignore jsx-a11y-x/tabindex-no-positive */'],
-        ['typescript', "@Component({\n    selector: 'app-chart',\n    template: `\n        <img src=\"chart.png\">\n    `\n})\nexport class Chart {}", '<!-- allyproof-ignore @angular-eslint/template/alt-text -->']
+        ['html', page('<img src="chart.png">'), '<!-- allyward-ignore image-alt -->'],
+        ['vue', '<template>\n    <img :src="chart">\n</template>', '<!-- allyward-ignore vuejs-accessibility/alt-text -->'],
+        ['svelte', '<img src={chart}>', '<!-- allyward-ignore svelte/a11y_missing_attribute -->'],
+        ['typescriptreact', 'export const Chart = () => (\n    <div>\n        <img src={chart} />\n    </div>\n);', '{/* allyward-ignore jsx-a11y-x/alt-text */}'],
+        ['typescriptreact', 'export function Chart() {\n    return (\n        <img src={chart} />\n    );\n}', '/* allyward-ignore jsx-a11y-x/alt-text */'],
+        ['javascriptreact', 'export const Save = () => (\n    <div>\n        <button\n            tabIndex={3}\n        >Save</button>\n    </div>\n);', '/* allyward-ignore jsx-a11y-x/tabindex-no-positive */'],
+        ['typescript', "@Component({\n    selector: 'app-chart',\n    template: `\n        <img src=\"chart.png\">\n    `\n})\nexport class Chart {}", '<!-- allyward-ignore @angular-eslint/template/alt-text -->']
     ]) {
         it(`writes a ${languageId} comment that keeps the code valid and ignores the Finding: ${comment}`, async () => {
             const edited = await ignored(languageId, text);
@@ -131,6 +170,16 @@ describe('rule settings', () => {
         const { findings } = await analyse({ languageId: 'html', text }, { rules: { 'image-alt': 'off' } });
 
         assert.deepStrictEqual(findings.map(f => f.ruleId), ['@html-eslint/no-positive-tabindex']);
+    });
+
+    it('keep applying a setting written for an allyproof/ rule id before the rename to Allyward', async () => {
+        const jsx = { languageId: 'javascriptreact', text: 'export const Main = () => <button id="save" />;' };
+
+        const off = await analyse(jsx, { rules: { 'allyproof/button-name': 'off' } });
+        const error = await analyse(jsx, { rules: { 'allyproof/button-name': 'error' } });
+
+        assert.deepStrictEqual(off.findings.map(f => f.ruleId), []);
+        assert.deepStrictEqual(error.findings.map(f => [f.ruleId, f.severity]), [['allyward/button-name', 'error']]);
     });
 
     it('report a rule\'s Findings with the severity it is set to', async () => {

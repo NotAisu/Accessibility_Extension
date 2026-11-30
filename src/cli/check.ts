@@ -2,10 +2,10 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { AnalysisWorker } from '../analysis-worker';
-import { checkLanguageId, isChecked, type AnalysisOptions, type Severity } from '../core/analysis';
-import { workspaceLanguageId } from '../workspace-check';
+import { checkLanguageId, type AnalysisOptions, type Severity } from '../core/analysis';
+import { workspaceLanguageId } from '../core/languages';
 import { elementOf, matchBaseline, type Baseline } from './baseline';
-import { fileOutput, SCHEMA_VERSION, type CheckOutput, type FileOutput } from './output';
+import { checkedFile, SCHEMA_VERSION, type CheckOutput, type FileOutput } from './output';
 import { optionsFromSettings } from './settings';
 
 // The Check of the command line's front ends (`check` and `mcp`): the same sources, settings and JSON result
@@ -80,16 +80,10 @@ export async function checkAll(sources: Source[], options: AnalysisOptions, base
         for (const source of sources) {
             const languageId = checkLanguageId(source.languageId ?? workspaceLanguageId(source.file) ?? '', source.file);
             const content = source.read();
-            const document = { languageId, text: content };
-            if (!isChecked(document)) continue;
-            const outcome = await worker.check(`${run}\0${source.file}`, document, options, { background: true });
-            if (outcome.status !== 'done') {
-                files.push({ file: source.file, languageId, status: 'failed', error: outcome.status === 'paused' ? outcome.reason : 'dropped', findings: [], needsReview: [] });
-                continue;
-            }
-            const elements = outcome.result.findings.map(f => ({ ruleId: f.ruleId, file: source.file, element: elementOf(content, f) }));
-            const baselined = baseline ? matchBaseline(baseline, elements, new Set()).baselined : elements.map(() => false);
-            files.push(fileOutput(source.file, languageId, content, outcome.result, baselined));
+            const output = await checkedFile(source.file, languageId, content,
+                document => worker.check(`${run}\0${source.file}`, document, options, { background: true }),
+                baseline && (result => matchBaseline(baseline, result.findings.map(f => ({ ruleId: f.ruleId, file: source.file, element: elementOf(content, f) })), new Set()).baselined));
+            if (output) files.push(output);
         }
     } finally {
         if (!shared) worker.dispose();
@@ -105,6 +99,7 @@ export async function checkAll(sources: Source[], options: AnalysisOptions, base
             findings: findings.length,
             blocking: findings.filter(f => !f.baselined && SEVERITY_RANK[f.severity] >= failOn).length,
             baselined: findings.filter(f => f.baselined).length,
+            ignored: files.reduce((sum, file) => sum + file.ignored, 0),
             fixedSinceBaseline: baseline ? matchBaseline(baseline, elements, new Set(files.map(file => file.file))).fixed : 0,
             needsReview: files.reduce((sum, file) => sum + file.needsReview.length, 0)
         }

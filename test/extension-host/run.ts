@@ -43,7 +43,7 @@ async function main(): Promise<void> {
 }
 
 function packageExtension(temp: string): string {
-    const vsix = path.join(temp, 'allyproof.vsix');
+    const vsix = path.join(temp, 'allyward.vsix');
     execFileSync('npx', ['vsce', 'package', '--out', vsix], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
     execFileSync('unzip', ['-q', vsix, '-d', path.join(temp, 'vsix')]);
     return path.join(temp, 'vsix', 'extension');
@@ -73,7 +73,7 @@ function launch(executable: string, extension: string, dir: string, trust: Trust
         ...(trust === 'trusted' ? ['--disable-workspace-trust'] : [])
     ];
     console.log(`\nExtension host, ${trust} workspace`);
-    const child = spawn(executable, args, { env: { ...process.env, ALLYPROOF_TRUST: trust }, stdio: 'inherit' });
+    const child = spawn(executable, args, { env: { ...process.env, ALLYWARD_TRUST: trust }, stdio: 'inherit' });
     return new Promise((resolve, reject) => {
         child.on('error', reject);
         child.on('exit', code => resolve(code));

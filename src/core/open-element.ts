@@ -66,7 +66,7 @@ export const OPEN_ELEMENT_RULES: ReadonlySet<string> = new Set([
     ...JSX_A11Y_OPEN_ELEMENT_RULES.map(rule => `astro/jsx-a11y/${rule}`),
     ...SVELTE_OPEN_ELEMENT_RULES.map(rule => `svelte/${rule}`),
     ...VUE_A11Y_OPEN_ELEMENT_RULES.map(rule => `vuejs-accessibility/${rule}`),
-    'allyproof/button-name'
+    'allyward/button-name'
 ]);
 
 /**

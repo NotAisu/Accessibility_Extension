@@ -22,7 +22,7 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'ut
 };
 const shipped = fs.readFileSync(path.join(root, '.vscodeignore'), 'utf-8');
 const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf-8');
-const issues = 'https://github.com/NotAisu/Accessibility_Extension/issues';
+const issues = 'https://github.com/NotAisu/allyward/issues';
 
 /** Width and height from a PNG's IHDR chunk. */
 function pngSize(file: string): { width: number; height: number } {

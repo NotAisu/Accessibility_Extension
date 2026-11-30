@@ -2,29 +2,11 @@ import { createHash } from 'crypto';
 import ignore, { Ignore } from 'ignore';
 import type { CheckOutcome } from './analysis-worker';
 import { AnalysisDocument, AnalysisOptions, checkLanguageId, isChecked } from './core/analysis';
+import { workspaceLanguageId } from './core/languages';
+import type { ReportFile } from './core/report';
+import { checkedFile } from './cli/output';
 
 // The project-wide Check (#34) as plain logic; workspace-check-ui.ts finds the files and shows the results in VS Code
-
-// The VS Code language id of a file the Check analyses, by its extension, since files that are not open have none
-const LANGUAGE_OF_EXTENSION: Record<string, string> = {
-    html: 'html',
-    htm: 'html',
-    vue: 'vue',
-    svelte: 'svelte',
-    jsx: 'javascriptreact',
-    tsx: 'typescriptreact',
-    astro: 'astro',
-    ts: 'typescript'
-};
-
-/** The glob of every file the workspace Check may analyse. */
-export const WORKSPACE_GLOB = `**/*.{${Object.keys(LANGUAGE_OF_EXTENSION).join(',')}}`;
-
-/** The VS Code language id of the file at `path`, or undefined for a file the Check never analyses. */
-export function workspaceLanguageId(path: string): string | undefined {
-    const extension = /\.([^./]+)$/.exec(path)?.[1].toLowerCase();
-    return extension === undefined ? undefined : LANGUAGE_OF_EXTENSION[extension];
-}
 
 /** A `.gitignore` file: `dir` is the absolute path of the folder it is in, without a trailing slash. */
 export interface Gitignore {
@@ -173,6 +155,39 @@ export class WorkspaceCheck {
         if (this.checked.delete(uri)) this.host.remove(uri);
         return 'skipped';
     }
+}
+
+export interface ReportCheckHost {
+    /** The file's text: an open editor's, unsaved changes and all, or else the text on disk. */
+    read(file: WorkspaceFile): Promise<string>;
+    check(file: WorkspaceFile, document: AnalysisDocument): Promise<CheckOutcome>;
+    /** The path the report names the file by. */
+    relative(file: WorkspaceFile): string;
+}
+
+/**
+ * Checks every given file for the Markdown report (#40), open or not and changed or not, so the report covers the
+ * whole workspace as it is now; undefined once cancelled.
+ */
+export async function checkForReport(files: WorkspaceFile[], host: ReportCheckHost, run: Omit<WorkspaceCheckRun, 'isOpen'>): Promise<ReportFile[] | undefined> {
+    const report: ReportFile[] = [];
+    for (const [done, file] of files.entries()) {
+        if (run.cancelled()) return undefined;
+        run.progress(done, files.length);
+        let text: string;
+        try {
+            text = await host.read(file);
+        } catch {
+            // Deleted or unreadable since it was listed
+            continue;
+        }
+        const languageId = workspaceLanguageId(file.path);
+        if (languageId === undefined) continue;
+        const output = await checkedFile(host.relative(file), checkLanguageId(languageId, file.path), text, document => host.check(file, document));
+        if (output) report.push(output);
+    }
+    run.progress(files.length, files.length);
+    return report;
 }
 
 /** The 0-based line and character of each offset into `text`, as VS Code counts lines of a file that is not open. */

@@ -2,66 +2,11 @@
 // from src/core/wcag-coverage.json, src/core/proof-status.json, and src/core/best-practice-rules.json.
 import * as fs from 'fs';
 import * as path from 'path';
-import bestPracticeRules from '../src/core/best-practice-rules.json';
-import proofStatus from '../src/core/proof-status.json';
-import { ruleDoc } from '../src/core/rule-docs';
-import { TARGET_CRITERIA, criterionName, criterionUrl } from '../src/core/wcag';
-import wcagCoverage from '../src/core/wcag-coverage.json';
-
-export const COVERAGE_LAYERS = ['Check', 'AI Review', 'Browser audit', 'Person'] as const;
-export type CoverageLayer = (typeof COVERAGE_LAYERS)[number];
-export type WcagLevel = 'A' | 'AA';
+import { buildCoverageMap, COVERAGE_LAYERS, type CoverageLayer, type CoverageRow } from '../src/core/coverage';
 
 export const HTML_START_MARKER = '<!-- COVERAGE_MAP:START -->';
 export const HTML_END_MARKER = '<!-- COVERAGE_MAP:END -->';
 export const LLMS_COVERAGE_HEADING = '## Coverage Map (WCAG 2.2 A & AA)';
-
-export interface ProvenRuleCoverage {
-    languageId: string;
-    languageLabel: string;
-    ruleId: string;
-    correct: number;
-    wrong: number;
-    lowerBound: number;
-}
-
-export interface BestPracticeRuleCoverage {
-    languageId: string;
-    languageLabel: string;
-    ruleId: string;
-}
-
-export interface CoverageRow {
-    criterion: string;
-    name: string;
-    url: string;
-    level: WcagLevel;
-    layer: CoverageLayer;
-    provenRules: ProvenRuleCoverage[];
-    bestPracticeRules: BestPracticeRuleCoverage[];
-}
-
-interface RuleProofEntry {
-    correct: number;
-    wrong: number;
-    lowerBound: number;
-    proven: boolean;
-}
-
-const LANGUAGE_LABELS: Record<string, string> = {
-    html: 'HTML',
-    javascriptreact: 'JSX',
-    typescriptreact: 'TSX',
-    vue: 'Vue',
-    svelte: 'Svelte',
-    angular: 'Angular',
-    typescript: 'Angular (TS)',
-    astro: 'Astro'
-};
-
-function languageLabel(languageId: string): string {
-    return LANGUAGE_LABELS[languageId] ?? languageId;
-}
 
 function escapeHtml(text: string): string {
     return text
@@ -82,66 +27,6 @@ function layerClass(layer: CoverageLayer): string {
         case 'Browser audit': return 'layer-browser';
         case 'Person': return 'layer-person';
     }
-}
-
-export function buildCoverageMap(): CoverageRow[] {
-    const assignments = wcagCoverage as Record<string, { level: WcagLevel; layer: CoverageLayer }>;
-    const proof = proofStatus.rules as Record<string, Record<string, RuleProofEntry | undefined> | undefined>;
-    const bestPractice = bestPracticeRules as Record<string, string[] | undefined>;
-
-    const bestPracticeSet = new Set<string>();
-    const bestPracticeByCriterion = new Map<string, BestPracticeRuleCoverage[]>();
-    for (const [languageId, rules] of Object.entries(bestPractice)) {
-        for (const ruleId of rules ?? []) {
-            bestPracticeSet.add(`${languageId}:${ruleId}`);
-            const doc = ruleDoc(ruleId);
-            if (!doc) continue;
-            for (const item of doc.wcag) {
-                const list = bestPracticeByCriterion.get(item.criterion) ?? [];
-                list.push({ languageId, languageLabel: languageLabel(languageId), ruleId });
-                bestPracticeByCriterion.set(item.criterion, list);
-            }
-        }
-    }
-
-    const provenByCriterion = new Map<string, ProvenRuleCoverage[]>();
-    for (const [ruleId, langs] of Object.entries(proof)) {
-        const doc = ruleDoc(ruleId);
-        if (!doc || !langs) continue;
-        for (const [languageId, stats] of Object.entries(langs)) {
-            if (!stats?.proven || bestPracticeSet.has(`${languageId}:${ruleId}`)) continue;
-            for (const item of doc.wcag) {
-                const list = provenByCriterion.get(item.criterion) ?? [];
-                list.push({
-                    languageId,
-                    languageLabel: languageLabel(languageId),
-                    ruleId,
-                    correct: stats.correct,
-                    wrong: stats.wrong,
-                    lowerBound: stats.lowerBound
-                });
-                provenByCriterion.set(item.criterion, list);
-            }
-        }
-    }
-
-    const sortByLanguageAndRule = <T extends { languageLabel: string; ruleId: string }>(items: T[]): T[] =>
-        [...items].sort((a, b) => a.languageLabel.localeCompare(b.languageLabel) || a.ruleId.localeCompare(b.ruleId));
-
-    return TARGET_CRITERIA.map(criterion => {
-        const assigned = assignments[criterion];
-        if (!assigned) throw new Error(`Missing coverage assignment for WCAG ${criterion}`);
-        const isCheck = assigned.layer === 'Check';
-        return {
-            criterion,
-            name: criterionName(criterion),
-            url: criterionUrl(criterion),
-            level: assigned.level,
-            layer: assigned.layer,
-            provenRules: isCheck ? sortByLanguageAndRule(provenByCriterion.get(criterion) ?? []) : [],
-            bestPracticeRules: isCheck ? sortByLanguageAndRule(bestPracticeByCriterion.get(criterion) ?? []) : []
-        };
-    });
 }
 
 function renderHtmlEvidenceCell(row: CoverageRow): string {

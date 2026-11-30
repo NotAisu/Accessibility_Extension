@@ -1,4 +1,4 @@
-import { withoutIgnored } from './ignore';
+import { currentRuleId, withoutIgnored } from './ignore';
 import { withFixes } from './fixes';
 import type { ComponentMapping } from './components';
 import proofStatus from './proof-status.json';
@@ -88,6 +88,8 @@ export interface AnalysisOptions {
 export interface AnalysisResult {
     findings: Finding[];
     needsReview: NeedsReview[];
+    /** The Findings an ignore comment drops; set by analyse(). */
+    ignored?: number;
 }
 
 /** The document cannot be parsed, so the Check cannot decide anything about it; not an engine failure. */
@@ -140,10 +142,13 @@ export function isProven(ruleId: string, languageId: string): boolean {
  */
 export async function analyse(document: AnalysisDocument, options: AnalysisOptions = {}): Promise<AnalysisResult> {
     const { findings, needsReview } = await check(document, options.components);
-    const rules = options.rules ?? {};
-    const matches = withoutIgnored(document, findings).filter(finding => rules[finding.ruleId] !== 'off');
+    const rules = currentRuleSettings(options.rules ?? {});
+    const kept = withoutIgnored(document, findings);
+    const isOn = (finding: Finding) => rules[finding.ruleId] !== 'off';
+    const matches = kept.filter(isOn);
     const isProvenRule = options.proven ?? isProven;
-    const proven = matches.filter(finding => isProvenRule(finding.ruleId, document.languageId));
+    const isFinding = (finding: Finding) => isOn(finding) && isProvenRule(finding.ruleId, document.languageId);
+    const proven = matches.filter(isFinding);
     const unproven = matches.filter(finding => !proven.includes(finding));
     return {
         findings: withFixes(document.text, proven).map(finding => {
@@ -160,8 +165,16 @@ export async function analyse(document: AnalysisDocument, options: AnalysisOptio
                 range: finding.range,
                 ruleId: finding.ruleId
             })))
-        ]
+        ],
+        ignored: findings.filter(finding => !kept.includes(finding) && isFinding(finding)).length
     };
+}
+
+// Rule settings keyed by rule id as named now: an `allyproof/…` key keeps applying, an `allyward/…` key of the same rule wins
+function currentRuleSettings(rules: Record<string, RuleSetting>): Record<string, RuleSetting> {
+    const entries = Object.entries(rules);
+    const old = entries.filter(([ruleId]) => currentRuleId(ruleId) !== ruleId);
+    return Object.fromEntries([...old.map(([ruleId, setting]): [string, RuleSetting] => [currentRuleId(ruleId), setting]), ...entries.filter(entry => !old.includes(entry))]);
 }
 
 async function check(document: AnalysisDocument, components?: ComponentMapping): Promise<AnalysisResult> {

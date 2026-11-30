@@ -72,7 +72,7 @@ function w3cNotice(): string {
     const license = act.slice(act.indexOf('## W3C Software And Document Notice And License'));
     return [
         'Web Content Accessibility Guidelines (WCAG) 2.2',
-        'Allyproof includes the names of WCAG 2.2 success criteria copied from',
+        'Allyward includes the names of WCAG 2.2 success criteria copied from',
         'Web Content Accessibility Guidelines (WCAG) 2.2, https://www.w3.org/TR/WCAG22/.',
         'Copyright © 2023 W3C® (MIT, ERCIM, Keio, Beihang).',
         '',
@@ -89,7 +89,7 @@ function renderNotices(notices: PackageNotice[], includeW3c: boolean): string {
         notice.texts.length > 0 ? notice.texts.join('\n\n') : '(the package ships no license file)'
     ].join('\n'));
     if (includeW3c) sections.push(w3cNotice());
-    const header = 'THIRD-PARTY NOTICES\n\nAllyproof bundles the following third-party material.';
+    const header = 'THIRD-PARTY NOTICES\n\nAllyward bundles the following third-party material.';
     return [header, ...sections].join(separator) + '\n';
 }
 

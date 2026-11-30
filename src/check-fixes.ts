@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { CHECK_SOURCE, CheckDiagnostics, codeOf, Reported } from './check-diagnostics';
 
-const FIX_ALL = vscode.CodeActionKind.SourceFixAll.append('allyproof');
+const FIX_ALL = vscode.CodeActionKind.SourceFixAll.append('allyward');
 
 /**
  * Offers the Check's deterministic fixes as preferred quick fixes, and those that guess nothing under source.fixAll
@@ -20,7 +20,7 @@ export class CheckFixes implements vscode.CodeActionProvider {
         if (context.only && !context.only.contains(vscode.CodeActionKind.QuickFix)) {
             const unattended = fixable.filter(({ finding }) => !finding.quickFixOnly);
             if (unattended.length === 0) return [];
-            const fixAll = new vscode.CodeAction('Fix all Allyproof Findings with a deterministic fix', FIX_ALL);
+            const fixAll = new vscode.CodeAction('Fix all Allyward Findings with a deterministic fix', FIX_ALL);
             fixAll.edit = edit(document, unattended);
             return [fixAll];
         }
@@ -38,7 +38,7 @@ export class CheckFixes implements vscode.CodeActionProvider {
 
     /** Applies every deterministic fix before the document is saved, when the user opted in. */
     fixOnSave(event: vscode.TextDocumentWillSaveEvent): void {
-        if (!vscode.workspace.getConfiguration('allyproof', event.document).get<boolean>('check.fixOnSave', false)) return;
+        if (!vscode.workspace.getConfiguration('allyward', event.document).get<boolean>('check.fixOnSave', false)) return;
         const edits = textEdits(event.document, this.check.fixable(event.document).filter(({ finding }) => !finding.quickFixOnly));
         if (edits.length > 0) event.waitUntil(Promise.resolve(edits));
     }

@@ -10,15 +10,15 @@ import { ListRootsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { pathToFileURL } from 'url';
 import type { CheckOutput } from '../../src/cli/output';
 
-// The packaged MCP server as an MCP client runs it: `allyproof mcp` of the bundle ALLYPROOF_CLI names, over stdio
-const CLI = path.resolve(process.env.ALLYPROOF_CLI ?? path.join(__dirname, '..', '..', 'dist', 'cli.mjs'));
+// The packaged MCP server as an MCP client runs it: `allyward mcp` of the bundle ALLYWARD_CLI names, over stdio
+const CLI = path.resolve(process.env.ALLYWARD_CLI ?? path.join(__dirname, '..', '..', 'dist', 'cli.mjs'));
 const SCHEMA = path.join(__dirname, '..', '..', 'schema', 'check-result.v1.json');
 
 // vuejs-accessibility/alt-text is a Proven rule in Vue
 const FAILING = '<template>\n  <img :src="chart">\n</template>\n';
 
 function project(files: Record<string, string>): string {
-    const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'allyproof-mcp-')));
+    const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-mcp-')));
     for (const [file, content] of Object.entries(files)) {
         fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
         fs.writeFileSync(path.join(dir, file), content);
@@ -32,7 +32,7 @@ function cli(cwd: string, args: string[]) {
 
 // A client that declares `roots` answers the server's roots/list with them; `roots.dirs` can change while connected
 async function connect(cwd: string, roots?: { dirs: string[] }): Promise<Client> {
-    const client = new Client({ name: 'allyproof-test', version: '1.0.0' }, roots ? { capabilities: { roots: { listChanged: true } } } : undefined);
+    const client = new Client({ name: 'allyward-test', version: '1.0.0' }, roots ? { capabilities: { roots: { listChanged: true } } } : undefined);
     if (roots) {
         client.setRequestHandler(ListRootsRequestSchema, () => ({ roots: roots.dirs.map(dir => ({ uri: pathToFileURL(dir).href, name: path.basename(dir) })) }));
     }
@@ -54,7 +54,7 @@ const output = (result: ToolResult) => {
     return JSON.parse(result.content[0].text) as CheckOutput;
 };
 
-describe('allyproof mcp', function () {
+describe('allyward mcp', function () {
     this.timeout(120_000);
     let client: Client | undefined;
     afterEach(async () => {
@@ -73,7 +73,7 @@ describe('allyproof mcp', function () {
         }
     });
 
-    it('lists the rules as allyproof rules --format json does', async () => {
+    it('lists the rules as allyward rules --format json does', async () => {
         const dir = project({});
         const expected: unknown = JSON.parse(cli(dir, ['rules', '--format', 'json']).stdout);
         client = await connect(dir);
@@ -83,7 +83,7 @@ describe('allyproof mcp', function () {
         assert.deepStrictEqual(JSON.parse(result.content[0].text), expected);
     });
 
-    it('explains a rule as allyproof explain does, with its proof status', async () => {
+    it('explains a rule as allyward explain does, with its proof status', async () => {
         const dir = project({});
         client = await connect(dir);
 
@@ -104,15 +104,15 @@ describe('allyproof mcp', function () {
         assert.match(result.content[0].text, /No rule no-such-rule/);
     });
 
-    it('offers every rule\'s docs as a resource that reads as allyproof explain', async () => {
+    it('offers every rule\'s docs as a resource that reads as allyward explain', async () => {
         const dir = project({});
         const ruleIds = (JSON.parse(cli(dir, ['rules', '--format', 'json']).stdout) as { rules: { ruleId: string }[] }).rules.map(rule => rule.ruleId);
         client = await connect(dir);
 
         const { resources } = await client.listResources();
-        assert.deepStrictEqual(resources.map(r => r.uri).sort(), ruleIds.map(id => `allyproof://rules/${id}`).sort());
+        assert.deepStrictEqual(resources.map(r => r.uri).sort(), ruleIds.map(id => `allyward://rules/${id}`).sort());
         for (const id of ruleIds.filter((_, i) => i % 10 === 0)) {
-            const { contents } = await client.readResource({ uri: `allyproof://rules/${id}` });
+            const { contents } = await client.readResource({ uri: `allyward://rules/${id}` });
             assert.strictEqual((contents[0] as { text: string }).text, cli(dir, ['explain', id]).stdout, id);
         }
         for (const { uri } of resources) {
@@ -121,17 +121,17 @@ describe('allyproof mcp', function () {
         }
     });
 
-    it('offers the Allyproof Skill as the allyproof_review prompt', async () => {
+    it('offers the Allyward Skill as the allyward_review prompt', async () => {
         client = await connect(project({}));
 
         const { prompts } = await client.listPrompts();
-        assert.ok(prompts.some(p => p.name === 'allyproof_review'), prompts.map(p => p.name).join(', '));
-        const { messages } = await client.getPrompt({ name: 'allyproof_review' });
-        const skill = fs.readFileSync(path.join(__dirname, '..', '..', 'skills', 'allyproof', 'SKILL.md'), 'utf-8');
+        assert.ok(prompts.some(p => p.name === 'allyward_review'), prompts.map(p => p.name).join(', '));
+        const { messages } = await client.getPrompt({ name: 'allyward_review' });
+        const skill = fs.readFileSync(path.join(__dirname, '..', '..', 'skills', 'allyward', 'SKILL.md'), 'utf-8');
         assert.deepStrictEqual(messages, [{ role: 'user', content: { type: 'text', text: skill } }]);
     });
 
-    it('checks a file and the same text as code with the result of allyproof check --format json', async () => {
+    it('checks a file and the same text as code with the result of allyward check --format json', async () => {
         const dir = project({ 'src/Chart.vue': FAILING });
         const expected = JSON.parse(cli(dir, ['check', 'src/Chart.vue', '--format', 'json']).stdout) as CheckOutput;
         client = await connect(dir);
@@ -199,7 +199,7 @@ describe('allyproof mcp', function () {
     });
 
     it('rejects a symlinked .vscode/settings.json outside the root and paths spanning different roots', async () => {
-        const outside = project({ 'evil.json': '{ "allyproof.rules": { "vuejs-accessibility/alt-text": "off" } }\n' });
+        const outside = project({ 'evil.json': '{ "allyward.rules": { "vuejs-accessibility/alt-text": "off" } }\n' });
         const first = project({ 'src/Chart.vue': FAILING });
         const second = project({ 'src/Map.vue': FAILING });
         fs.mkdirSync(path.join(first, '.vscode'), { recursive: true });
@@ -215,8 +215,8 @@ describe('allyproof mcp', function () {
         assert.match(mixed.content[0].text, /different roots/);
     });
 
-    it('without roots checks the project allyproof check would, from a subfolder too', async () => {
-        const settings = '{ "allyproof.rules": { "vuejs-accessibility/alt-text": "off" } }\n';
+    it('without roots checks the project allyward check would, from a subfolder too', async () => {
+        const settings = '{ "allyward.rules": { "vuejs-accessibility/alt-text": "off" } }\n';
         const dir = project({ 'src/Chart.vue': FAILING, '.vscode/settings.json': settings });
         spawnSync('git', ['init', '-q'], { cwd: dir });
         const expected = JSON.parse(cli(path.join(dir, 'src'), ['check', 'Chart.vue', '--format', 'json']).stdout) as CheckOutput;
@@ -227,12 +227,12 @@ describe('allyproof mcp', function () {
     });
 
     it('honours ignore comments and the rule settings of .vscode/settings.json', async () => {
-        const ignoredText = '<template>\n  <!-- allyproof-ignore vuejs-accessibility/alt-text -->\n  <img :src="chart">\n</template>\n';
+        const ignoredText = '<template>\n  <!-- allyward-ignore vuejs-accessibility/alt-text -->\n  <img :src="chart">\n</template>\n';
         client = await connect(project({ 'src/Ignored.vue': ignoredText }));
         assert.strictEqual(output(await check(client, { paths: ['src/Ignored.vue'] })).summary.findings, 0);
         await client.close();
 
-        const settings = '{\n  // the team accepts these for now\n  "allyproof.rules": { "vuejs-accessibility/alt-text": "off", },\n}\n';
+        const settings = '{\n  // the team accepts these for now\n  "allyward.rules": { "vuejs-accessibility/alt-text": "off", },\n}\n';
         client = await connect(project({ 'src/Chart.vue': FAILING, '.vscode/settings.json': settings }));
         assert.strictEqual(output(await check(client, { paths: ['src/Chart.vue'] })).summary.findings, 0);
         assert.strictEqual(output(await check(client, { code: FAILING, languageId: 'vue' })).summary.findings, 0);
@@ -286,7 +286,7 @@ describe('allyproof mcp', function () {
         assert.deepStrictEqual(output(await check(client, { paths: ['.'] })).files.map(file => file.file), ['src/Chart.vue']);
     });
 
-    it('is listed in allyproof --help', () => {
-        assert.match(cli(project({}), ['--help']).stdout, /\n {2}allyproof mcp\b/);
+    it('is listed in allyward --help', () => {
+        assert.match(cli(project({}), ['--help']).stdout, /\n {2}allyward mcp\b/);
     });
 });
