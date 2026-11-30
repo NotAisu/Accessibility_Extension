@@ -26,11 +26,11 @@ Allyproof is now Allyward. Every name moves with it: extension `aisu.allyward`, 
 | Claude Code and Cursor plugin `allyproof` | `allyward` |
 | Env vars `ALLYPROOF_CLI`, `ALLYPROOF_TRUST` | `ALLYWARD_CLI`, `ALLYWARD_TRUST` |
 
-Existing `allyproof-ignore` comments and `allyproof/…` rule ids in ignore comments and baseline files keep working; everything new is written as `allyward`. A baseline at the old default path is not read: rename it or pass `--baseline .allyproof-baseline.json`.
+Existing `allyproof-ignore` comments and `allyproof/…` rule ids in ignore comments, baseline files and the `allyward.rules` setting keep working; everything new is written as `allyward`. The settings keys themselves have no alias: rename `allyproof.*` to `allyward.*`. `allyward check` reads a baseline at the old default path `.allyproof-baseline.json` when `.allyward-baseline.json` is absent; `allyward baseline` writes `.allyward-baseline.json`, so rename the old file when you next record one.
 
 ### Markdown report
 
-`allyward check --format markdown` and the editor command **Allyward: Export Report** (a new untitled document) write a deterministic report of the Check: project, date, version and files checked; summary counts; the Findings grouped by WCAG criterion with `file:line`, rule and message; Needs Review in its own section; the count of ignored Findings; and every WCAG 2.2 A and AA criterion with its Layer and, for the Check, its proof status per language. Its opening statement says how many criteria are checked in code and that it does not establish WCAG conformance or legal compliance. It holds no AI Review results. The JSON output counts ignored Findings per file and in the summary (`ignored`).
+`allyward check --format markdown` and the editor command **Allyward: Export Check Report** (a new untitled document) write a deterministic Allyward Check report: project, date, version and files checked; summary counts; the Findings grouped by WCAG criterion with `file:line`, rule and message; Needs Review in its own section; the count of ignored Findings; and every WCAG 2.2 A and AA criterion with its Layer and, for the Check, its proof status per language. Its opening statement says how many criteria are checked in code (those with a Proven rule in at least one language), how many more give Needs Review only, and that it does not establish WCAG conformance or legal compliance. It holds no AI Review results. The JSON output counts ignored Findings per file and in the summary (`ignored`).
 
 ## 0.4.0
 

@@ -172,6 +172,16 @@ describe('rule settings', () => {
         assert.deepStrictEqual(findings.map(f => f.ruleId), ['@html-eslint/no-positive-tabindex']);
     });
 
+    it('keep applying a setting written for an allyproof/ rule id before the rename to Allyward', async () => {
+        const jsx = { languageId: 'javascriptreact', text: 'export const Main = () => <button id="save" />;' };
+
+        const off = await analyse(jsx, { rules: { 'allyproof/button-name': 'off' } });
+        const error = await analyse(jsx, { rules: { 'allyproof/button-name': 'error' } });
+
+        assert.deepStrictEqual(off.findings.map(f => f.ruleId), []);
+        assert.deepStrictEqual(error.findings.map(f => [f.ruleId, f.severity]), [['allyward/button-name', 'error']]);
+    });
+
     it('report a rule\'s Findings with the severity it is set to', async () => {
         const { findings } = await analyse({ languageId: 'html', text }, { rules: { 'image-alt': 'error', '@html-eslint/no-positive-tabindex': 'information' } });
 

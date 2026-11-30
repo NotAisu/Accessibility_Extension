@@ -92,7 +92,7 @@
       },
       {
         "command": "allyward.exportReport",
-        "title": "Export Report",
+        "title": "Export Check Report",
         "category": "Allyward"
       },
       {

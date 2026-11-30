@@ -4,8 +4,6 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { buildCoverageMap, COVERAGE_LAYERS, type CoverageLayer, type CoverageRow } from '../src/core/coverage';
 
-export { buildCoverageMap, COVERAGE_LAYERS, type BestPracticeRuleCoverage, type CoverageLayer, type CoverageRow, type ProvenRuleCoverage, type WcagLevel } from '../src/core/coverage';
-
 export const HTML_START_MARKER = '<!-- COVERAGE_MAP:START -->';
 export const HTML_END_MARKER = '<!-- COVERAGE_MAP:END -->';
 export const LLMS_COVERAGE_HEADING = '## Coverage Map (WCAG 2.2 A & AA)';

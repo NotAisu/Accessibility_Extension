@@ -273,7 +273,7 @@ Only Findings block; Needs Review is listed and never blocks. `--fail-on error|w
 All commands are in the Command Palette under **Allyward**:
 
 - Check Workspace: checks every supported file that `files.exclude` and `.gitignore` leave and lists the Findings in the Findings tree; files that are not open get no diagnostics in the editor. Running it again re-checks only the files that changed.
-- Export Report: checks every supported file of the workspace, open files with their unsaved changes, and opens the Markdown report of `allyward check --format markdown` as a new untitled document.
+- Export Check Report: checks every supported file of the workspace, open files with their unsaved changes, and opens the Allyward Check report of `allyward check --format markdown` as a new untitled document.
 - Filter Findings
 - Start AI Review, Cancel AI Review, Clear AI Review Cache
 - Add Skill to Repository

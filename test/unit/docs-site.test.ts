@@ -5,13 +5,12 @@ import { analyse } from '../../src/core/analysis';
 import proofStatus from '../../src/core/proof-status.json';
 import wcagCoverage from '../../src/core/wcag-coverage.json';
 import { TARGET_CRITERIA } from '../../src/core/wcag';
+import { buildCoverageMap, COVERAGE_LAYERS } from '../../src/core/coverage';
 import { buildNpmManifest } from '../../scripts/npm-package';
 import {
-    COVERAGE_LAYERS,
     HTML_END_MARKER,
     HTML_START_MARKER,
     LLMS_COVERAGE_HEADING,
-    buildCoverageMap,
     extractHtmlCoverageSection,
     extractLlmsCoverageSection,
     renderCoverageHtml,

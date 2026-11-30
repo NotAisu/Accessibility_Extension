@@ -2,7 +2,7 @@ import type { Severity } from './analysis';
 import { buildCoverageMap, LANGUAGE_LABELS, type CoverageRow } from './coverage';
 import { criterionName, TARGET_CRITERIA } from './wcag';
 
-// The Markdown report of a Check (#40), shared by `allyward check --format markdown` and the editor's Export Report:
+// The Markdown report of a Check (#40), shared by `allyward check --format markdown` and the editor's Export Check Report:
 // deterministic, from the Check result and the bundled Coverage map, with no AI Review results.
 
 export interface ReportFinding {
@@ -44,12 +44,14 @@ export interface ReportInput {
 
 export function markdownReport(input: ReportInput): string {
     const coverage = buildCoverageMap();
-    const inCode = coverage.filter(row => row.layer === 'Check').length;
+    const check = coverage.filter(row => row.layer === 'Check');
+    const inCode = check.filter(row => row.provenRules.length > 0).length;
     const checked = input.files.filter(file => file.status === 'checked');
+    const ignored = input.files.reduce((sum, file) => sum + file.ignored, 0);
     const lines = [
-        `# Allyward report: ${escape(input.project)}`,
+        `# Allyward Check report: ${escape(input.project)}`,
         '',
-        `> This report lists what Allyward's automated Check found. Automated checking covers only part of WCAG 2.2 AA: ${inCode} of ${coverage.length} criteria are checked in code; the rest need a browser audit or a person. It does not establish WCAG conformance or legal compliance and does not replace an audit.`,
+        `> This report lists what Allyward's automated Check found. Automated checking covers only part of WCAG 2.2 AA: ${inCode} of ${coverage.length} criteria are checked in code, with a Proven rule in at least one language, and ${check.length - inCode} more give Needs Review only; the rest need a browser audit or a person. It does not establish WCAG conformance or legal compliance and does not replace an audit.`,
         '',
         '| | |',
         '| --- | --- |',
@@ -58,7 +60,7 @@ export function markdownReport(input: ReportInput): string {
         `| Allyward version | ${escape(input.version)} |`,
         `| Files checked | ${checked.length} |`,
         '',
-        ...summary(input.files),
+        ...summary(input.files, ignored),
         '',
         ...findingsSection(input.files),
         '',
@@ -66,7 +68,7 @@ export function markdownReport(input: ReportInput): string {
         '',
         '## Ignored Findings',
         '',
-        `${plural(input.files.reduce((sum, file) => sum + file.ignored, 0), 'Finding is', 'Findings are')} ignored by an \`allyward-ignore\` comment and not listed.`,
+        `${plural(ignored, 'Finding is', 'Findings are')} ignored by an \`allyward-ignore\` comment and not listed.`,
         ...notChecked(input.files),
         '',
         ...coverageSection(coverage)
@@ -76,7 +78,7 @@ export function markdownReport(input: ReportInput): string {
 
 const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
-function summary(files: ReportFile[]): string[] {
+function summary(files: ReportFile[], ignored: number): string[] {
     const findings = files.flatMap(file => file.findings);
     const bySeverity = (severity: Severity) => findings.filter(f => f.severity === severity).length;
     const failed = files.filter(file => file.status === 'failed').length;
@@ -85,7 +87,7 @@ function summary(files: ReportFile[]): string[] {
         '',
         `- ${plural(findings.length, 'Finding')}: ${plural(bySeverity('error'), 'error')}, ${plural(bySeverity('warning'), 'warning')}, ${bySeverity('information')} information`,
         `- ${plural(findings.filter(f => f.baselined).length, 'baselined Finding')}`,
-        `- ${plural(files.reduce((sum, file) => sum + file.ignored, 0), 'ignored Finding')}`,
+        `- ${plural(ignored, 'ignored Finding')}`,
         `- ${plural(files.reduce((sum, file) => sum + file.needsReview.length, 0), 'Needs Review entry', 'Needs Review entries')}`,
         ...failed ? [`- ${plural(failed, 'file')} could not be checked`] : []
     ];

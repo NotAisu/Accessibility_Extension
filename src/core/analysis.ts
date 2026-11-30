@@ -1,4 +1,4 @@
-import { withoutIgnored } from './ignore';
+import { currentRuleId, withoutIgnored } from './ignore';
 import { withFixes } from './fixes';
 import type { ComponentMapping } from './components';
 import proofStatus from './proof-status.json';
@@ -142,11 +142,12 @@ export function isProven(ruleId: string, languageId: string): boolean {
  */
 export async function analyse(document: AnalysisDocument, options: AnalysisOptions = {}): Promise<AnalysisResult> {
     const { findings, needsReview } = await check(document, options.components);
-    const rules = options.rules ?? {};
+    const rules = currentRuleSettings(options.rules ?? {});
     const kept = withoutIgnored(document, findings);
-    const matches = kept.filter(finding => rules[finding.ruleId] !== 'off');
+    const isOn = (finding: Finding) => rules[finding.ruleId] !== 'off';
+    const matches = kept.filter(isOn);
     const isProvenRule = options.proven ?? isProven;
-    const isFinding = (finding: Finding) => rules[finding.ruleId] !== 'off' && isProvenRule(finding.ruleId, document.languageId);
+    const isFinding = (finding: Finding) => isOn(finding) && isProvenRule(finding.ruleId, document.languageId);
     const proven = matches.filter(isFinding);
     const unproven = matches.filter(finding => !proven.includes(finding));
     return {
@@ -167,6 +168,13 @@ export async function analyse(document: AnalysisDocument, options: AnalysisOptio
         ],
         ignored: findings.filter(finding => !kept.includes(finding) && isFinding(finding)).length
     };
+}
+
+// Rule settings keyed by rule id as named now: an `allyproof/…` key keeps applying, an `allyward/…` key of the same rule wins
+function currentRuleSettings(rules: Record<string, RuleSetting>): Record<string, RuleSetting> {
+    const entries = Object.entries(rules);
+    const old = entries.filter(([ruleId]) => currentRuleId(ruleId) !== ruleId);
+    return Object.fromEntries([...old.map(([ruleId, setting]): [string, RuleSetting] => [currentRuleId(ruleId), setting]), ...entries.filter(entry => !old.includes(entry))]);
 }
 
 async function check(document: AnalysisDocument, components?: ComponentMapping): Promise<AnalysisResult> {

@@ -6,7 +6,7 @@ import { RootsListChangedNotificationSchema } from '@modelcontextprotocol/sdk/ty
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
 import { documentedRules, ruleDoc } from '../core/rule-docs';
-import { workspaceLanguageId } from '../workspace-check';
+import { workspaceLanguageId } from '../core/languages';
 import SKILL from '../../skills/allyward/SKILL.md';
 import { analysisWorker, checkAll, diskSource, LANGUAGES, posix, settingsOf, SEVERITY_RANK, treeFiles, type Source } from './check';
 import type { CheckOutput } from './output';
