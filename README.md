@@ -256,12 +256,13 @@ The command line runs the editor's Check, with the same engines, the rule settin
 npx allyward check                    # the repository, or the paths you name
 npx allyward check --staged           # what is about to be committed, from Git's index
 npx allyward check --changed origin/main --format sarif > allyward.sarif
+npx allyward check --format markdown > accessibility-report.md
 npx allyward baseline                 # accept today's Findings; only new ones block
 npx allyward explain image-alt        # what a rule checks, why, how to fix it, and its proof
 npx allyward rules --format json      # every rule, its criteria and its proof status
 ```
 
-Only Findings block; Needs Review is listed and never blocks. `--fail-on error|warning|information` sets the lowest severity that blocks (`warning`, so every Finding, by default). Exit codes: **0** no blocking Findings, **1** blocking Findings, **2** a usage or configuration error, **3** a file could not be checked (a parse error, an engine crash or a deadline), so a commit never passes with a file left unchecked. `--format json` follows the JSON Schema in [`schema/check-result.v1.json`](schema/check-result.v1.json) and carries each Finding's fix edits and proof status. The baseline (`.allyward-baseline.json`) records each Finding by rule, file and start tag, so it survives lines moving, and the summary counts how many baselined Findings were fixed. Git's own `--no-verify` is the only way to skip a hook.
+Only Findings block; Needs Review is listed and never blocks. `--fail-on error|warning|information` sets the lowest severity that blocks (`warning`, so every Finding, by default). Exit codes: **0** no blocking Findings, **1** blocking Findings, **2** a usage or configuration error, **3** a file could not be checked (a parse error, an engine crash or a deadline), so a commit never passes with a file left unchecked. `--format json` follows the JSON Schema in [`schema/check-result.v1.json`](schema/check-result.v1.json) and carries each Finding's fix edits and proof status. `--format markdown` writes a report of the Check: the Findings grouped by WCAG criterion, Needs Review in its own section, the count of ignored Findings and every WCAG 2.2 A and AA criterion with the Layer that verifies it and its proof status per language. It states what automated checking covers and claims no conformance; `SOURCE_DATE_EPOCH` fixes its date. The baseline (`.allyward-baseline.json`) records each Finding by rule, file and start tag, so it survives lines moving, and the summary counts how many baselined Findings were fixed. Git's own `--no-verify` is the only way to skip a hook.
 
 - **Set it up**: **Allyward: Set Up Commit Check** adds the check to lefthook, to lint-staged under Husky, to Husky's `pre-commit` hook or to the pre-commit framework (as a local hook), or writes a plain Git hook, and can add a GitHub Actions workflow. It shows every file it will create or change and writes only after you confirm; existing entries are kept.
 - **GitHub Actions**: the `NotAisu/allyward` action checks the files a pull request changes, fails the job on blocking Findings, and uploads SARIF, so Findings appear as code scanning alerts on the changed lines. Check out with `fetch-depth: 0`, grant `security-events: write`, and make the job a required status check to enforce it. Inputs: `base`, `paths`, `baseline`, `fail-on`, `upload-sarif`.
@@ -272,6 +273,7 @@ Only Findings block; Needs Review is listed and never blocks. `--fail-on error|w
 All commands are in the Command Palette under **Allyward**:
 
 - Check Workspace: checks every supported file that `files.exclude` and `.gitignore` leave and lists the Findings in the Findings tree; files that are not open get no diagnostics in the editor. Running it again re-checks only the files that changed.
+- Export Report: checks every supported file of the workspace, open files with their unsaved changes, and opens the Markdown report of `allyward check --format markdown` as a new untitled document.
 - Filter Findings
 - Start AI Review, Cancel AI Review, Clear AI Review Cache
 - Add Skill to Repository

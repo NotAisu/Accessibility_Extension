@@ -76,6 +76,7 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
         vscode.commands.registerCommand('allyward.clearAIReviewCache', () => aiReview.clearCache()),
         vscode.commands.registerCommand('allyward.filterFindings', () => tree.filter()),
         vscode.commands.registerCommand('allyward.checkWorkspace', () => workspaceCheck.run()),
+        vscode.commands.registerCommand('allyward.exportReport', () => workspaceCheck.exportReport(String((context.extension.packageJSON as { version: unknown }).version))),
         vscode.commands.registerCommand('allyward.disableRule', disableRule),
         vscode.commands.registerCommand('allyward.ignoreFinding', (argument: IgnoreFindingArgument) => ignoreFinding(check, argument)),
         vscode.commands.registerCommand('allyward.showLog', () => log.show()),

@@ -114,6 +114,18 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
         assert.deepStrictEqual(vscode.languages.getDiagnostics(vscode.Uri.parse(file.uri)), []);
     });
 
+    test('Export Report opens the workspace\'s Markdown report as an untitled document', async () => {
+        await vscode.commands.executeCommand('allyward.exportReport');
+        const report = vscode.window.activeTextEditor?.document;
+        assert.ok(report?.isUntitled && report.languageId === 'markdown', 'no untitled Markdown report is open');
+        const text = report.getText();
+        assert.match(text, /^# Allyward report: /);
+        assert.match(text, /\| `unopened\.html:\d+` \| /);
+        assert.match(text, /## Needs Review \(not Findings\)/);
+        assert.match(text, /## WCAG 2\.2 AA coverage/);
+        await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');
+    });
+
     test(trusted ? 'AI Review contacts the local model in a trusted workspace' : 'AI Review is disabled in an untrusted workspace', async () => {
         // A local OpenAI-compatible server that lists no models, so a trusted review stops before the provider notice
         const requests: string[] = [];

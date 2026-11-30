@@ -91,6 +91,11 @@
         "icon": "$(check-all)"
       },
       {
+        "command": "allyward.exportReport",
+        "title": "Export Report",
+        "category": "Allyward"
+      },
+      {
         "command": "allyward.filterFindings",
         "title": "Filter Findings",
         "category": "Allyward",
@@ -192,6 +197,11 @@
           "command": "allyward.checkWorkspace",
           "when": "view == allyward.findings && workspaceFolderCount != 0",
           "group": "navigation"
+        },
+        {
+          "command": "allyward.exportReport",
+          "when": "view == allyward.findings && workspaceFolderCount != 0",
+          "group": "report"
         },
         {
           "command": "allyward.filterFindings",

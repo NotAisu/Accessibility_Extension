@@ -1,7 +1,7 @@
 import * as assert from 'assert';
 import type { CheckOutcome } from '../../src/analysis-worker';
 import type { AnalysisDocument, AnalysisOptions } from '../../src/core/analysis';
-import { ignoredFiles, positionsOf, WorkspaceCheck, WorkspaceCheckRun, WorkspaceFile, workspaceLanguageId } from '../../src/workspace-check';
+import { checkForReport, ignoredFiles, positionsOf, WorkspaceCheck, WorkspaceCheckRun, WorkspaceFile, workspaceLanguageId } from '../../src/workspace-check';
 
 const done = (text: string): CheckOutcome => ({ status: 'done', result: { findings: [], needsReview: [{ criterion: text, reason: '' }] }, durationMs: 1, firstLoad: false });
 
@@ -218,5 +218,36 @@ describe('ignoredFiles', () => {
     it('always ignores installed dependencies', () => {
         assert.ok(ignoredFiles([])('/p/node_modules/pkg/index.html'));
         assert.ok(!ignoredFiles([])('/p/src/index.html'));
+    });
+});
+
+describe('workspace Check for the report', () => {
+    const finding = { range: { start: 9, end: 20 }, criteria: ['1.1.1'], ruleId: 'axe/image-alt', layer: 'check' as const, severity: 'error' as const, message: 'Images need alt', explanation: '', helpUrl: '' };
+    const disk: Record<string, string> = {
+        'file:///p/b.html': '<p>\n</p>\n<img src=x>',
+        'file:///p/a.vue': 'broken',
+        'file:///p/util.ts': 'export const x = 1;'
+    };
+    const host = {
+        read: ({ uri }: WorkspaceFile) => Promise.resolve(disk[uri]),
+        check: (_file: WorkspaceFile, document: AnalysisDocument): Promise<CheckOutcome> => Promise.resolve(document.text === 'broken'
+            ? { status: 'paused', reason: 'Parse error at 1:1', deadlineExceeded: false }
+            : { status: 'done', result: { findings: [finding], needsReview: [{ criterion: '1.4.3', reason: 'contrast' }], ignored: 2 }, durationMs: 1, firstLoad: false }),
+        relative: ({ path }: WorkspaceFile) => path.replace('/p/', '')
+    };
+
+    it('checks every file, open or not, and lists each with its Findings at their lines, its ignored Findings and its failures', async () => {
+        const report = (await checkForReport(files(disk), host, quiet))!;
+
+        assert.deepStrictEqual(report.map(file => [file.file, file.languageId, file.status, file.error, file.ignored]), [
+            ['b.html', 'html', 'checked', undefined, 2],
+            ['a.vue', 'vue', 'failed', 'Parse error at 1:1', 0]
+        ]);
+        assert.deepStrictEqual(report[0].findings.map(f => [f.ruleId, f.range.start.line, f.baselined]), [['axe/image-alt', 3, false]]);
+        assert.deepStrictEqual(report[0].needsReview, [{ criterion: '1.4.3', reason: 'contrast' }]);
+    });
+
+    it('stops with no report once cancelled', async () => {
+        assert.strictEqual(await checkForReport(files(disk), host, { ...quiet, cancelled: () => true }), undefined);
     });
 });

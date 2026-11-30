@@ -171,7 +171,7 @@ describe('allyward check', function () {
 
         const moved = run(dir, ['check', '--format', 'json']);
         assert.strictEqual(moved.code, 0, moved.stdout);
-        assert.deepStrictEqual({ ...json(moved.stdout).summary, needsReview: 0 }, { files: 2, failedFiles: 0, findings: 1, blocking: 0, baselined: 1, fixedSinceBaseline: 1, needsReview: 0 });
+        assert.deepStrictEqual({ ...json(moved.stdout).summary, needsReview: 0 }, { files: 2, failedFiles: 0, findings: 1, blocking: 0, baselined: 1, ignored: 0, fixedSinceBaseline: 1, needsReview: 0 });
         write(dir, { 'src/Chart.vue': FAILING.replace('</template>', '  <img :src="second">\n</template>') });
         assert.deepStrictEqual(blockingRules(json(run(dir, ['check', '--format', 'json']).stdout)), ['src/Chart.vue:3 vuejs-accessibility/alt-text']);
     });
@@ -187,6 +187,23 @@ describe('allyward check', function () {
 
         assert.strictEqual(result.code, 0, result.stdout + result.stderr);
         assert.deepStrictEqual(blockingRules(json(result.stdout)), []);
+    });
+
+    it('writes a Markdown report with Findings, Needs Review and ignored Findings, exiting as the other formats do', () => {
+        const dir = repository({
+            'src/Chart.vue': FAILING,
+            'src/Map.vue': UNPROVEN_ONLY,
+            'src/Logo.vue': '<template>\n  <!-- allyward-ignore vuejs-accessibility/alt-text -->\n  <img :src="logo">\n</template>\n'
+        });
+        const result = spawnSync(process.execPath, [CLI, 'check', '--format', 'markdown'], { cwd: dir, encoding: 'utf-8', env: { ...process.env, SOURCE_DATE_EPOCH: '1796083200' } });
+
+        assert.strictEqual(result.status, 1, result.stderr);
+        assert.ok(result.stdout.startsWith(`# Allyward report: ${path.basename(dir)}\n`), result.stdout);
+        assert.ok(result.stdout.includes('| Date | 2026-12-01 |'), result.stdout);
+        assert.ok(result.stdout.includes('| Files checked | 3 |'), result.stdout);
+        assert.ok(result.stdout.includes('| `src/Chart.vue:2` | warning | `vuejs-accessibility/alt-text` |'), result.stdout);
+        assert.ok(result.stdout.includes('| `src/Map.vue:2` | `vuejs-accessibility/no-distracting-elements` |'), result.stdout);
+        assert.ok(result.stdout.includes('1 Finding is ignored by an `allyward-ignore` comment'), result.stdout);
     });
 
     it('writes SARIF 2.1.0 with Findings as results and Needs Review as notes', () => {

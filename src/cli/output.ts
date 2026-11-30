@@ -47,6 +47,8 @@ export interface FileOutput {
     error?: string;
     findings: FindingOutput[];
     needsReview: NeedsReviewOutput[];
+    /** Findings an ignore comment drops. */
+    ignored: number;
 }
 
 export interface CheckOutput {
@@ -58,6 +60,8 @@ export interface CheckOutput {
         findings: number;
         blocking: number;
         baselined: number;
+        /** Findings an ignore comment drops. */
+        ignored: number;
         /** Baselined Findings that no longer occur in the checked files. */
         fixedSinceBaseline: number;
         needsReview: number;
@@ -102,7 +106,8 @@ export function fileOutput(file: string, languageId: string, text: string, resul
             reason: entry.reason,
             ...entry.ruleId ? { ruleId: entry.ruleId, proof: 'unproven' as const } : {},
             ...entry.range ? { range: location(entry.range) } : {}
-        }))
+        })),
+        ignored: result.ignored ?? 0
     };
 }
 

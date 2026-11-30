@@ -88,6 +88,8 @@ export interface AnalysisOptions {
 export interface AnalysisResult {
     findings: Finding[];
     needsReview: NeedsReview[];
+    /** The Findings an ignore comment drops; set by analyse(). */
+    ignored?: number;
 }
 
 /** The document cannot be parsed, so the Check cannot decide anything about it; not an engine failure. */
@@ -141,9 +143,11 @@ export function isProven(ruleId: string, languageId: string): boolean {
 export async function analyse(document: AnalysisDocument, options: AnalysisOptions = {}): Promise<AnalysisResult> {
     const { findings, needsReview } = await check(document, options.components);
     const rules = options.rules ?? {};
-    const matches = withoutIgnored(document, findings).filter(finding => rules[finding.ruleId] !== 'off');
+    const kept = withoutIgnored(document, findings);
+    const matches = kept.filter(finding => rules[finding.ruleId] !== 'off');
     const isProvenRule = options.proven ?? isProven;
-    const proven = matches.filter(finding => isProvenRule(finding.ruleId, document.languageId));
+    const isFinding = (finding: Finding) => rules[finding.ruleId] !== 'off' && isProvenRule(finding.ruleId, document.languageId);
+    const proven = matches.filter(isFinding);
     const unproven = matches.filter(finding => !proven.includes(finding));
     return {
         findings: withFixes(document.text, proven).map(finding => {
@@ -160,7 +164,8 @@ export async function analyse(document: AnalysisDocument, options: AnalysisOptio
                 range: finding.range,
                 ruleId: finding.ruleId
             })))
-        ]
+        ],
+        ignored: findings.filter(finding => !kept.includes(finding) && isFinding(finding)).length
     };
 }
 

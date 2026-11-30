@@ -84,7 +84,7 @@ export async function checkAll(sources: Source[], options: AnalysisOptions, base
             if (!isChecked(document)) continue;
             const outcome = await worker.check(`${run}\0${source.file}`, document, options, { background: true });
             if (outcome.status !== 'done') {
-                files.push({ file: source.file, languageId, status: 'failed', error: outcome.status === 'paused' ? outcome.reason : 'dropped', findings: [], needsReview: [] });
+                files.push({ file: source.file, languageId, status: 'failed', error: outcome.status === 'paused' ? outcome.reason : 'dropped', findings: [], needsReview: [], ignored: 0 });
                 continue;
             }
             const elements = outcome.result.findings.map(f => ({ ruleId: f.ruleId, file: source.file, element: elementOf(content, f) }));
@@ -105,6 +105,7 @@ export async function checkAll(sources: Source[], options: AnalysisOptions, base
             findings: findings.length,
             blocking: findings.filter(f => !f.baselined && SEVERITY_RANK[f.severity] >= failOn).length,
             baselined: findings.filter(f => f.baselined).length,
+            ignored: files.reduce((sum, file) => sum + file.ignored, 0),
             fixedSinceBaseline: baseline ? matchBaseline(baseline, elements, new Set(files.map(file => file.file))).fixed : 0,
             needsReview: files.reduce((sum, file) => sum + file.needsReview.length, 0)
         }

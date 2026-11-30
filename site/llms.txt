@@ -26,6 +26,7 @@ Allyward checks source code statically while you write, in CI, or inside coding 
 - Check repository: `npx allyward check .`
 - Check staged Git changes: `npx allyward check --staged`
 - Check diff against base branch (SARIF): `npx allyward check --changed origin/main --format sarif > allyward.sarif`
+- Markdown report (Findings by WCAG criterion, Needs Review, ignored count, coverage table; no conformance claim): `npx allyward check --format markdown > accessibility-report.md`
 - Baseline existing Findings: `npx allyward baseline`
 - Explain a rule: `npx allyward explain image-alt`
 - List rules and proof status: `npx allyward rules --format json`

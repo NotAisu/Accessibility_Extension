@@ -2,6 +2,8 @@ import { createHash } from 'crypto';
 import ignore, { Ignore } from 'ignore';
 import type { CheckOutcome } from './analysis-worker';
 import { AnalysisDocument, AnalysisOptions, checkLanguageId, isChecked } from './core/analysis';
+import type { ReportFile } from './core/report';
+import { fileOutput } from './cli/output';
 
 // The project-wide Check (#34) as plain logic; workspace-check-ui.ts finds the files and shows the results in VS Code
 
@@ -173,6 +175,46 @@ export class WorkspaceCheck {
         if (this.checked.delete(uri)) this.host.remove(uri);
         return 'skipped';
     }
+}
+
+export interface ReportCheckHost {
+    /** The file's text: an open editor's, unsaved changes and all, or else the text on disk. */
+    read(file: WorkspaceFile): Promise<string>;
+    check(file: WorkspaceFile, document: AnalysisDocument): Promise<CheckOutcome>;
+    /** The path the report names the file by. */
+    relative(file: WorkspaceFile): string;
+}
+
+/**
+ * Checks every given file for the Markdown report (#40), open or not and changed or not, so the report covers the
+ * whole workspace as it is now; undefined once cancelled.
+ */
+export async function checkForReport(files: WorkspaceFile[], host: ReportCheckHost, run: Omit<WorkspaceCheckRun, 'isOpen'>): Promise<ReportFile[] | undefined> {
+    const report: ReportFile[] = [];
+    for (const [done, file] of files.entries()) {
+        if (run.cancelled()) return undefined;
+        run.progress(done, files.length);
+        let text: string;
+        try {
+            text = await host.read(file);
+        } catch {
+            // Deleted or unreadable since it was listed
+            continue;
+        }
+        const languageId = workspaceLanguageId(file.path);
+        if (languageId === undefined || !isChecked({ languageId, text })) continue;
+        const document = { languageId: checkLanguageId(languageId, file.path), text };
+        const outcome = await host.check(file, document);
+        const name = host.relative(file);
+        if (outcome.status === 'done') {
+            report.push(fileOutput(name, document.languageId, text, outcome.result, outcome.result.findings.map(() => false)));
+        } else {
+            const error = outcome.status === 'paused' ? outcome.reason : 'The Check was interrupted by a newer one';
+            report.push({ file: name, languageId: document.languageId, status: 'failed', error, findings: [], needsReview: [], ignored: 0 });
+        }
+    }
+    run.progress(files.length, files.length);
+    return report;
 }
 
 /** The 0-based line and character of each offset into `text`, as VS Code counts lines of a file that is not open. */

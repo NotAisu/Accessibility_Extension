@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { parseArgs } from 'util';
 import { type Severity } from '../core/analysis';
+import { markdownReport } from '../core/report';
 import { workspaceLanguageId } from '../workspace-check';
 import { baselineOf, parseBaseline, type Baseline } from './baseline';
 import { checkAll, diskSource, elementAt, git, isRepository, posix, settingsOf, SEVERITY_RANK, treeFiles, type Source } from './check';
@@ -20,7 +21,7 @@ const VERSION = manifest.version;
 
 const USAGE = `Usage:
   allyward check [paths…] [--staged | --changed <base> | --stdin --stdin-filename <path>]
-                  [--format text|json|sarif] [--fail-on error|warning|information] [--baseline <file>]
+                  [--format text|json|sarif|markdown] [--fail-on error|warning|information] [--baseline <file>]
   allyward baseline [paths…] [--baseline <file>]
   allyward explain <rule id> [--language <language id>]
   allyward rules [--format text|json]
@@ -63,7 +64,7 @@ async function main(argv: string[]): Promise<number> {
     if (command === 'rules') return rules(values.format);
     if (command === 'mcp') return serve(repositoryRoot(), VERSION);
     if (command !== 'check' && command !== 'baseline') throw new UsageError(`Unknown command ${command}`);
-    if (!['text', 'json', 'sarif'].includes(values.format)) throw new UsageError(`--format is text, json or sarif, not ${values.format}`);
+    if (!['text', 'json', 'sarif', 'markdown'].includes(values.format)) throw new UsageError(`--format is text, json, sarif or markdown, not ${values.format}`);
     if (!(values['fail-on'] in SEVERITY_RANK)) throw new UsageError(`--fail-on is error, warning or information, not ${values['fail-on']}`);
     if ([values.staged, values.changed !== undefined, values.stdin].filter(Boolean).length > 1) throw new UsageError('Use one of --staged, --changed and --stdin');
     if (values.stdin && !values['stdin-filename']) throw new UsageError('--stdin needs --stdin-filename <path>');
@@ -86,8 +87,15 @@ async function main(argv: string[]): Promise<number> {
     }
     process.stdout.write(values.format === 'json' ? JSON.stringify(output, null, 2) + '\n'
         : values.format === 'sarif' ? JSON.stringify(sarif(output, VERSION), null, 2) + '\n'
-            : text(output, { color: supportsColor() }));
+            : values.format === 'markdown' ? markdownReport({ project: path.basename(root), date: reportDate(), version: VERSION, files: output.files })
+                : text(output, { color: supportsColor() }));
     return output.summary.failedFiles ? EXIT.unchecked : output.summary.blocking ? EXIT.blocking : EXIT.clean;
+}
+
+// SOURCE_DATE_EPOCH, the reproducible-builds convention, fixes the report's date
+function reportDate(): Date {
+    const epoch = process.env.SOURCE_DATE_EPOCH;
+    return epoch && /^\d+$/.test(epoch) ? new Date(Number(epoch) * 1000) : new Date();
 }
 
 function repositoryRoot(): string {
