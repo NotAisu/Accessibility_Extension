@@ -23,6 +23,17 @@ describe('ignore comments', () => {
         assert.deepStrictEqual(findings.map(f => text.slice(f.range.start, f.range.end)), ['<img src="chart.png">']);
     });
 
+    it('count the Findings they ignore, for the report', async () => {
+        const text = page([
+            '<!-- allyward-ignore image-alt -->',
+            '<img src="decorative.png">',
+            '<img src="chart.png">'
+        ].join('\n'));
+
+        assert.strictEqual((await analyse({ languageId: 'html', text })).ignored, 1);
+        assert.strictEqual((await analyse({ languageId: 'html', text: page('<img src="chart.png">') })).ignored, 0);
+    });
+
     it('ignore the named rule\'s Findings on the next line of JSX, in an expression comment', async () => {
         const text = [
             'export const Charts = () => (',

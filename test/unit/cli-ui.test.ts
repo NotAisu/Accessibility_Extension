@@ -21,7 +21,8 @@ const SAMPLE_OUTPUT: CheckOutput = {
             },
             baselined: false
         }],
-        needsReview: []
+        needsReview: [],
+        ignored: 0
     }],
     summary: {
         files: 1,
@@ -29,6 +30,7 @@ const SAMPLE_OUTPUT: CheckOutput = {
         findings: 1,
         blocking: 1,
         baselined: 0,
+        ignored: 0,
         fixedSinceBaseline: 0,
         needsReview: 0
     }

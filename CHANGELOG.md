@@ -28,6 +28,10 @@ Allyproof is now Allyward. Every name moves with it: extension `aisu.allyward`, 
 
 Existing `allyproof-ignore` comments and `allyproof/…` rule ids in ignore comments and baseline files keep working; everything new is written as `allyward`. A baseline at the old default path is not read: rename it or pass `--baseline .allyproof-baseline.json`.
 
+### Markdown report
+
+`allyward check --format markdown` and the editor command **Allyward: Export Report** (a new untitled document) write a deterministic report of the Check: project, date, version and files checked; summary counts; the Findings grouped by WCAG criterion with `file:line`, rule and message; Needs Review in its own section; the count of ignored Findings; and every WCAG 2.2 A and AA criterion with its Layer and, for the Check, its proof status per language. Its opening statement says how many criteria are checked in code and that it does not establish WCAG conformance or legal compliance. It holds no AI Review results. The JSON output counts ignored Findings per file and in the summary (`ignored`).
+
 ## 0.4.0
 
 Honest proof and WCAG 2.2 A/AA Coverage map (phase 1).
