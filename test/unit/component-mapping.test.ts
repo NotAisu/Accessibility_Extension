@@ -78,11 +78,11 @@ describe('component mapping', () => {
             contributes: { configuration: { properties: Record<string, { scope?: string; type: string }> } };
         };
         const { properties } = manifest.contributes.configuration;
-        assert.deepStrictEqual([properties['allyproof.components'], properties['allyproof.polymorphicPropName']].map(p => [p.type, p.scope]),
+        assert.deepStrictEqual([properties['allyward.components'], properties['allyward.polymorphicPropName']].map(p => [p.type, p.scope]),
             [['object', 'resource'], ['string', 'resource']]);
         const source = fs.readFileSync(path.join(root, 'src', 'check-diagnostics.ts'), 'utf8');
-        assert.match(source, /getConfiguration\('allyproof', scope\)\.get<Record<string, string>>\('components'/);
-        assert.match(source, /getConfiguration\('allyproof', scope\)\.get<string>\('polymorphicPropName'/);
+        assert.match(source, /getConfiguration\('allyward', scope\)\.get<Record<string, string>>\('components'/);
+        assert.match(source, /getConfiguration\('allyward', scope\)\.get<string>\('polymorphicPropName'/);
         // Nothing in the core reads a file or loads a module by a name from the mapping
         const core = fs.readFileSync(path.join(root, 'src', 'core', 'components.ts'), 'utf8');
         assert.doesNotMatch(core, /\b(import|require)\(|from '|readFile/);

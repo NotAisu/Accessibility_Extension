@@ -5,7 +5,7 @@
  *   npm run test:gate -- --update     store the current scores and per-case judgements as the new baselines
  *   npm run test:gate -- --save <file>   also write the measured source scores and proof status to <file>
  *   npm run test:gate -- --bundle <dir>  measure the analysis bundle in <dir>/dist instead of the source
- *   npm run test:gate -- --mcp <cli.mjs> [--against <file>]  measure every case through `allyproof mcp` of that
+ *   npm run test:gate -- --mcp <cli.mjs> [--against <file>]  measure every case through `allyward mcp` of that
  *                                         command line, with the check tool's `code`, and fail when any score differs
  *                                         from the source's (or from <file> written by --save)
  *
@@ -164,15 +164,15 @@ function loadAnalyse(): Analyse {
 
 // The packaged MCP server, run as an MCP client runs it: every case as proposed code, with its language
 async function connectServer(cli: string): Promise<{ analyse: Analyse; close: () => Promise<void> }> {
-    console.log(`Measuring allyproof mcp of ${cli}`);
+    console.log(`Measuring allyward mcp of ${cli}`);
     // An empty project, so no settings of this repository apply
-    const project = fs.mkdtempSync(path.join(os.tmpdir(), 'allyproof-gate-'));
-    const client = new Client({ name: 'allyproof-gate', version: '1.0.0' });
+    const project = fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-gate-'));
+    const client = new Client({ name: 'allyward-gate', version: '1.0.0' });
     await client.connect(new StdioClientTransport({ command: process.execPath, args: [cli, 'mcp'], cwd: project, stderr: 'inherit' }));
     const range = (location: Location): TextRange => ({ start: location.start.offset, end: location.end.offset });
     const analyse: Analyse = async ({ languageId, text }) => {
         const result = await client.callTool({ name: 'check', arguments: { code: text, languageId } }) as { isError?: boolean; content: { text: string }[] };
-        if (result.isError) throw new Error(`allyproof mcp did not check a ${languageId} case: ${result.content.map(c => c.text).join('\n')}`);
+        if (result.isError) throw new Error(`allyward mcp did not check a ${languageId} case: ${result.content.map(c => c.text).join('\n')}`);
         const output = JSON.parse(result.content[0].text) as CheckOutput;
         // A file the Check does not analyse (TypeScript without a component) has no entry, like an empty result
         const file = output.files[0] ?? { findings: [], needsReview: [] };
@@ -250,7 +250,7 @@ async function mainServer(cli: string, against?: string): Promise<void> {
         console.error(`\nThe MCP server scores differently from the source:\n  ${problems.join('\n  ')}`);
         process.exit(1);
     }
-    console.log(`\nEvery score through allyproof mcp equals the source's (${languages.size} languages).`);
+    console.log(`\nEvery score through allyward mcp equals the source's (${languages.size} languages).`);
 }
 
 async function main() {

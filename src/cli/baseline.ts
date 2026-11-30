@@ -58,7 +58,7 @@ export function parseBaseline(text: string): Baseline {
     const value = JSON.parse(text) as Partial<Baseline>;
     if (value.version !== 1 || !Array.isArray(value.findings) || !value.findings.every(entry =>
         typeof entry.ruleId === 'string' && typeof entry.file === 'string' && typeof entry.element === 'string' && Number.isInteger(entry.count) && entry.count > 0)) {
-        throw new Error('not an Allyproof baseline (version 1)');
+        throw new Error('not an Allyward baseline (version 1)');
     }
     return value as Baseline;
 }

@@ -1,7 +1,7 @@
 import { ENGINES } from './core/analysis';
 import type { EngineUsage } from './analysis-worker';
 
-/** What an issue report says about where Allyproof ran; never any code or file contents. */
+/** What an issue report says about where Allyward ran; never any code or file contents. */
 export interface IssueEnvironment {
     extension: string;
     editor: string;
@@ -22,19 +22,19 @@ export function issueUrl(repository: string, environment: IssueEnvironment): str
     const body = [
         '## What happened',
         '',
-        '<!-- What did you expect, and what did Allyproof do instead? -->',
+        '<!-- What did you expect, and what did Allyward do instead? -->',
         '',
         '## Steps to reproduce',
         '',
-        '<!-- The smallest code that shows the problem. Allyproof does not attach any of your code. -->',
+        '<!-- The smallest code that shows the problem. Allyward does not attach any of your code. -->',
         '',
         '## Log',
         '',
-        '<!-- Optional: lines from Output > Allyproof (command "Allyproof: Show Log"). -->',
+        '<!-- Optional: lines from Output > Allyward (command "Allyward: Show Log"). -->',
         '',
         '## Environment',
         '',
-        `- Allyproof: ${environment.extension}`,
+        `- Allyward: ${environment.extension}`,
         `- Editor: ${environment.editor}`,
         `- OS: ${environment.os}`,
         `- Remote: ${environment.remote ?? 'none (local)'}`,

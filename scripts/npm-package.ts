@@ -17,10 +17,10 @@ export function buildNpmManifest(manifest: RootManifest) {
     return {
         name: manifest.name,
         version: manifest.version,
-        mcpName: 'io.github.NotAisu/allyproof',
+        mcpName: 'io.github.NotAisu/allyward',
         description: 'Check HTML, React, Vue, Svelte, Angular and Astro code against WCAG 2.2 AA from the command line',
         license: manifest.license,
-        homepage: manifest.homepage ?? 'https://github.com/NotAisu/Accessibility_Extension#readme',
+        homepage: manifest.homepage ?? 'https://github.com/NotAisu/allyward#readme',
         repository: manifest.repository,
         keywords: [
             'accessibility', 'a11y', 'wcag', 'wcag-2-2',
@@ -28,7 +28,7 @@ export function buildNpmManifest(manifest: RootManifest) {
             'html', 'react', 'vue', 'svelte', 'angular', 'astro'
         ],
         type: 'module',
-        bin: { allyproof: 'cli.mjs' },
+        bin: { allyward: 'cli.mjs' },
         exports: { './schema/check-result.v1.json': './schema/check-result.v1.json' },
         engines: { node: '>=24.15.0' },
         files: ['cli.mjs', 'worker.mjs', 'chunks', 'schema', 'LICENSE', 'THIRD-PARTY-NOTICES.txt', 'README.md']
@@ -48,18 +48,18 @@ function main(): void {
     fs.copyFileSync(path.join(root, 'schema', 'check-result.v1.json'), path.join(out, 'schema', 'check-result.v1.json'));
     for (const file of ['LICENSE', 'dist/THIRD-PARTY-NOTICES.txt']) fs.copyFileSync(path.join(root, file), path.join(out, path.basename(file)));
     fs.writeFileSync(path.join(out, 'README.md'), [
-        '# allyproof',
+        '# allyward',
         '',
-        'The command line of [Allyproof](https://github.com/NotAisu/Accessibility_Extension): the same WCAG 2.2 AA Check as the VS Code extension, for commit hooks, CI and coding agents. No network, no AI; your code is parsed, never run.',
+        'The command line of [Allyward](https://github.com/NotAisu/allyward): the same WCAG 2.2 AA Check as the VS Code extension, for commit hooks, CI and coding agents. No network, no AI; your code is parsed, never run.',
         '',
         '```sh',
-        'npx allyproof check            # the repository',
-        'npx allyproof check --staged   # what is about to be committed',
-        'npx allyproof explain image-alt',
-        'npx allyproof mcp              # an MCP server over stdio for coding agents: the Check, rule docs and the Skill',
+        'npx allyward check            # the repository',
+        'npx allyward check --staged   # what is about to be committed',
+        'npx allyward explain image-alt',
+        'npx allyward mcp              # an MCP server over stdio for coding agents: the Check, rule docs and the Skill',
         '```',
         '',
-        'Run `npx allyproof --help` for every option and exit code. The JSON output follows `schema/check-result.v1.json`.',
+        'Run `npx allyward --help` for every option and exit code. The JSON output follows `schema/check-result.v1.json`.',
         ''
     ].join('\n'));
     fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(buildNpmManifest(manifest), null, 2) + '\n');

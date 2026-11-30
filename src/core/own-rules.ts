@@ -4,10 +4,10 @@ import { criterionUrl } from './wcag';
 import { contrast } from './contrast';
 import { demoteOpenElementFindings } from './open-element';
 
-// Allyproof's own rules for WCAG 2.2 AA criteria no upstream engine checks. They read the elements every
+// Allyward's own rules for WCAG 2.2 AA criteria no upstream engine checks. They read the elements every
 // engine collects in its own syntax, so they work alike in every language; bound values are never guessed.
 
-const PREFIX = 'allyproof/';
+const PREFIX = 'allyward/';
 
 export interface OwnRuleOptions {
     /** For languages whose upstream engine has no rule for 1.3.5. */

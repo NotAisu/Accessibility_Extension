@@ -1,5 +1,5 @@
 ---
-name: allyproof
+name: allyward
 description: Review frontend code (HTML, JSX/TSX, Vue, Svelte, Angular, Astro) for WCAG 2.2 AA problems that static linters cannot detect, and report each one with its line and success criterion.
 ---
 
@@ -9,10 +9,10 @@ Review frontend source code for WCAG 2.2 A and AA problems that need understandi
 
 ## Run the Check first
 
-Call the Check before and after each change (`check` via MCP `npx -y allyproof mcp`, `a11y_check` in Copilot, or `npx allyproof check <file> --format json`):
+Call the Check before and after each change (`check` via MCP `npx -y allyward mcp`, `a11y_check` in Copilot, or `npx allyward check <file> --format json`):
 
-- Treat only Proven Check Findings as facts. Read rule docs with `explain_rule` (or `npx allyproof explain <ruleId>`) before fixing, apply deterministic `fix` edits verbatim, and re-run the Check to confirm the Finding is gone and no new Finding was added.
-- Never add an ignore comment (`allyproof-ignore`) unless asked. Report Needs Review and Unproven matches as "needs a person" unless verified in a browser. A paused or failed Check (tool error or exit code 3) is an error, not a clean pass.
+- Treat only Proven Check Findings as facts. Read rule docs with `explain_rule` (or `npx allyward explain <ruleId>`) before fixing, apply deterministic `fix` edits verbatim, and re-run the Check to confirm the Finding is gone and no new Finding was added.
+- Never add an ignore comment (`allyward-ignore`) unless asked. Report Needs Review and Unproven matches as "needs a person" unless verified in a browser. A paused or failed Check (tool error or exit code 3) is an error, not a clean pass.
 
 ## Look for
 

@@ -30,7 +30,7 @@ jobs:
       # The release SBOM step, so a broken SBOM fails here and not during a release
       - uses: ./.github/actions/sbom
 
-  # The Allyproof Check action as a user's workflow runs it: it passes on files without Findings and fails on the
+  # The Allyward Check action as a user's workflow runs it: it passes on files without Findings and fails on the
   # injection cases, each of which holds a Finding of a Proven rule
   action:
     runs-on: ubuntu-latest

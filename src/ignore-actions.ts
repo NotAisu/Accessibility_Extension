@@ -15,11 +15,11 @@ export class IgnoreActions implements vscode.CodeActionProvider {
             const argument: IgnoreFindingArgument = { uri: document.uri.toString(), ruleId, offset: document.offsetAt(diagnostic.range.start), version: document.version };
             const ignore = new vscode.CodeAction(`Ignore this Finding (${ruleId})`, vscode.CodeActionKind.QuickFix);
             ignore.diagnostics = [diagnostic];
-            ignore.command = { title: ignore.title, command: 'allyproof.ignoreFinding', arguments: [argument] };
+            ignore.command = { title: ignore.title, command: 'allyward.ignoreFinding', arguments: [argument] };
 
             const disable = new vscode.CodeAction(`Disable rule ${ruleId}`, vscode.CodeActionKind.QuickFix);
             disable.diagnostics = [diagnostic];
-            disable.command = { title: disable.title, command: 'allyproof.disableRule', arguments: [ruleId] };
+            disable.command = { title: disable.title, command: 'allyward.disableRule', arguments: [ruleId] };
             return [ignore, disable];
         });
     }
@@ -57,7 +57,7 @@ async function ignoreLineFor(check: CheckDiagnostics, document: vscode.TextDocum
 
 /** Turns the rule off in the workspace settings, or the user settings without a workspace. */
 export async function disableRule(ruleId: string): Promise<void> {
-    const config = vscode.workspace.getConfiguration('allyproof');
+    const config = vscode.workspace.getConfiguration('allyward');
     const inWorkspace = vscode.workspace.workspaceFolders !== undefined;
     const rules = config.inspect<Record<string, RuleSetting>>('rules');
     const current = (inWorkspace ? rules?.workspaceValue : rules?.globalValue) ?? {};

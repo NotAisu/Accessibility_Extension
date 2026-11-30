@@ -82,7 +82,7 @@
         "proven": false
       }
     },
-    "allyproof/autocomplete-valid": {
+    "allyward/autocomplete-valid": {
       "angular": {
         "correct": 78,
         "wrong": 0,
@@ -96,7 +96,7 @@
         "proven": false
       }
     },
-    "allyproof/button-name": {
+    "allyward/button-name": {
       "astro": {
         "correct": 88,
         "wrong": 0,
@@ -116,7 +116,7 @@
         "proven": false
       }
     },
-    "allyproof/non-text-contrast": {
+    "allyward/non-text-contrast": {
       "astro": {
         "correct": 6,
         "wrong": 0,
@@ -130,7 +130,7 @@
         "proven": false
       }
     },
-    "allyproof/password-autocomplete": {
+    "allyward/password-autocomplete": {
       "javascriptreact": {
         "correct": 0,
         "wrong": 1,
@@ -138,7 +138,7 @@
         "proven": false
       }
     },
-    "allyproof/text-contrast": {
+    "allyward/text-contrast": {
       "astro": {
         "correct": 18,
         "wrong": 2,

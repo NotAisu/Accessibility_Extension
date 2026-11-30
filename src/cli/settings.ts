@@ -6,8 +6,8 @@ export class ConfigError extends Error {}
 const RULE_SETTINGS: readonly RuleSetting[] = ['off', 'error', 'warning', 'information'];
 
 /**
- * The Check's options from the text of a `.vscode/settings.json`: the same `allyproof.rules`, `allyproof.components`
- * and `allyproof.polymorphicPropName` keys the editor reads. The file is data, parsed as JSON with comments.
+ * The Check's options from the text of a `.vscode/settings.json`: the same `allyward.rules`, `allyward.components`
+ * and `allyward.polymorphicPropName` keys the editor reads. The file is data, parsed as JSON with comments.
  */
 export function optionsFromSettings(text: string, file: string): AnalysisOptions {
     let settings: unknown;
@@ -17,16 +17,16 @@ export function optionsFromSettings(text: string, file: string): AnalysisOptions
         throw new ConfigError(`${file} is not valid JSON: ${(error as Error).message}`);
     }
     if (!isRecord(settings)) throw new ConfigError(`${file} must hold a JSON object`);
-    const rules = settings['allyproof.rules'] ?? {};
-    const components = settings['allyproof.components'] ?? {};
-    const polymorphicPropName = settings['allyproof.polymorphicPropName'] ?? '';
+    const rules = settings['allyward.rules'] ?? {};
+    const components = settings['allyward.components'] ?? {};
+    const polymorphicPropName = settings['allyward.polymorphicPropName'] ?? '';
     if (!isRecord(rules) || !Object.values(rules).every(value => RULE_SETTINGS.includes(value as RuleSetting))) {
-        throw new ConfigError(`allyproof.rules in ${file} maps rule ids to one of ${RULE_SETTINGS.join(', ')}`);
+        throw new ConfigError(`allyward.rules in ${file} maps rule ids to one of ${RULE_SETTINGS.join(', ')}`);
     }
     if (!isRecord(components) || !Object.values(components).every(value => typeof value === 'string')) {
-        throw new ConfigError(`allyproof.components in ${file} maps component names to element names`);
+        throw new ConfigError(`allyward.components in ${file} maps component names to element names`);
     }
-    if (typeof polymorphicPropName !== 'string') throw new ConfigError(`allyproof.polymorphicPropName in ${file} is a string`);
+    if (typeof polymorphicPropName !== 'string') throw new ConfigError(`allyward.polymorphicPropName in ${file} is a string`);
     return {
         rules: rules as Record<string, RuleSetting>,
         components: { components: components as Record<string, string>, ...polymorphicPropName ? { polymorphicPropName } : {} }

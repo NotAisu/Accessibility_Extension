@@ -21,7 +21,7 @@ describe('own rules', () => {
 
         const { findings } = await analyse({ languageId: 'html', text });
 
-        const own = findings.filter(f => f.ruleId === 'allyproof/password-autocomplete');
+        const own = findings.filter(f => f.ruleId === 'allyward/password-autocomplete');
         assert.deepStrictEqual(own.map(f => slice(text, f.range)), [
             '<input type="password" autocomplete="off">',
             '<input type="PASSWORD" autocomplete=" Off ">'
@@ -48,7 +48,7 @@ describe('own rules', () => {
         for (const { languageId, text, tag } of documents) {
             const { findings } = await analyse({ languageId, text });
 
-            const own = findings.filter(f => f.ruleId === 'allyproof/password-autocomplete');
+            const own = findings.filter(f => f.ruleId === 'allyward/password-autocomplete');
             assert.deepStrictEqual(own.map(f => slice(text, f.range)), [tag], languageId);
         }
     });
@@ -72,7 +72,7 @@ describe('own rules', () => {
         for (const { languageId, text } of documents) {
             const { findings } = await analyse({ languageId, text });
 
-            const own = findings.filter(f => f.ruleId === 'allyproof/autocomplete-valid');
+            const own = findings.filter(f => f.ruleId === 'allyward/autocomplete-valid');
             assert.deepStrictEqual(own.map(f => slice(text, f.range)), languageId === 'typescript'
                 ? ['<input autocomplete="emal">']
                 : ['<input autocomplete="emal">', '<input autocomplete="work name">'], languageId);
@@ -81,7 +81,7 @@ describe('own rules', () => {
 
         // Upstream engines check 1.3.5 in the other languages, so the own rule stays out
         const { findings } = await analyse({ languageId: 'html', text: page('<label>Mail <input autocomplete="emal"></label>') });
-        assert.deepStrictEqual(findings.filter(f => f.ruleId === 'allyproof/autocomplete-valid'), []);
+        assert.deepStrictEqual(findings.filter(f => f.ruleId === 'allyward/autocomplete-valid'), []);
     });
 
     it('never guesses a bound value', async () => {
@@ -89,7 +89,7 @@ describe('own rules', () => {
 
         const { findings } = await analyse({ languageId: 'vue', text });
 
-        assert.deepStrictEqual(findings.filter(f => f.ruleId.startsWith('allyproof/')), []);
+        assert.deepStrictEqual(findings.filter(f => f.ruleId.startsWith('allyward/')), []);
     });
 
     it('lists a control declaring a size below 24x24 CSS px as a likely failure at the element (2.5.8)', async () => {
@@ -165,7 +165,7 @@ describe('own rules', () => {
 
         for (const languageId of ['javascriptreact', 'typescriptreact']) {
             const { findings } = await analyse({ languageId, text: jsx }, { proven: () => true });
-            const buttons = findings.filter(f => f.ruleId === 'allyproof/button-name');
+            const buttons = findings.filter(f => f.ruleId === 'allyward/button-name');
             assert.deepStrictEqual(buttons.map(f => slice(jsx, f.range)), [
                 '<button>',
                 '<button />',
@@ -194,7 +194,7 @@ describe('own rules', () => {
             '<button>OK</button>'
         ].join('\n');
         const { findings } = await analyse({ languageId: 'astro', text: astro });
-        assert.deepStrictEqual(findings.filter(f => f.ruleId === 'allyproof/button-name').map(f => slice(astro, f.range)), [
+        assert.deepStrictEqual(findings.filter(f => f.ruleId === 'allyward/button-name').map(f => slice(astro, f.range)), [
             '<button>'
         ]);
 
@@ -203,7 +203,7 @@ describe('own rules', () => {
             { languageId: 'typescriptreact', text: mapped },
             { components: { components: { MyButton: 'button' } } }
         );
-        assert.deepStrictEqual(mappedFindings.filter(f => f.ruleId === 'allyproof/button-name').map(f => slice(mapped, f.range)), [
+        assert.deepStrictEqual(mappedFindings.filter(f => f.ruleId === 'allyward/button-name').map(f => slice(mapped, f.range)), [
             '<MyButton />'
         ]);
     });

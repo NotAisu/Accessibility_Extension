@@ -33,7 +33,7 @@ class CopilotModel implements ModelPort {
             const response = await this.model.sendRequest(
                 request.messages.map(message => vscode.LanguageModelChatMessage.User(message)),
                 {
-                    justification: 'Allyproof reviews the current file for WCAG problems the Check cannot detect.',
+                    justification: 'Allyward reviews the current file for WCAG problems the Check cannot detect.',
                     tools: [request.tool],
                     toolMode: vscode.LanguageModelChatToolMode.Required
                 },

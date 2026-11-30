@@ -2,8 +2,8 @@ import type { AnalysisDocument, Finding } from './analysis';
 import { lineOffsets } from './offsets';
 
 // Markup comments in HTML, Vue and Svelte; block comments in JSX, usually as an expression `{/* … */}`
-const MARKUP_COMMENT = /<!--\s*allyproof-ignore\b([\s\S]*?)-->/g;
-const JSX_COMMENT = /\/\*\s*allyproof-ignore\b([\s\S]*?)\*\//g;
+const MARKUP_COMMENT = /<!--\s*allyward-ignore\b([\s\S]*?)-->/g;
+const JSX_COMMENT = /\/\*\s*allyward-ignore\b([\s\S]*?)\*\//g;
 const JSX_LANGUAGES = ['javascriptreact', 'typescriptreact'];
 
 /** Drops the Findings an ignore comment on the line above names; stacked ignore comments all apply to the line below them. */
@@ -49,8 +49,8 @@ export async function ignoreLine(
     const indent = /^[ \t]*/.exec(text.slice(offset))![0];
     const eol = text.includes('\r\n') ? '\r\n' : '\n';
     const comments = JSX_LANGUAGES.includes(languageId)
-        ? [`{/* allyproof-ignore ${finding.ruleId} */}`, `/* allyproof-ignore ${finding.ruleId} */`]
-        : [`<!-- allyproof-ignore ${finding.ruleId} -->`];
+        ? [`{/* allyward-ignore ${finding.ruleId} */}`, `/* allyward-ignore ${finding.ruleId} */`]
+        : [`<!-- allyward-ignore ${finding.ruleId} -->`];
     for (const comment of comments) {
         const line = { offset, text: `${indent}${comment}${eol}` };
         if (!CHECKED_LANGUAGES.includes(languageId)) return line;

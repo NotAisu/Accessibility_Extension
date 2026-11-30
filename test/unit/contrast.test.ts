@@ -11,7 +11,7 @@ const page = (body: string, head = '') => [
     '</main></body></html>'
 ].join('\n');
 
-const CONTRAST_RULES = ['allyproof/text-contrast', 'allyproof/non-text-contrast'];
+const CONTRAST_RULES = ['allyward/text-contrast', 'allyward/non-text-contrast'];
 
 function contrastFindings(result: AnalysisResult, text: string): [string, string][] {
     return result.findings.filter(f => CONTRAST_RULES.includes(f.ruleId)).map(f => [f.ruleId, text.slice(f.range.start, f.range.end)]);
@@ -27,7 +27,7 @@ describe('static contrast: certain failures', () => {
 
         const result = await analyse({ languageId: 'html', text });
 
-        assert.deepStrictEqual(contrastFindings(result, text), [['allyproof/text-contrast', '<p style="color:#777">']]);
+        assert.deepStrictEqual(contrastFindings(result, text), [['allyward/text-contrast', '<p style="color:#777">']]);
         const [finding] = result.findings;
         assert.deepStrictEqual(finding.criteria, ['1.4.3']);
         assert.strictEqual(finding.message, 'Text contrast is 4.47:1, below the required 4.5:1');
@@ -40,7 +40,7 @@ describe('static contrast: certain failures', () => {
 
         const result = await analyse({ languageId: 'html', text });
 
-        assert.deepStrictEqual(contrastFindings(result, text), [['allyproof/text-contrast', '<p style="color:#333">']]);
+        assert.deepStrictEqual(contrastFindings(result, text), [['allyward/text-contrast', '<p style="color:#333">']]);
     });
 
     it('reports a text field whose border and background do not stand out from the page', async () => {
@@ -48,8 +48,8 @@ describe('static contrast: certain failures', () => {
 
         const result = await analyse({ languageId: 'html', text });
 
-        assert.deepStrictEqual(contrastFindings(result, text), [['allyproof/non-text-contrast', '<input style="border:1px solid #ddd">']]);
-        const finding = result.findings.find(f => f.ruleId === 'allyproof/non-text-contrast')!;
+        assert.deepStrictEqual(contrastFindings(result, text), [['allyward/non-text-contrast', '<input style="border:1px solid #ddd">']]);
+        const finding = result.findings.find(f => f.ruleId === 'allyward/non-text-contrast')!;
         assert.deepStrictEqual(finding.criteria, ['1.4.11']);
         assert.match(finding.message, /below the required 3:1/);
     });
@@ -59,7 +59,7 @@ describe('static contrast: certain failures', () => {
 
         const result = await analyse({ languageId: 'javascriptreact', text });
 
-        assert.deepStrictEqual(contrastFindings(result, text), [['allyproof/text-contrast', '<p className="text-gray-300 bg-white">']]);
+        assert.deepStrictEqual(contrastFindings(result, text), [['allyward/text-contrast', '<p className="text-gray-300 bg-white">']]);
     });
 
     it('reads a JSX style object of literals', async () => {
@@ -67,7 +67,7 @@ describe('static contrast: certain failures', () => {
 
         const result = await analyse({ languageId: 'typescriptreact', text });
 
-        assert.deepStrictEqual(contrastFindings(result, text), [['allyproof/text-contrast', '<p style={{ color: \'#999\', backgroundColor: \'white\' }}>']]);
+        assert.deepStrictEqual(contrastFindings(result, text), [['allyward/text-contrast', '<p style={{ color: \'#999\', backgroundColor: \'white\' }}>']]);
     });
 
     it('reads Tailwind arbitrary values in Vue', async () => {
@@ -75,7 +75,7 @@ describe('static contrast: certain failures', () => {
 
         const result = await analyse({ languageId: 'vue', text });
 
-        assert.deepStrictEqual(contrastFindings(result, text), [['allyproof/text-contrast', '<p class="text-[#aaa] bg-[#fff]">']]);
+        assert.deepStrictEqual(contrastFindings(result, text), [['allyward/text-contrast', '<p class="text-[#aaa] bg-[#fff]">']]);
     });
 
     it('reads inline styles in Svelte, Astro and Angular', async () => {
@@ -87,8 +87,8 @@ describe('static contrast: certain failures', () => {
             // Some engines locate only the start of the tag
             const findings = contrastFindings(result, text);
             assert.strictEqual(findings.length, 1, languageId);
-            assert.ok(findings[0][0] === 'allyproof/text-contrast' && '<p style="color: #999">'.startsWith(findings[0][1]), languageId);
-            assert.strictEqual(text.indexOf('<p'), result.findings.find(f => f.ruleId === 'allyproof/text-contrast')!.range.start, languageId);
+            assert.ok(findings[0][0] === 'allyward/text-contrast' && '<p style="color: #999">'.startsWith(findings[0][1]), languageId);
+            assert.strictEqual(text.indexOf('<p'), result.findings.find(f => f.ruleId === 'allyward/text-contrast')!.range.start, languageId);
         }
     });
 });
@@ -206,7 +206,7 @@ describe('static contrast: classes and style blocks that cannot set colors', () 
         it(`still reports the contrast for ${name}`, async () => {
             const result = await analyse({ languageId, text });
 
-            assert.deepStrictEqual(contrastFindings(result, text).map(([rule]) => rule), ['allyproof/text-contrast']);
+            assert.deepStrictEqual(contrastFindings(result, text).map(([rule]) => rule), ['allyward/text-contrast']);
         });
     }
 });

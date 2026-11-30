@@ -761,7 +761,7 @@ describe('analyse (Angular)', () => {
         const text = [
             '@Component({',
             '    template: `',
-            '        <!-- allyproof-ignore @angular-eslint/template/alt-text -->',
+            '        <!-- allyward-ignore @angular-eslint/template/alt-text -->',
             '        <img src="spacer.png">',
             '        <img src="chart.png">',
             '    `',

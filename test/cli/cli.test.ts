@@ -6,8 +6,8 @@ import * as path from 'path';
 import Ajv from 'ajv';
 import type { CheckOutput } from '../../src/cli/output';
 
-// The packaged command line as a user or CI runs it: ALLYPROOF_CLI names the bundle, dist/cli.mjs by default
-const CLI = path.resolve(process.env.ALLYPROOF_CLI ?? path.join(__dirname, '..', '..', 'dist', 'cli.mjs'));
+// The packaged command line as a user or CI runs it: ALLYWARD_CLI names the bundle, dist/cli.mjs by default
+const CLI = path.resolve(process.env.ALLYWARD_CLI ?? path.join(__dirname, '..', '..', 'dist', 'cli.mjs'));
 const SCHEMA = path.join(__dirname, '..', '..', 'schema', 'check-result.v1.json');
 
 // vuejs-accessibility/alt-text is a Proven rule in Vue, no-distracting-elements is Unproven.
@@ -16,7 +16,7 @@ const UNPROVEN_ONLY = '<template>\n  <marquee>Text</marquee>\n</template>\n';
 const CLEAN = '<template>\n  <img :src="chart" alt="Sales by month">\n</template>\n';
 
 function repository(files: Record<string, string>): string {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allyproof-cli-'));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-cli-'));
     const git = (...args: string[]) => execFileSync('git', ['-C', dir, ...args], { stdio: 'ignore' });
     git('init', '-q');
     git('config', 'user.email', 'test@example.com');
@@ -42,7 +42,7 @@ function run(cwd: string, args: string[], input?: string) {
 const json = (stdout: string) => JSON.parse(stdout) as CheckOutput;
 const blockingRules = (output: CheckOutput) => output.files.flatMap(f => f.findings.filter(x => !x.baselined).map(x => `${f.file}:${x.range.start.line} ${x.ruleId}`));
 
-describe('allyproof check', function () {
+describe('allyward check', function () {
     this.timeout(120_000);
 
     it('prints its version', () => {
@@ -62,10 +62,10 @@ describe('allyproof check', function () {
 
         assert.strictEqual(result.code, 1, result.stderr);
         assert.deepStrictEqual(blockingRules(json(result.stdout)).sort(), [
-            'Visible.astro:1 allyproof/button-name',
+            'Visible.astro:1 allyward/button-name',
             'Visible.astro:1 astro/jsx-a11y/alt-text',
             'Visible.astro:1 astro/jsx-a11y/anchor-has-content',
-            'Visible.jsx:1 allyproof/button-name',
+            'Visible.jsx:1 allyward/button-name',
             'Visible.vue:1 vuejs-accessibility/iframe-has-title'
         ]);
     });
@@ -78,7 +78,7 @@ describe('allyproof check', function () {
         const result = run(dir, ['check', '--format', 'json']);
 
         assert.strictEqual(result.code, 1, result.stderr);
-        assert.deepStrictEqual(blockingRules(json(result.stdout)), ['Separate.jsx:1 allyproof/button-name']);
+        assert.deepStrictEqual(blockingRules(json(result.stdout)), ['Separate.jsx:1 allyward/button-name']);
     });
 
     it('fails on a Finding with its file, line, rule, criterion and documentation link, and passes clean code', () => {
@@ -138,15 +138,15 @@ describe('allyproof check', function () {
     });
 
     it('honours ignore comments and the rule settings of .vscode/settings.json, comments and all', () => {
-        const ignored = run(repository({ 'src/Chart.vue': '<template>\n  <!-- allyproof-ignore vuejs-accessibility/alt-text -->\n  <img :src="chart">\n</template>\n' }), ['check']);
-        const settings = '{\n  // the team accepts these for now\n  "allyproof.rules": { "vuejs-accessibility/alt-text": "off", },\n}\n';
+        const ignored = run(repository({ 'src/Chart.vue': '<template>\n  <!-- allyward-ignore vuejs-accessibility/alt-text -->\n  <img :src="chart">\n</template>\n' }), ['check']);
+        const settings = '{\n  // the team accepts these for now\n  "allyward.rules": { "vuejs-accessibility/alt-text": "off", },\n}\n';
         const off = run(repository({ 'src/Chart.vue': FAILING, '.vscode/settings.json': settings }), ['check']);
-        const bad = run(repository({ 'src/Chart.vue': FAILING, '.vscode/settings.json': '{ "allyproof.rules": { "x": "loud" } }' }), ['check']);
+        const bad = run(repository({ 'src/Chart.vue': FAILING, '.vscode/settings.json': '{ "allyward.rules": { "x": "loud" } }' }), ['check']);
 
         assert.strictEqual(ignored.code, 0, ignored.stdout);
         assert.strictEqual(off.code, 0, off.stdout + off.stderr);
         assert.strictEqual(bad.code, 2);
-        assert.match(bad.stderr, /allyproof\.rules/);
+        assert.match(bad.stderr, /allyward\.rules/);
     });
 
     it('blocks only from the --fail-on severity up', () => {
@@ -187,7 +187,7 @@ describe('allyproof check', function () {
     });
 });
 
-describe('allyproof rules and explain', function () {
+describe('allyward rules and explain', function () {
     this.timeout(60_000);
 
     it('lists every rule with its criteria, Layer and proof status, and explains each', () => {

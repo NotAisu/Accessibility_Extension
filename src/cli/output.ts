@@ -132,7 +132,7 @@ export function helpBanner(version: string, options: FormatOptions = {}): string
     const c = Boolean(options.color);
     const paint = (code: string, value: string) => (c ? `${code}${value}${ANSI.reset}` : value);
     const lines = [
-        `  ${paint(ANSI.dim, '╭─────────╮')}  ${paint(ANSI.bold + ANSI.cyan, 'allyproof')} ${paint(ANSI.dim, `v${version}`)}`,
+        `  ${paint(ANSI.dim, '╭─────────╮')}  ${paint(ANSI.bold + ANSI.cyan, 'allyward')} ${paint(ANSI.dim, `v${version}`)}`,
         `  ${paint(ANSI.dim, '│')} ${paint(ANSI.green, '▓▓▓▓▓▓▓')} ${paint(ANSI.dim, '│')}  Local WCAG 2.2 AA accessibility checker`,
         `  ${paint(ANSI.dim, '│')} ${paint(ANSI.green, '▓  ✔  ▓')} ${paint(ANSI.dim, '│')}  ${paint(ANSI.dim, 'HTML · React · Vue · Svelte · Angular · Astro')}`,
         `  ${paint(ANSI.dim, '╰─────────╯')}  ${paint(ANSI.dim, 'Offline · Zero telemetry · Zero workspace code execution')}`,
@@ -145,7 +145,7 @@ export function text(output: CheckOutput, options: FormatOptions = {}): string {
     const c = Boolean(options.color);
     const paint = (code: string, value: string) => (c ? `${code}${value}${ANSI.reset}` : value);
     const lines: string[] = [];
-    if (c) lines.push(paint(ANSI.dim, '╭─ ') + paint(ANSI.bold + ANSI.cyan, 'allyproof') + paint(ANSI.dim, ' ───────────────────────────────────────'));
+    if (c) lines.push(paint(ANSI.dim, '╭─ ') + paint(ANSI.bold + ANSI.cyan, 'allyward') + paint(ANSI.dim, ' ───────────────────────────────────────'));
     for (const file of output.files) {
         if (file.status === 'failed') {
             lines.push(paint(ANSI.bold + ANSI.underline, file.file), `  ${paint(ANSI.red, 'could not be checked:')} ${file.error}`, '');
@@ -203,7 +203,7 @@ export function sarif(output: CheckOutput, version: string): unknown {
                 level: SARIF_LEVEL[f.severity],
                 message: { text: `${f.message} (WCAG ${f.criteria.join(', ')})` },
                 locations: at(file.file, f.range),
-                ...f.baselined ? { suppressions: [{ kind: 'external', justification: 'In the Allyproof baseline' }] } : {}
+                ...f.baselined ? { suppressions: [{ kind: 'external', justification: 'In the Allyward baseline' }] } : {}
             };
         }),
         ...file.needsReview.flatMap(e => e.range ? [{
@@ -213,7 +213,7 @@ export function sarif(output: CheckOutput, version: string): unknown {
             locations: at(file.file, e.range)
         }] : []),
         ...file.status === 'failed' ? [{
-            ruleId: 'allyproof/not-checked',
+            ruleId: 'allyward/not-checked',
             level: 'error',
             message: { text: `Could not be checked: ${file.error}` },
             locations: [{ physicalLocation: { artifactLocation: { uri: file.file } } }]
@@ -224,7 +224,7 @@ export function sarif(output: CheckOutput, version: string): unknown {
         $schema: 'https://json.schemastore.org/sarif-2.1.0.json',
         version: '2.1.0',
         runs: [{
-            tool: { driver: { name: 'Allyproof', version, informationUri: 'https://github.com/NotAisu/Accessibility_Extension', rules: [...rules.values()] } },
+            tool: { driver: { name: 'Allyward', version, informationUri: 'https://github.com/NotAisu/allyward', rules: [...rules.values()] } },
             results
         }]
     };

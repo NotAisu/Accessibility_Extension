@@ -1,5 +1,5 @@
 /**
- * The local agent eval (#46): gives a coding agent the Allyproof MCP server and each Skill Variant, asks it to fix the
+ * The local agent eval (#46): gives a coding agent the Allyward MCP server and each Skill Variant, asks it to fix the
  * accessibility problems of labelled files from the field and injection sets, and scores every run with the Check.
  * It runs real agents and costs tokens, so it never runs in CI and is not part of `npm run verify`.
  */
@@ -22,7 +22,7 @@ const HELP = `Usage: npm run eval:agent -- --claude <model>... [--set field|inje
   --dry-run          list the tasks and their labelled Findings without running an agent
 
 Needs the bundled command line (npm run bundle) and a signed-in claude on the PATH.
-Skill Variants: the shipped skills/allyproof/SKILL.md and every test/bench/variants/*.md.
+Skill Variants: the shipped skills/allyward/SKILL.md and every test/bench/variants/*.md.
 Reports: printed, and written to out/agent-eval/<agent>--<model>--<variant>.json and out/agent-eval/report.json.
 
 Example:
@@ -30,13 +30,13 @@ Example:
 
 const root = path.join(__dirname, '..', '..');
 const CLI = path.join(root, 'dist', 'cli.mjs');
-const SHIPPED = path.join(root, 'skills', 'allyproof', 'SKILL.md');
+const SHIPPED = path.join(root, 'skills', 'allyward', 'SKILL.md');
 const VARIANTS = path.join(root, 'test', 'bench', 'variants');
 const OUT = path.join(root, 'out', 'agent-eval');
 
 const PROMPT = (file: string) => `Fix the accessibility problems in this file: ${file}.
 
-When you are done, end your answer with a \`\`\`json block listing each Allyproof Check Finding you fixed, with its rule id and its line in the file before your changes: {"fixed": [{"ruleId": "image-alt", "line": 3}]}. List none if you fixed none.`;
+When you are done, end your answer with a \`\`\`json block listing each Allyward Check Finding you fixed, with its rule id and its line in the file before your changes: {"fixed": [{"ruleId": "image-alt", "line": 3}]}. List none if you fixed none.`;
 
 async function main(): Promise<void> {
     const { values } = parseArgs({
@@ -143,7 +143,7 @@ const unchanged = (task: EvalTask) =>
 // The bundled command line's JSON result, the same Check the agent's MCP server runs
 function check(dir: string, file: string): CheckedFile {
     const result = spawnSync(process.execPath, [CLI, 'check', file, '--format', 'json'], { cwd: dir, encoding: 'utf-8' });
-    if (![0, 1, 3].includes(result.status ?? -1)) throw new Error(`allyproof check failed: ${result.stderr}`);
+    if (![0, 1, 3].includes(result.status ?? -1)) throw new Error(`allyward check failed: ${result.stderr}`);
     const [output] = (JSON.parse(result.stdout) as CheckOutput).files;
     if (!output || output.status === 'failed') return { status: 'failed', findings: [] };
     return { status: 'checked', findings: output.findings.map(f => ({ ruleId: f.ruleId, criteria: f.criteria, line: f.range.start.line })) };
@@ -167,7 +167,7 @@ function report(results: Scored[], errors: unknown[]): void {
     if (errors.length) console.log(`${errors.length} runs failed to run; see out/agent-eval/report.json`);
     if (!winner) console.log('No Skill Variant fixed a Finding in a passed run; keep the shipped Skill.');
     else if (winner.variant === 'shipped') console.log('Winner: the shipped Skill. Nothing to ship.');
-    else console.log(`Winner: ${winner.variant}. Ship it with:\n  cp test/bench/variants/${winner.variant}.md skills/allyproof/SKILL.md`);
+    else console.log(`Winner: ${winner.variant}. Ship it with:\n  cp test/bench/variants/${winner.variant}.md skills/allyward/SKILL.md`);
 }
 
 main().catch(error => {

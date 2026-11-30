@@ -1,5 +1,5 @@
 /**
- * The agent eval's Claude Code adapter: runs `claude -p` in a task's folder with the Allyproof MCP server and a Skill
+ * The agent eval's Claude Code adapter: runs `claude -p` in a task's folder with the Allyward MCP server and a Skill
  * Variant as the project's Skill, and reads its answer, claims and cost from the stream-json transcript.
  */
 import { spawn } from 'child_process';
@@ -14,7 +14,7 @@ export interface AgentTask {
     prompt: string;
     /** The text of the Skill Variant. */
     skill: string;
-    /** Starts `allyproof mcp` in the task's folder. */
+    /** Starts `allyward mcp` in the task's folder. */
     mcp: { command: string; args: string[] };
     deadlineMs: number;
 }
@@ -33,20 +33,20 @@ export interface AgentPort {
     run(task: AgentTask): Promise<AgentOutcome>;
 }
 
-/** The tools the agent may use: read and edit the file, the Skill and every tool of the Allyproof MCP server. No shell and no web. */
-const ALLOWED_TOOLS = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Skill', 'mcp__allyproof'];
+/** The tools the agent may use: read and edit the file, the Skill and every tool of the Allyward MCP server. No shell and no web. */
+const ALLOWED_TOOLS = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Skill', 'mcp__allyward'];
 
 export function claudeCode(model: string): AgentPort {
     return {
         agent: 'claude-code',
         model,
         async run(task) {
-            const skillDir = path.join(task.dir, '.claude', 'skills', 'allyproof');
+            const skillDir = path.join(task.dir, '.claude', 'skills', 'allyward');
             fs.mkdirSync(skillDir, { recursive: true });
             fs.writeFileSync(path.join(skillDir, 'SKILL.md'), task.skill);
             // Outside the task folder, so the agent sees only its file and the Skill
             const mcpConfig = `${task.dir}.mcp.json`;
-            fs.writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { allyproof: { type: 'stdio', ...task.mcp } } }));
+            fs.writeFileSync(mcpConfig, JSON.stringify({ mcpServers: { allyward: { type: 'stdio', ...task.mcp } } }));
             try {
                 const transcript = await run('claude', [
                     '-p', task.prompt,

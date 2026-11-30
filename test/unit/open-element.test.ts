@@ -19,7 +19,7 @@ describe('Open element', () => {
         assert.ok(OPEN_ELEMENT_RULES.has('vuejs-accessibility/alt-text'));
         assert.ok(OPEN_ELEMENT_RULES.has('vuejs-accessibility/click-events-have-key-events'));
         assert.ok(OPEN_ELEMENT_RULES.has('vuejs-accessibility/iframe-has-title'));
-        assert.ok(OPEN_ELEMENT_RULES.has('allyproof/button-name'));
+        assert.ok(OPEN_ELEMENT_RULES.has('allyward/button-name'));
         assert.ok(!OPEN_ELEMENT_RULES.has('jsx-a11y-x/aria-role'));
         assert.ok(!OPEN_ELEMENT_RULES.has('jsx-a11y-x/no-distracting-elements'));
         assert.ok(!OPEN_ELEMENT_RULES.has('svelte/a11y_unknown_role'));
@@ -71,7 +71,7 @@ describe('Open element', () => {
                 languageId === 'javascriptreact'
                     ? [
                         ['jsx-a11y-x/alt-text', '<img src="a.png" />'],
-                        ['allyproof/button-name', '<button />']
+                        ['allyward/button-name', '<button />']
                     ]
                     : [
                         ['jsx-a11y-x/alt-text', '<img src="a.png" />']
@@ -84,7 +84,7 @@ describe('Open element', () => {
                     ['jsx-a11y-x/alt-text', '<img src="a.png" />'],
                     ['jsx-a11y-x/click-events-have-key-events', '<div onClick={open}>'],
                     ['jsx-a11y-x/no-static-element-interactions', '<div onClick={open}>'],
-                    ['allyproof/button-name', '<button />']
+                    ['allyward/button-name', '<button />']
                 ]
             );
         });
@@ -148,7 +148,7 @@ describe('Open element', () => {
             plainResult.findings.map(f => [f.ruleId, slice(withoutSpread, f.range)]),
             [
                 ['astro/jsx-a11y/alt-text', '<img src="a.png" />'],
-                ['allyproof/button-name', '<button />']
+                ['allyward/button-name', '<button />']
             ]
         );
     });

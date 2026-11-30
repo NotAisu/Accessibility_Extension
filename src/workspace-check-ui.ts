@@ -52,10 +52,10 @@ export class WorkspaceCheckCommand {
             void vscode.window.showInformationMessage('Open a folder to check its files.');
             return;
         }
-        void vscode.commands.executeCommand('allyproof.findings.focus');
+        void vscode.commands.executeCommand('allyward.findings.focus');
         const summary = await vscode.window.withProgress({
             location: vscode.ProgressLocation.Notification,
-            title: 'Allyproof: Checking workspace',
+            title: 'Allyward: Checking workspace',
             cancellable: true
         }, async (progress, token) => {
             progress.report({ message: 'Finding files…' });

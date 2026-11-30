@@ -7,9 +7,9 @@ import { diagnosticMessage } from './learn-hover';
 import { fixTarget, FixTarget, locate, proposeFix } from './review/ai-fix';
 import { ModelError, ModelPort } from './review/ai-review';
 
-const SCHEME = 'allyproof-fix';
+const SCHEME = 'allyward-fix';
 
-/** What the AI fix code action hands to `allyproof.fixWithAI`. */
+/** What the AI fix code action hands to `allyward.fixWithAI`. */
 export interface FixWithAIArgument {
     uri: string;
     finding: Pick<Finding, 'criteria' | 'message' | 'explanation'>;
@@ -62,7 +62,7 @@ export class AIFixes implements vscode.CodeActionProvider, vscode.Disposable {
             action.isPreferred = false;
             const { criteria, message, explanation } = found.finding;
             const argument: FixWithAIArgument = { uri: document.uri.toString(), finding: { criteria, message, explanation }, target: found.target };
-            action.command = { title: action.title, command: 'allyproof.fixWithAI', arguments: [argument] };
+            action.command = { title: action.title, command: 'allyward.fixWithAI', arguments: [argument] };
             return [action];
         });
     }
@@ -76,7 +76,7 @@ export class AIFixes implements vscode.CodeActionProvider, vscode.Disposable {
         let outcome: Awaited<ReturnType<typeof proposeFix>> | undefined;
         try {
             outcome = await vscode.window.withProgress(
-                { location: vscode.ProgressLocation.Notification, title: 'Allyproof: preparing an AI fix…', cancellable: true },
+                { location: vscode.ProgressLocation.Notification, title: 'Allyward: preparing an AI fix…', cancellable: true },
                 async (_progress, token) => {
                     const controller = new AbortController();
                     token.onCancellationRequested(() => controller.abort());
@@ -97,13 +97,13 @@ export class AIFixes implements vscode.CodeActionProvider, vscode.Disposable {
             if (error instanceof ModelError && error.code === 'Cancelled') return;
             const text = logText(error instanceof Error ? error.message : String(error));
             this.ports.log.error(`AI fix failed: ${error instanceof ModelError ? `${error.code}: ${text}` : text}`);
-            void vscode.window.showWarningMessage(`Allyproof could not prepare an AI fix: ${text}`);
+            void vscode.window.showWarningMessage(`Allyward could not prepare an AI fix: ${text}`);
             return;
         }
         if (!outcome) return;
         if (outcome.status === 'refused') return refused('the code changed since the Finding was reported');
         if (outcome.status !== 'proposed') {
-            void vscode.window.showWarningMessage(`Allyproof discarded the AI fix. ${outcome.reason}`);
+            void vscode.window.showWarningMessage(`Allyward discarded the AI fix. ${outcome.reason}`);
             return;
         }
         if (document.isClosed || document.version !== version) return refused('the file changed while the fix was prepared');
@@ -169,7 +169,7 @@ function lineOf(text: string, offset: number): number {
 }
 
 function refused(why: string): void {
-    void vscode.window.showWarningMessage(`Allyproof refused the AI fix: ${why}. Check the file or run AI Review again, then retry.`);
+    void vscode.window.showWarningMessage(`Allyward refused the AI fix: ${why}. Check the file or run AI Review again, then retry.`);
 }
 
 async function closeDiff(proposed: vscode.Uri): Promise<void> {

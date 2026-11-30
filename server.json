@@ -1,19 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.NotAisu/allyproof",
-  "title": "Allyproof",
+  "name": "io.github.NotAisu/allyward",
+  "title": "Allyward",
   "description": "WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular and Astro code.",
   "version": "0.4.0",
   "repository": {
-    "url": "https://github.com/NotAisu/Accessibility_Extension",
+    "url": "https://github.com/NotAisu/allyward",
     "source": "github"
   },
-  "websiteUrl": "https://github.com/NotAisu/Accessibility_Extension#readme",
+  "websiteUrl": "https://github.com/NotAisu/allyward#readme",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "allyproof",
+      "identifier": "allyward",
       "version": "0.4.0",
       "transport": {
         "type": "stdio"

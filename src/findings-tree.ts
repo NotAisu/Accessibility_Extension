@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import type { AnalysisResult, Finding, Severity } from './core/analysis';
 import { CheckStatus, FileFindings, Filter, findingsBadge, findingsTree, LocatedFinding, statusSummary, TreeNode } from './findings-view';
 
-const VIEW_ID = 'allyproof.findings';
+const VIEW_ID = 'allyward.findings';
 
 const ALL_FILTERS: { filter: Filter; label: string }[] = [
     { filter: 'check', label: 'Check' },
@@ -42,7 +42,7 @@ export class FindingsTree implements vscode.TreeDataProvider<TreeNode>, vscode.D
     constructor(aiAvailable: boolean) {
         this.offered = ALL_FILTERS.filter(({ filter }) => aiAvailable || filter !== 'ai-review');
         this.filters = new Set(this.offered.map(({ filter }) => filter));
-        this.status.name = 'Allyproof Findings';
+        this.status.name = 'Allyward Findings';
     }
 
     /** `document`: an open document, or the text of a file that is not open, by its positions. */
@@ -154,7 +154,7 @@ export class FindingsTree implements vscode.TreeDataProvider<TreeNode>, vscode.D
             case 'paused':
                 item.iconPath = new vscode.ThemeIcon('debug-pause', new vscode.ThemeColor('list.warningForeground'));
                 item.tooltip = `${node.reason}. Click to show the log.`;
-                item.command = { title: 'Show Log', command: 'allyproof.showLog' };
+                item.command = { title: 'Show Log', command: 'allyward.showLog' };
                 break;
         }
         return item;
@@ -202,7 +202,7 @@ export class FindingsTree implements vscode.TreeDataProvider<TreeNode>, vscode.D
         this.status.text = summary.text;
         this.status.tooltip = summary.tooltip;
         this.status.accessibilityInformation = { label: summary.accessibilityLabel };
-        this.status.command = summary.showsLog ? 'allyproof.showLog' : `${VIEW_ID}.focus`;
+        this.status.command = summary.showsLog ? 'allyward.showLog' : `${VIEW_ID}.focus`;
         this.status.show();
     }
 }
