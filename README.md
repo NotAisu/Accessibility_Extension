@@ -8,7 +8,7 @@
 
 **Find accessibility barriers in your frontend code while you write it: in VS Code, in your commit hook and CI, and in your AI coding agent.**
 
-![VS Code with an HTML file open: the hover on an icon-only button names the barrier (WCAG 4.1.2), explains why it matters and how to fix it, with a bad and a good example; the Problems panel lists four Findings with their WCAG criteria.](https://raw.githubusercontent.com/NotAisu/allyward/main/media/screenshot-editor.png)
+![VS Code with an HTML file open: the hover on an icon-only button names the barrier (WCAG 4.1.2), explains why it matters and how to fix it, with a bad and a good example; the Problems panel lists four Findings with their WCAG criteria.](media/screenshot-editor.png)
 
 Allyward checks HTML, React (JSX/TSX), Vue, Svelte, Angular and Astro source code against WCAG 2.2 Level A and AA. It reports a barrier only when the rule behind it has proven itself on real, labelled code. What source code alone cannot decide is listed as Needs Review, never guessed.
 
@@ -41,7 +41,7 @@ Formerly Allyproof; the [CHANGELOG](CHANGELOG.md) lists the old and new names of
 
 Run **Allyward: Check Workspace** to check the whole project, or **Allyward: Export Check Report** for a Markdown report.
 
-![The Allyward Findings view groups a React component's results by WCAG criterion: one Finding for an image without alt text, and Needs Review items for contrast and target size that only the rendered page can decide.](https://raw.githubusercontent.com/NotAisu/allyward/main/media/screenshot-findings.png)
+![The Allyward Findings view groups a React component's results by WCAG criterion: one Finding for an image without alt text, and Needs Review items for contrast and target size that only the rendered page can decide.](media/screenshot-findings.png)
 
 ### On the command line and in CI
 
