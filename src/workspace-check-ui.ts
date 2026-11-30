@@ -2,7 +2,8 @@ import * as vscode from 'vscode';
 import type { CheckDiagnostics } from './check-diagnostics';
 import type { FindingsTree } from './findings-tree';
 import { markdownReport } from './core/report';
-import { checkForReport, Gitignore, ignoredFiles, positionsOf, WORKSPACE_GLOB, WorkspaceCheck, WorkspaceFile, WorkspaceCheckSummary } from './workspace-check';
+import { WORKSPACE_GLOB } from './core/languages';
+import { checkForReport, Gitignore, ignoredFiles, positionsOf, WorkspaceCheck, WorkspaceFile, WorkspaceCheckSummary } from './workspace-check';
 
 /**
  * The "Check Workspace" command (#34): checks every supported file that `files.exclude` and `.gitignore` leave, in
@@ -38,7 +39,7 @@ export class WorkspaceCheckCommand {
     }
 
     /**
-     * "Export Report" (#40): checks every supported file of the workspace, open files as they are in their editor,
+     * "Export Check Report" (#40): checks every supported file of the workspace, open files as they are in their editor,
      * and opens the Markdown report as a new untitled document.
      */
     async exportReport(version: string): Promise<void> {

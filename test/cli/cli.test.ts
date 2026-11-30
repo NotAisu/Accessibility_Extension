@@ -189,6 +189,26 @@ describe('allyward check', function () {
         assert.deepStrictEqual(blockingRules(json(result.stdout)), []);
     });
 
+    it('reads a baseline at the old default path .allyproof-baseline.json and writes a new one at .allyward-baseline.json', () => {
+        const dir = repository({ 'Save.jsx': 'export const Main = () => <button id="save" />;' });
+        assert.strictEqual(run(dir, ['baseline']).code, 0);
+        fs.renameSync(path.join(dir, '.allyward-baseline.json'), path.join(dir, '.allyproof-baseline.json'));
+
+        const result = run(dir, ['check', '--format', 'json']);
+        assert.strictEqual(result.code, 0, result.stdout + result.stderr);
+        assert.strictEqual(json(result.stdout).summary.baselined, 1);
+
+        assert.strictEqual(run(dir, ['baseline']).code, 0);
+        assert.ok(fs.existsSync(path.join(dir, '.allyward-baseline.json')));
+    });
+
+    it('keeps an allyproof/ rule setting of .vscode/settings.json applying after the rename to Allyward', () => {
+        const settings = '{ "allyward.rules": { "allyproof/button-name": "off" } }';
+        const result = run(repository({ 'Save.jsx': 'export const Main = () => <button id="save" />;', '.vscode/settings.json': settings }), ['check']);
+
+        assert.strictEqual(result.code, 0, result.stdout + result.stderr);
+    });
+
     it('writes a Markdown report with Findings, Needs Review and ignored Findings, exiting as the other formats do', () => {
         const dir = repository({
             'src/Chart.vue': FAILING,
@@ -198,7 +218,7 @@ describe('allyward check', function () {
         const result = spawnSync(process.execPath, [CLI, 'check', '--format', 'markdown'], { cwd: dir, encoding: 'utf-8', env: { ...process.env, SOURCE_DATE_EPOCH: '1796083200' } });
 
         assert.strictEqual(result.status, 1, result.stderr);
-        assert.ok(result.stdout.startsWith(`# Allyward report: ${path.basename(dir)}\n`), result.stdout);
+        assert.ok(result.stdout.startsWith(`# Allyward Check report: ${path.basename(dir)}\n`), result.stdout);
         assert.ok(result.stdout.includes('| Date | 2026-12-01 |'), result.stdout);
         assert.ok(result.stdout.includes('| Files checked | 3 |'), result.stdout);
         assert.ok(result.stdout.includes('| `src/Chart.vue:2` | warning | `vuejs-accessibility/alt-text` |'), result.stdout);

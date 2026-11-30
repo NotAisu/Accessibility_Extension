@@ -1,4 +1,5 @@
-import type { AnalysisResult, FixEdit, Severity, TextRange } from '../core/analysis';
+import type { CheckOutcome } from '../analysis-worker';
+import { isChecked, type AnalysisDocument, type AnalysisResult, type FixEdit, type Severity, type TextRange } from '../core/analysis';
 import { lineOffsets } from '../core/offsets';
 
 export const SCHEMA_VERSION = 1;
@@ -74,6 +75,22 @@ export interface CheckOutput {
     truncated?: boolean;
     /** How to narrow a truncated result down. */
     hint?: string;
+}
+
+/**
+ * One file through the Check, as the command line and the editor's Check report both run it: undefined for a file
+ * the Check does not analyse, a failed file when `check` gives no result. `baselined` says which Findings the
+ * baseline covers, none without it.
+ */
+export async function checkedFile(file: string, languageId: string, text: string, check: (document: AnalysisDocument) => Promise<CheckOutcome>, baselined?: (result: AnalysisResult) => boolean[]): Promise<FileOutput | undefined> {
+    const document = { languageId, text };
+    if (!isChecked(document)) return undefined;
+    const outcome = await check(document);
+    if (outcome.status !== 'done') {
+        const error = outcome.status === 'paused' ? outcome.reason : 'The Check was interrupted';
+        return { file, languageId, status: 'failed', error, findings: [], needsReview: [], ignored: 0 };
+    }
+    return fileOutput(file, languageId, text, outcome.result, baselined?.(outcome.result) ?? outcome.result.findings.map(() => false));
 }
 
 /** A checked file's results with editor positions; `baselined` says which Findings the baseline covers. */

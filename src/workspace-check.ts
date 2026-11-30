@@ -2,31 +2,11 @@ import { createHash } from 'crypto';
 import ignore, { Ignore } from 'ignore';
 import type { CheckOutcome } from './analysis-worker';
 import { AnalysisDocument, AnalysisOptions, checkLanguageId, isChecked } from './core/analysis';
+import { workspaceLanguageId } from './core/languages';
 import type { ReportFile } from './core/report';
-import { fileOutput } from './cli/output';
+import { checkedFile } from './cli/output';
 
 // The project-wide Check (#34) as plain logic; workspace-check-ui.ts finds the files and shows the results in VS Code
-
-// The VS Code language id of a file the Check analyses, by its extension, since files that are not open have none
-const LANGUAGE_OF_EXTENSION: Record<string, string> = {
-    html: 'html',
-    htm: 'html',
-    vue: 'vue',
-    svelte: 'svelte',
-    jsx: 'javascriptreact',
-    tsx: 'typescriptreact',
-    astro: 'astro',
-    ts: 'typescript'
-};
-
-/** The glob of every file the workspace Check may analyse. */
-export const WORKSPACE_GLOB = `**/*.{${Object.keys(LANGUAGE_OF_EXTENSION).join(',')}}`;
-
-/** The VS Code language id of the file at `path`, or undefined for a file the Check never analyses. */
-export function workspaceLanguageId(path: string): string | undefined {
-    const extension = /\.([^./]+)$/.exec(path)?.[1].toLowerCase();
-    return extension === undefined ? undefined : LANGUAGE_OF_EXTENSION[extension];
-}
 
 /** A `.gitignore` file: `dir` is the absolute path of the folder it is in, without a trailing slash. */
 export interface Gitignore {
@@ -202,16 +182,9 @@ export async function checkForReport(files: WorkspaceFile[], host: ReportCheckHo
             continue;
         }
         const languageId = workspaceLanguageId(file.path);
-        if (languageId === undefined || !isChecked({ languageId, text })) continue;
-        const document = { languageId: checkLanguageId(languageId, file.path), text };
-        const outcome = await host.check(file, document);
-        const name = host.relative(file);
-        if (outcome.status === 'done') {
-            report.push(fileOutput(name, document.languageId, text, outcome.result, outcome.result.findings.map(() => false)));
-        } else {
-            const error = outcome.status === 'paused' ? outcome.reason : 'The Check was interrupted by a newer one';
-            report.push({ file: name, languageId: document.languageId, status: 'failed', error, findings: [], needsReview: [], ignored: 0 });
-        }
+        if (languageId === undefined) continue;
+        const output = await checkedFile(host.relative(file), checkLanguageId(languageId, file.path), text, document => host.check(file, document));
+        if (output) report.push(output);
     }
     run.progress(files.length, files.length);
     return report;

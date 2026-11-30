@@ -1,7 +1,8 @@
 import * as assert from 'assert';
 import type { CheckOutcome } from '../../src/analysis-worker';
 import type { AnalysisDocument, AnalysisOptions } from '../../src/core/analysis';
-import { checkForReport, ignoredFiles, positionsOf, WorkspaceCheck, WorkspaceCheckRun, WorkspaceFile, workspaceLanguageId } from '../../src/workspace-check';
+import { workspaceLanguageId } from '../../src/core/languages';
+import { checkForReport, ignoredFiles, positionsOf, WorkspaceCheck, WorkspaceCheckRun, WorkspaceFile } from '../../src/workspace-check';
 
 const done = (text: string): CheckOutcome => ({ status: 'done', result: { findings: [], needsReview: [{ criterion: text, reason: '' }] }, durationMs: 1, firstLoad: false });
 

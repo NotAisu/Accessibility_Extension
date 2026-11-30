@@ -3,12 +3,12 @@ import * as path from 'path';
 import { parseArgs } from 'util';
 import { type Severity } from '../core/analysis';
 import { markdownReport } from '../core/report';
-import { workspaceLanguageId } from '../workspace-check';
+import { workspaceLanguageId } from '../core/languages';
 import { baselineOf, parseBaseline, type Baseline } from './baseline';
 import { checkAll, diskSource, elementAt, git, isRepository, posix, settingsOf, SEVERITY_RANK, treeFiles, type Source } from './check';
 import { serve } from './mcp';
 import { explanation, ruleList } from './rules';
-import { helpBanner, sarif, supportsColor, text } from './output';
+import { helpBanner, sarif, supportsColor, text, type CheckOutput } from './output';
 import { ConfigError } from './settings';
 import manifest from '../../package.json';
 
@@ -17,7 +17,17 @@ import manifest from '../../package.json';
 
 const EXIT = { clean: 0, blocking: 1, usage: 2, unchecked: 3 } as const;
 const DEFAULT_BASELINE = '.allyward-baseline.json';
+// Read when the default baseline is absent, never written (#155): a baseline committed before the rename to Allyward
+const OLD_DEFAULT_BASELINE = '.allyproof-baseline.json';
 const VERSION = manifest.version;
+
+// What `allyward check --format` writes for each format
+const FORMATS = new Map<string, (output: CheckOutput, root: string) => string>(Object.entries({
+    text: (output: CheckOutput) => text(output, { color: supportsColor() }),
+    json: (output: CheckOutput) => JSON.stringify(output, null, 2) + '\n',
+    sarif: (output: CheckOutput) => JSON.stringify(sarif(output, VERSION), null, 2) + '\n',
+    markdown: (output: CheckOutput, root: string) => markdownReport({ project: path.basename(root), date: reportDate(), version: VERSION, files: output.files })
+}));
 
 const USAGE = `Usage:
   allyward check [paths…] [--staged | --changed <base> | --stdin --stdin-filename <path>]
@@ -64,7 +74,8 @@ async function main(argv: string[]): Promise<number> {
     if (command === 'rules') return rules(values.format);
     if (command === 'mcp') return serve(repositoryRoot(), VERSION);
     if (command !== 'check' && command !== 'baseline') throw new UsageError(`Unknown command ${command}`);
-    if (!['text', 'json', 'sarif', 'markdown'].includes(values.format)) throw new UsageError(`--format is text, json, sarif or markdown, not ${values.format}`);
+    const format = FORMATS.get(values.format);
+    if (!format) throw new UsageError(`--format is ${[...FORMATS.keys()].join(', ')}, not ${values.format}`);
     if (!(values['fail-on'] in SEVERITY_RANK)) throw new UsageError(`--fail-on is error, warning or information, not ${values['fail-on']}`);
     if ([values.staged, values.changed !== undefined, values.stdin].filter(Boolean).length > 1) throw new UsageError('Use one of --staged, --changed and --stdin');
     if (values.stdin && !values['stdin-filename']) throw new UsageError('--stdin needs --stdin-filename <path>');
@@ -76,7 +87,7 @@ async function main(argv: string[]): Promise<number> {
             : values.changed !== undefined ? changedSources(root, values.changed)
                 : treeSources(root, args.length ? args : ['.']);
     const baselineFile = path.resolve(root, values.baseline ?? DEFAULT_BASELINE);
-    const baseline = command === 'check' && (values.baseline !== undefined || fs.existsSync(baselineFile)) ? readBaseline(baselineFile) : undefined;
+    const baseline = command === 'check' ? baselineToRead(root, values.baseline, baselineFile) : undefined;
 
     const output = await checkAll(sources, options, baseline, SEVERITY_RANK[values['fail-on'] as Severity]);
     if (command === 'baseline') {
@@ -85,10 +96,7 @@ async function main(argv: string[]): Promise<number> {
         process.stdout.write(`Wrote ${findings.length} Findings to ${path.relative(process.cwd(), baselineFile) || baselineFile}\n`);
         return output.summary.failedFiles ? EXIT.unchecked : EXIT.clean;
     }
-    process.stdout.write(values.format === 'json' ? JSON.stringify(output, null, 2) + '\n'
-        : values.format === 'sarif' ? JSON.stringify(sarif(output, VERSION), null, 2) + '\n'
-            : values.format === 'markdown' ? markdownReport({ project: path.basename(root), date: reportDate(), version: VERSION, files: output.files })
-                : text(output, { color: supportsColor() }));
+    process.stdout.write(format(output, root));
     return output.summary.failedFiles ? EXIT.unchecked : output.summary.blocking ? EXIT.blocking : EXIT.clean;
 }
 
@@ -104,6 +112,13 @@ function repositoryRoot(): string {
     } catch {
         return process.cwd();
     }
+}
+
+// The baseline a check compares against: the one named, else the default one, else one at the old default path
+function baselineToRead(root: string, named: string | undefined, file: string): Baseline | undefined {
+    if (named !== undefined || fs.existsSync(file)) return readBaseline(file);
+    const old = path.resolve(root, OLD_DEFAULT_BASELINE);
+    return fs.existsSync(old) ? readBaseline(old) : undefined;
 }
 
 function readBaseline(file: string): Baseline {
