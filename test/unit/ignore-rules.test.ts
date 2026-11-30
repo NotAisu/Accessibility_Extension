@@ -70,6 +70,34 @@ describe('ignore comments', () => {
 
         assert.deepStrictEqual(findings.map(f => f.ruleId), ['@html-eslint/no-positive-tabindex']);
     });
+
+    it('still honour the ignore comments written before the rename to Allyward', async () => {
+        const text = page([
+            '<!-- allyproof-ignore image-alt -->',
+            '<img src="decorative.png">',
+            '<img src="chart.png">'
+        ].join('\n'));
+
+        const { findings } = await analyse({ languageId: 'html', text });
+
+        assert.deepStrictEqual(findings.map(f => text.slice(f.range.start, f.range.end)), ['<img src="chart.png">']);
+    });
+
+    it('still match the allyproof/ rule ids written before the rename to Allyward', async () => {
+        const text = page([
+            '<!-- allyward-ignore allyproof/password-autocomplete -->',
+            '<label>Old <input type="password" autocomplete="off"></label>',
+            '<label>Password <input type="password" autocomplete="off"></label>'
+        ].join('\n'));
+
+        const { findings } = await analyse({ languageId: 'html', text });
+
+        assert.deepStrictEqual(
+            findings.filter(f => f.ruleId === 'allyward/password-autocomplete').map(f => text.slice(f.range.start, f.range.end)),
+            ['<input type="password" autocomplete="off">']
+        );
+        assert.ok(findings.find(f => f.ruleId === 'allyward/password-autocomplete')!.range.start > text.indexOf('Password'));
+    });
 });
 
 // The Check as the code actions use it: no Findings when the document does not parse

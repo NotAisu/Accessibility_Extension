@@ -176,6 +176,19 @@ describe('allyward check', function () {
         assert.deepStrictEqual(blockingRules(json(run(dir, ['check', '--format', 'json']).stdout)), ['src/Chart.vue:3 vuejs-accessibility/alt-text']);
     });
 
+    it('still matches the allyproof/ rule ids of a baseline written before the rename to Allyward', () => {
+        const dir = repository({ 'Save.jsx': 'export const Main = () => <button id="save" />;' });
+        assert.strictEqual(run(dir, ['baseline', '--baseline', 'old-baseline.json']).code, 0);
+        const baseline = fs.readFileSync(path.join(dir, 'old-baseline.json'), 'utf-8');
+        assert.match(baseline, /"allyward\/button-name"/);
+        write(dir, { 'old-baseline.json': baseline.replace(/"allyward\//g, '"allyproof/') });
+
+        const result = run(dir, ['check', '--format', 'json', '--baseline', 'old-baseline.json']);
+
+        assert.strictEqual(result.code, 0, result.stdout + result.stderr);
+        assert.deepStrictEqual(blockingRules(json(result.stdout)), []);
+    });
+
     it('writes SARIF 2.1.0 with Findings as results and Needs Review as notes', () => {
         const dir = repository({ 'src/Chart.vue': FAILING, 'src/Map.vue': UNPROVEN_ONLY });
         const sarif = JSON.parse(run(dir, ['check', '--format', 'sarif']).stdout) as { version: string; runs: { results: { ruleId: string; level: string; suppressions?: unknown[] }[] }[] };

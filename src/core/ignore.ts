@@ -1,10 +1,14 @@
 import type { AnalysisDocument, Finding } from './analysis';
 import { lineOffsets } from './offsets';
 
-// Markup comments in HTML, Vue and Svelte; block comments in JSX, usually as an expression `{/* … */}`
-const MARKUP_COMMENT = /<!--\s*allyward-ignore\b([\s\S]*?)-->/g;
-const JSX_COMMENT = /\/\*\s*allyward-ignore\b([\s\S]*?)\*\//g;
+// Markup comments in HTML, Vue and Svelte; block comments in JSX, usually as an expression `{/* … */}`. `allyproof-ignore`,
+// from before the rename, is still read
+const MARKUP_COMMENT = /<!--\s*ally(?:ward|proof)-ignore\b([\s\S]*?)-->/g;
+const JSX_COMMENT = /\/\*\s*ally(?:ward|proof)-ignore\b([\s\S]*?)\*\//g;
 const JSX_LANGUAGES = ['javascriptreact', 'typescriptreact'];
+
+/** The rule id as it is named now: `allyproof/<rule>`, from before the rename to Allyward, is `allyward/<rule>`. */
+export const currentRuleId = (ruleId: string) => ruleId.replace(/^allyproof\//, 'allyward/');
 
 /** Drops the Findings an ignore comment on the line above names; stacked ignore comments all apply to the line below them. */
 export function withoutIgnored(document: AnalysisDocument, findings: Finding[]): Finding[] {
@@ -13,7 +17,7 @@ export function withoutIgnored(document: AnalysisDocument, findings: Finding[]):
     const comments = [...document.text.matchAll(JSX_LANGUAGES.includes(document.languageId) ? JSX_COMMENT : MARKUP_COMMENT)].map(match => ({
         startLine: lineOf(match.index),
         target: lineOf(match.index + match[0].length) + 1,
-        rules: match[1].split(/[\s,]+/).filter(Boolean)
+        rules: match[1].split(/[\s,]+/).filter(Boolean).map(currentRuleId)
     }));
     // From the last comment up, so a comment above another one inherits its already resolved target
     for (const comment of [...comments].reverse()) {
