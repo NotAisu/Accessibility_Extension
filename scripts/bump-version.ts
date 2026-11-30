@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..');
 const pinned = ['.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', '.mcp.json', 'server.json', 'README.md', 'site/index.html', 'site/llms.txt'];
 
 const cursorConfig = (version: string): string =>
-    Buffer.from(JSON.stringify({ command: 'npx', args: ['-y', `allyproof@${version}`, 'mcp'] })).toString('base64');
+    Buffer.from(JSON.stringify({ command: 'npx', args: ['-y', `allyward@${version}`, 'mcp'] })).toString('base64');
 
 const next = process.argv[2];
 if (!next || !/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(next)) {

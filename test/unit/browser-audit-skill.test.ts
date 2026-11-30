@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 const root = path.join(__dirname, '..', '..');
-const skillPath = path.join(root, 'skills', 'allyproof-browser-audit', 'SKILL.md');
+const skillPath = path.join(root, 'skills', 'allyward-browser-audit', 'SKILL.md');
 const readmePath = path.join(root, 'README.md');
 
 function readSkill(): string {
@@ -17,7 +17,7 @@ describe('Rendered browser audit Skill (#87)', () => {
         assert.ok(frontmatter.length > 0, 'SKILL.md must start with YAML frontmatter');
         const name = /^name: (.+)$/m.exec(frontmatter)?.[1];
         const description = /^description: (.+)$/m.exec(frontmatter)?.[1];
-        assert.strictEqual(name, 'allyproof-browser-audit');
+        assert.strictEqual(name, 'allyward-browser-audit');
         assert.strictEqual(name, path.basename(path.dirname(skillPath)));
         assert.ok(description && description.length >= 20 && description.length <= 250, 'description must be concise');
     });
@@ -32,10 +32,10 @@ describe('Rendered browser audit Skill (#87)', () => {
         const stage1Text = skill.slice(stage1, stage2);
         assert.match(stage1Text, /\bcheck\b/i);
         assert.match(stage1Text, /a11y_check/);
-        assert.match(stage1Text, /allyproof check/);
+        assert.match(stage1Text, /allyward check/);
         assert.match(stage1Text, /Proven/i);
         assert.match(stage1Text, /before opening a browser/i);
-        assert.match(stage1Text, /allyproof-ignore/);
+        assert.match(stage1Text, /allyward-ignore/);
     });
 
     it('separates deterministic browser measurements from visual AI judgment (ADR 0004)', () => {
@@ -64,7 +64,7 @@ describe('Rendered browser audit Skill (#87)', () => {
 
     it('documents the optional rendered browser audit Skill in README alongside the main Skill', () => {
         const readme = fs.readFileSync(readmePath, 'utf-8');
-        assert.ok(readme.includes('skills/allyproof-browser-audit/SKILL.md'), 'README must link the browser audit Skill');
-        assert.ok(readme.includes('allyproof-browser-audit'), 'README must name the browser audit Skill');
+        assert.ok(readme.includes('skills/allyward-browser-audit/SKILL.md'), 'README must link the browser audit Skill');
+        assert.ok(readme.includes('allyward-browser-audit'), 'README must name the browser audit Skill');
     });
 });

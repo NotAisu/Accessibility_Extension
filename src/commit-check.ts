@@ -25,21 +25,21 @@ const CHECKED_PATTERN = String.raw`\.(html?|vue|svelte|jsx|tsx|astro|ts)$`;
 /** The command that runs the command line, through the project's package manager. */
 export async function runner(read: ReadFile): Promise<string> {
     const manifest = parse(await read('package.json'));
-    const installed = [manifest?.devDependencies, manifest?.dependencies].some(deps => isRecord(deps) && 'allyproof' in deps);
-    if (await read('pnpm-lock.yaml') !== undefined) return installed ? 'pnpm exec allyproof' : 'pnpm dlx allyproof';
-    if (await read('yarn.lock') !== undefined) return installed ? 'yarn allyproof' : 'yarn dlx allyproof';
-    return installed ? 'npx allyproof' : 'npx --yes allyproof';
+    const installed = [manifest?.devDependencies, manifest?.dependencies].some(deps => isRecord(deps) && 'allyward' in deps);
+    if (await read('pnpm-lock.yaml') !== undefined) return installed ? 'pnpm exec allyward' : 'pnpm dlx allyward';
+    if (await read('yarn.lock') !== undefined) return installed ? 'yarn allyward' : 'yarn dlx allyward';
+    return installed ? 'npx allyward' : 'npx --yes allyward';
 }
 
 /**
  * The files to write: an entry in lefthook, lint-staged or the pre-commit framework, a line in Husky's pre-commit
- * hook, or a plain Git hook. An existing entry is extended, never replaced; a file that already runs Allyproof stays.
+ * hook, or a plain Git hook. An existing entry is extended, never replaced; a file that already runs Allyward stays.
  */
 export async function planCommitCheck(read: ReadFile, options: { workflow: boolean; actionRef: string }): Promise<CommitCheckPlan> {
     const run = await runner(read);
     const plan = await hookPlan(read, run);
     if (options.workflow) {
-        const path = '.github/workflows/allyproof.yml';
+        const path = '.github/workflows/allyward.yml';
         const before = await read(path);
         if (before === undefined) plan.files.push({ path, before, after: workflow(options.actionRef) });
     }
@@ -80,7 +80,7 @@ async function lintStagedPlan(read: ReadFile, run: string): Promise<PlannedFile 
     const manifest = parse(manifestText);
     const config = manifest?.['lint-staged'];
     if (!manifestText || !isRecord(config)) return undefined;
-    // The manifest may name allyproof as a dependency, so only the lint-staged entry tells whether it runs
+    // The manifest may name allyward as a dependency, so only the lint-staged entry tells whether it runs
     const section = JSON.stringify(config);
     if (alreadyRuns(section)) return { path: 'package.json', before: manifestText, after: manifestText };
     const updated = { ...manifest, 'lint-staged': JSON.parse(withLintStagedEntry(section, config, command)) as unknown };
@@ -96,7 +96,7 @@ function withLintStagedEntry(text: string, config: Record<string, unknown>, comm
 
 export function withLefthookCommand(text: string, command: string): string {
     if (alreadyRuns(text)) return text;
-    const entry = ['    allyproof:', `      glob: "${CHECKED_FILES}"`, `      run: ${command}`];
+    const entry = ['    allyward:', `      glob: "${CHECKED_FILES}"`, `      run: ${command}`];
     const lines = text.replace(/\n*$/, '').split('\n');
     const hook = lines.findIndex(line => /^pre-commit:\s*$/.test(line));
     if (hook === -1) return [...lines, '', 'pre-commit:', '  commands:', ...entry, ''].join('\n');
@@ -113,8 +113,8 @@ export function withPreCommitHook(text: string, run: string): string {
     const hook = [
         `${indent}- repo: local`,
         `${indent}  hooks:`,
-        `${indent}    - id: allyproof`,
-        `${indent}      name: Allyproof`,
+        `${indent}    - id: allyward`,
+        `${indent}      name: Allyward`,
         `${indent}      entry: ${run} check`,
         `${indent}      language: system`,
         `${indent}      files: '${CHECKED_PATTERN}'`
@@ -137,7 +137,7 @@ function workflow(actionRef: string): string {
         '  contents: read',
         '  security-events: write',
         'jobs:',
-        '  allyproof:',
+        '  allyward:',
         '    runs-on: ubuntu-latest',
         '    steps:',
         '      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1',
@@ -148,7 +148,7 @@ function workflow(actionRef: string): string {
     ].join('\n');
 }
 
-const alreadyRuns = (text: string) => /\ballyproof\b/.test(text);
+const alreadyRuns = (text: string) => /\ballyward\b/.test(text);
 const indentOf = (text: string) => /\n( +|\t)"/.exec(text)?.[1] ?? 2;
 
 function isRecord(value: unknown): value is Record<string, unknown> {

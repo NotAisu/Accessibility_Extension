@@ -5,7 +5,7 @@ import { ModelError, ModelPort, ModelRequest, ReviewCache, review, Skill } from 
 import type { Finding } from '../../src/core/analysis';
 
 const skill: Skill = {
-    text: fs.readFileSync(path.join(__dirname, '..', '..', 'skills', 'allyproof', 'SKILL.md'), 'utf-8')
+    text: fs.readFileSync(path.join(__dirname, '..', '..', 'skills', 'allyward', 'SKILL.md'), 'utf-8')
 };
 
 const text = [

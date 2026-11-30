@@ -5,7 +5,7 @@ import { AnalysisDocument, AnalysisOptions, checkLanguageId, Finding, RuleSettin
 import type { FindingsTree } from './findings-tree';
 import { diagnosticMessage, HOVER_COMMANDS, learnMarkdown } from './learn-hover';
 
-export const CHECK_SOURCE = 'Allyproof';
+export const CHECK_SOURCE = 'Allyward';
 
 const SEVERITY: Record<Finding['severity'], vscode.DiagnosticSeverity> = {
     error: vscode.DiagnosticSeverity.Error,
@@ -20,7 +20,7 @@ export interface Reported {
 
 /** Shows Check Findings as diagnostics and teaches them on hover; a paused Check keeps the last ones. */
 export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable {
-    readonly collection = vscode.languages.createDiagnosticCollection('allyproof');
+    readonly collection = vscode.languages.createDiagnosticCollection('allyward');
     private readonly reported = new Map<string, { version: number; text: string; findings: Reported[] }>();
     private worker: AnalysisWorker | undefined;
     private readonly schedule = new CheckSchedule();
@@ -152,16 +152,16 @@ export function codeOf(diagnostic: vscode.Diagnostic): string | number | undefin
     return typeof diagnostic.code === 'object' ? diagnostic.code.value : diagnostic.code;
 }
 
-// The settings of the checked file's folder: `allyproof.rules` turns rules off or changes their severity,
-// `allyproof.components` and `allyproof.polymorphicPropName` are the Component Mapping. The mapping is only ever
+// The settings of the checked file's folder: `allyward.rules` turns rules off or changes their severity,
+// `allyward.components` and `allyward.polymorphicPropName` are the Component Mapping. The mapping is only ever
 // read from settings, never from project files. Copied, since VS Code returns settings as proxies the worker's
 // structured clone rejects
 function options(scope?: vscode.ConfigurationScope): AnalysisOptions {
-    const polymorphicPropName = vscode.workspace.getConfiguration('allyproof', scope).get<string>('polymorphicPropName', '');
+    const polymorphicPropName = vscode.workspace.getConfiguration('allyward', scope).get<string>('polymorphicPropName', '');
     return {
-        rules: { ...vscode.workspace.getConfiguration('allyproof', scope).get<Record<string, RuleSetting>>('rules', {}) },
+        rules: { ...vscode.workspace.getConfiguration('allyward', scope).get<Record<string, RuleSetting>>('rules', {}) },
         components: {
-            components: { ...vscode.workspace.getConfiguration('allyproof', scope).get<Record<string, string>>('components', {}) },
+            components: { ...vscode.workspace.getConfiguration('allyward', scope).get<Record<string, string>>('components', {}) },
             ...polymorphicPropName ? { polymorphicPropName } : {}
         }
     };

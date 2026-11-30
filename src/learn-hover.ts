@@ -4,7 +4,7 @@ import { criterionName, criterionUrl } from './core/wcag';
 
 // The learn hover of a Check Finding as plain Markdown: no HTML and no images, so it reads the same in the
 // Accessible View and next to Error Lens. Its only command links are these.
-export const HOVER_COMMANDS: readonly string[] = ['allyproof.ignoreFinding', 'allyproof.disableRule', 'allyproof.startAIReview'];
+export const HOVER_COMMANDS: readonly string[] = ['allyward.ignoreFinding', 'allyward.disableRule', 'allyward.startAIReview'];
 
 export interface HoverTarget {
     /** The document the Finding is in. */
@@ -15,7 +15,7 @@ export interface HoverTarget {
     aiReviewAvailable: boolean;
 }
 
-/** The argument of the `allyproof.ignoreFinding` command: the Finding of `ruleId` at `offset` of the document's `version`. */
+/** The argument of the `allyward.ignoreFinding` command: the Finding of `ruleId` at `offset` of the document's `version`. */
 export interface IgnoreFindingArgument {
     uri: string;
     ruleId: string;
@@ -68,11 +68,11 @@ function commands(finding: Finding, target: HoverTarget): string {
     const link = (title: string, command: string, args?: unknown[]) =>
         `[${title}](command:${command}${args ? `?${encodeURIComponent(JSON.stringify(args))}` : ''})`;
     return [
-        link('Ignore this Finding', 'allyproof.ignoreFinding', [
+        link('Ignore this Finding', 'allyward.ignoreFinding', [
             { uri: target.uri, ruleId: finding.ruleId, offset: finding.range.start, version: target.version } satisfies IgnoreFindingArgument
         ]),
-        link('Disable rule', 'allyproof.disableRule', [finding.ruleId]),
-        ...target.aiReviewAvailable ? [link('Start AI Review', 'allyproof.startAIReview')] : []
+        link('Disable rule', 'allyward.disableRule', [finding.ruleId]),
+        ...target.aiReviewAvailable ? [link('Start AI Review', 'allyward.startAIReview')] : []
     ].join(' · ');
 }
 

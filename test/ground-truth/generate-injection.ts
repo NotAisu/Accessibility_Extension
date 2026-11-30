@@ -112,8 +112,8 @@ const MUTATIONS: Mutation[] = [
             if (!id || /\stype\s*=/i.test(input) && !/\stype\s*=\s*(["'])(?:text|email|search|tel|url|password)\1/i.test(input)) return undefined;
             const content = lines.join('\n');
             const target = new RegExp(`<label\\b[^<>]*\\sfor=(["'])${id}\\1[^<>]*>[^<>]*\\w[^<>]*</label>`, 'i');
-            if (!target.test(content) || content.includes('allyproof-unlabelled') || inLabel(lines, i, '<input')) return undefined;
-            return { editLine: i, mutated: lines[i].replace(input, input.replace(/(\sid=)(["'])[\w-]+\2/, '$1$2allyproof-unlabelled$2')) };
+            if (!target.test(content) || content.includes('allyward-unlabelled') || inLabel(lines, i, '<input')) return undefined;
+            return { editLine: i, mutated: lines[i].replace(input, input.replace(/(\sid=)(["'])[\w-]+\2/, '$1$2allyward-unlabelled$2')) };
         }
     },
     {

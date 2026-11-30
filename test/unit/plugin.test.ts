@@ -9,22 +9,24 @@ const plugin = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin', 'plu
 const mcp = JSON.parse(fs.readFileSync(path.join(root, '.mcp.json'), 'utf-8')) as {
     mcpServers: Record<string, { command: string; args: string[] }>;
 };
-const skill = fs.readFileSync(path.join(root, 'skills', 'allyproof', 'SKILL.md'), 'utf-8');
+const skill = fs.readFileSync(path.join(root, 'skills', 'allyward', 'SKILL.md'), 'utf-8');
 const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf-8');
+// The release the npx pins name: the top CHANGELOG section, ahead of package.json until the release bumps it
+const release = /^## (\d+\.\d+\.\d+)/m.exec(fs.readFileSync(path.join(root, 'CHANGELOG.md'), 'utf-8'))![1];
 
 const owner = /github\.com\/([^/]+)\//.exec((manifest.repository as { url: string }).url)?.[1];
-const mcpName = `io.github.${owner}/allyproof`;
+const mcpName = `io.github.${owner}/allyward`;
 
 const expectedMcpServer = {
     command: 'npx',
-    args: ['-y', `allyproof@${manifest.version}`, 'mcp']
+    args: ['-y', `allyward@${release}`, 'mcp']
 };
 
 describe('Claude Code plugin and Skill (#101)', () => {
     it('keeps the plugin version and pinned MCP server version in step with package.json', () => {
-        assert.strictEqual(plugin.name, 'allyproof');
+        assert.strictEqual(plugin.name, 'allyward');
         assert.strictEqual(plugin.version, manifest.version);
-        assert.deepStrictEqual(mcp.mcpServers.allyproof, expectedMcpServer);
+        assert.deepStrictEqual(mcp.mcpServers.allyward, expectedMcpServer);
     });
 
     it('instructs the check, fix, re-check loop in the Skill', () => {
@@ -49,7 +51,7 @@ describe('Claude Code plugin and Skill (#101)', () => {
             fields.set(field[1], (field[2] ?? '').trim());
         }
         const name = fields.get('name') ?? '';
-        assert.strictEqual(name, 'allyproof', 'Skill name must match its directory');
+        assert.strictEqual(name, 'allyward', 'Skill name must match its directory');
         assert.match(name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
         assert.ok(name.length >= 1 && name.length <= 64);
         const description = fields.get('description') ?? '';
@@ -69,12 +71,12 @@ describe('Cursor plugin bundle, install badges and multi-agent matrix (#111)', (
             mcpServers: Record<string, { command: string; args: string[] }>;
         };
 
-        assert.strictEqual(cursorPlugin.name, 'allyproof');
+        assert.strictEqual(cursorPlugin.name, 'allyward');
         assert.strictEqual(cursorPlugin.version, manifest.version);
-        assert.deepStrictEqual(cursorPlugin.mcpServers.allyproof, expectedMcpServer);
+        assert.deepStrictEqual(cursorPlugin.mcpServers.allyward, expectedMcpServer);
 
         const skillPath = path.resolve(root, cursorPlugin.skills);
-        assert.strictEqual(skillPath, path.join(root, 'skills', 'allyproof', 'SKILL.md'));
+        assert.strictEqual(skillPath, path.join(root, 'skills', 'allyward', 'SKILL.md'));
         assert.ok(fs.existsSync(skillPath), 'Cursor plugin skill target should exist');
 
         const rulePath = path.resolve(root, cursorPlugin.rules);
@@ -91,12 +93,12 @@ describe('Cursor plugin bundle, install badges and multi-agent matrix (#111)', (
             'README should include VS Code Marketplace install link'
         );
 
-        const vscodeMcpMatch = readme.match(/https:\/\/vscode\.dev\/redirect\/mcp\/install\?name=allyproof&config=([^)\s]+)/);
+        const vscodeMcpMatch = readme.match(/https:\/\/vscode\.dev\/redirect\/mcp\/install\?name=allyward&config=([^)\s]+)/);
         assert.ok(vscodeMcpMatch, 'README should include a VS Code one-click MCP install link');
         const vscodeConfig = JSON.parse(decodeURIComponent(vscodeMcpMatch[1])) as { command: string; args: string[] };
         assert.deepStrictEqual(vscodeConfig, expectedMcpServer);
 
-        const cursorMcpMatch = readme.match(/https:\/\/cursor\.com\/en\/install-mcp\?name=allyproof&config=([^)\s]+)/);
+        const cursorMcpMatch = readme.match(/https:\/\/cursor\.com\/en\/install-mcp\?name=allyward&config=([^)\s]+)/);
         assert.ok(cursorMcpMatch, 'README should include a Cursor one-click MCP install link');
         const cursorConfig = JSON.parse(Buffer.from(decodeURIComponent(cursorMcpMatch[1]), 'base64').toString('utf-8')) as {
             command: string;
@@ -110,10 +112,10 @@ describe('Cursor plugin bundle, install badges and multi-agent matrix (#111)', (
             assert.ok(readme.includes(client), `README does not mention ${client}`);
         }
 
-        const pinnedVersions = [...readme.matchAll(/allyproof@(\d+\.\d+\.\d+)/g)].map(m => m[1]);
-        assert.ok(pinnedVersions.length >= 7, 'README should include pinned allyproof@<version> snippets across clients');
+        const pinnedVersions = [...readme.matchAll(/allyward@(\d+\.\d+\.\d+)/g)].map(m => m[1]);
+        assert.ok(pinnedVersions.length >= 7, 'README should include pinned allyward@<version> snippets across clients');
         for (const v of pinnedVersions) {
-            assert.strictEqual(v, manifest.version, `README has stale version pin allyproof@${v}`);
+            assert.strictEqual(v, release, `README has stale version pin allyward@${v}`);
         }
 
         const filesToScan = [
@@ -156,16 +158,16 @@ describe('Official MCP Registry descriptor (#110)', () => {
         assert.strictEqual(server.version, manifest.version);
         assert.ok(server.description.length > 0 && server.description.length <= 100, 'description must be 1-100 chars');
         assert.deepStrictEqual(server.repository, {
-            url: 'https://github.com/NotAisu/Accessibility_Extension',
+            url: 'https://github.com/NotAisu/allyward',
             source: 'github'
         });
-        assert.match(server.websiteUrl, /^https:\/\/github\.com\/NotAisu\/Accessibility_Extension/);
+        assert.match(server.websiteUrl, /^https:\/\/github\.com\/NotAisu\/allyward/);
 
         assert.strictEqual(server.packages.length, 1);
         const [pkg] = server.packages;
         assert.strictEqual(pkg.registryType, 'npm');
         assert.strictEqual(pkg.registryBaseUrl, 'https://registry.npmjs.org');
-        assert.strictEqual(pkg.identifier, 'allyproof');
+        assert.strictEqual(pkg.identifier, 'allyward');
         assert.strictEqual(pkg.version, manifest.version);
         assert.deepStrictEqual(pkg.transport, { type: 'stdio' });
         assert.deepStrictEqual(pkg.packageArguments, [{ type: 'positional', value: 'mcp' }]);

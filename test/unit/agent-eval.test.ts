@@ -159,9 +159,9 @@ describe('Agent eval Claude Code transcript', () => {
     it('counts tool calls, tokens and wall time from the stream-json transcript', () => {
         const lines = [
             { type: 'system', subtype: 'init' },
-            { type: 'assistant', message: { content: [{ type: 'text', text: 'Checking.' }, { type: 'tool_use', name: 'mcp__allyproof__check' }] } },
+            { type: 'assistant', message: { content: [{ type: 'text', text: 'Checking.' }, { type: 'tool_use', name: 'mcp__allyward__check' }] } },
             { type: 'user', message: { content: [{ type: 'tool_result' }] } },
-            { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Edit' }, { type: 'tool_use', name: 'mcp__allyproof__check' }] } },
+            { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Edit' }, { type: 'tool_use', name: 'mcp__allyward__check' }] } },
             { type: 'result', subtype: 'success', result: 'Fixed.', duration_ms: 4200, usage: { input_tokens: 10, output_tokens: 20, cache_creation_input_tokens: 300, cache_read_input_tokens: 4000 } }
         ].map(line => JSON.stringify(line)).join('\n');
 

@@ -9,11 +9,11 @@ import { BenchCase, Variant, runBenchmark } from './benchmark';
 const MODEL_WAIT_MS = 10 * 60_000;
 
 export async function run(): Promise<void> {
-    const input = JSON.parse(fs.readFileSync(process.env.ALLYPROOF_BENCH_INPUT!, 'utf-8')) as { cases: BenchCase[]; variants: Variant[]; deadlineMs: number };
+    const input = JSON.parse(fs.readFileSync(process.env.ALLYWARD_BENCH_INPUT!, 'utf-8')) as { cases: BenchCase[]; variants: Variant[]; deadlineMs: number };
     const model = await waitForModel();
-    void vscode.window.showInformationMessage(`Benchmarking ${model.name}. Allow Allyproof to use the model when asked.`);
+    void vscode.window.showInformationMessage(`Benchmarking ${model.name}. Allow Allyward to use the model when asked.`);
     const results = await runBenchmark(input.cases, input.variants, [model], { deadlineMs: input.deadlineMs, log: line => console.log(line) });
-    fs.writeFileSync(process.env.ALLYPROOF_BENCH_OUTPUT!, JSON.stringify(results));
+    fs.writeFileSync(process.env.ALLYWARD_BENCH_OUTPUT!, JSON.stringify(results));
 }
 
 async function waitForModel() {
@@ -26,7 +26,7 @@ async function waitForModel() {
         if (!asked) {
             asked = true;
             console.log('Waiting for a Copilot chat model: sign in to GitHub Copilot in the benchmark window.');
-            void vscode.window.showInformationMessage('Sign in to GitHub Copilot so the Allyproof benchmark can use its model.');
+            void vscode.window.showInformationMessage('Sign in to GitHub Copilot so the Allyward benchmark can use its model.');
         }
         await new Promise(resolve => setTimeout(resolve, 2000));
     }

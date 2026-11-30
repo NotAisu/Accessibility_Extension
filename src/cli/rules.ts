@@ -3,7 +3,7 @@ import { documentedRules, frameworkOf, ruleDoc } from '../core/rule-docs';
 import { LANGUAGES } from './check';
 import { SCHEMA_VERSION } from './output';
 
-// What `allyproof explain` and `allyproof rules` print, shared with the MCP server's explain_rule, list_rules and
+// What `allyward explain` and `allyward rules` print, shared with the MCP server's explain_rule, list_rules and
 // rule resources (#46), so an agent reads the same docs and proof status as a person.
 
 /** A rule's docs in the examples of `languageId`'s framework, with its proof status; undefined for an unknown rule. */
@@ -31,7 +31,7 @@ export function explanation(ruleId: string, languageId = 'html'): string | undef
     ].join('\n');
 }
 
-/** Every documented rule with its WCAG criteria, Layer and proof status per language, as `allyproof rules --format json`. */
+/** Every documented rule with its WCAG criteria, Layer and proof status per language, as `allyward rules --format json`. */
 export function ruleList() {
     return {
         schemaVersion: SCHEMA_VERSION,

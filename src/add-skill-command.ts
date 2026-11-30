@@ -1,7 +1,7 @@
 import * as vscode from 'vscode';
 import { addSkill, DEFAULT_SKILL_TARGET, type ExistingSkill, SKILL_TARGETS, type SkillFiles, type SkillTarget, versionedSkill } from './skill-files';
 
-const SHIPPED_SKILL = ['skills', 'allyproof', 'SKILL.md'];
+const SHIPPED_SKILL = ['skills', 'allyward', 'SKILL.md'];
 const AGENTS: Record<SkillTarget, string> = {
     '.github/skills': 'GitHub Copilot, including Copilot code review',
     '.claude/skills': 'Claude Code',
@@ -14,7 +14,7 @@ export async function addSkillToRepository(context: vscode.ExtensionContext): Pr
     if (!folder) return;
     const picks = await vscode.window.showQuickPick(SKILL_TARGETS.map(target => ({ label: target, description: AGENTS[target], picked: target === DEFAULT_SKILL_TARGET, target })), {
         canPickMany: true,
-        title: 'Add the Allyproof Skill to the repository',
+        title: 'Add the Allyward Skill to the repository',
         placeHolder: 'Skills folders to write the Skill to'
     });
     if (!picks?.length) return;
@@ -40,7 +40,7 @@ export async function addSkillToRepository(context: vscode.ExtensionContext): Pr
     if (!added) return;
 
     const parts = [
-        added.written.length > 0 && `Added the Allyproof Skill ${version} to ${added.written.join(', ')}. Commit it so Copilot code review and other agents review pull requests for accessibility.`,
+        added.written.length > 0 && `Added the Allyward Skill ${version} to ${added.written.join(', ')}. Commit it so Copilot code review and other agents review pull requests for accessibility.`,
         added.unchanged.length > 0 && `${added.unchanged.join(', ')} already holds this Skill.`,
         added.kept.length > 0 && `Kept ${added.kept.join(', ')}.`
     ].filter(part => typeof part === 'string');
@@ -53,11 +53,11 @@ export async function addSkillToRepository(context: vscode.ExtensionContext): Pr
 async function workspaceFolder(): Promise<vscode.WorkspaceFolder | undefined> {
     const folders = vscode.workspace.workspaceFolders ?? [];
     if (folders.length === 0) {
-        void vscode.window.showWarningMessage('Open the folder of your repository to add the Allyproof Skill to it.');
+        void vscode.window.showWarningMessage('Open the folder of your repository to add the Allyward Skill to it.');
         return undefined;
     }
     if (folders.length === 1) return folders[0];
-    return vscode.window.showWorkspaceFolderPick({ placeHolder: 'Repository to add the Allyproof Skill to' });
+    return vscode.window.showWorkspaceFolderPick({ placeHolder: 'Repository to add the Allyward Skill to' });
 }
 
 async function confirmReplace(existing: ExistingSkill[], version: string): Promise<boolean | undefined> {

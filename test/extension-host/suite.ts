@@ -4,18 +4,18 @@ import type { AddressInfo } from 'net';
 import * as vscode from 'vscode';
 import type { TestingApi } from '../../src/extension';
 
-// Runs inside the extension host against the packaged extension; ALLYPROOF_TRUST says how the runner opened the
+// Runs inside the extension host against the packaged extension; ALLYWARD_TRUST says how the runner opened the
 // workspace, so the same suite covers trusted and Restricted Mode
-const trusted = process.env.ALLYPROOF_TRUST === 'trusted';
+const trusted = process.env.ALLYWARD_TRUST === 'trusted';
 
 suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
     let api: TestingApi;
 
     suiteSetup(async () => {
-        const extension = vscode.extensions.getExtension<TestingApi>('aisu.allyproof');
-        assert.ok(extension, 'Allyproof is not installed');
+        const extension = vscode.extensions.getExtension<TestingApi>('aisu.allyward');
+        assert.ok(extension, 'Allyward is not installed');
         api = await extension.activate();
-        assert.ok(api, 'Allyproof exposes no testing API in the extension host');
+        assert.ok(api, 'Allyward exposes no testing API in the extension host');
         assert.strictEqual(vscode.workspace.isTrusted, trusted);
     });
 
@@ -23,7 +23,7 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
         const document = await open('index.html');
         const diagnostics = await diagnosticsOf(document.uri, found => found.some(d => code(d) === 'image-alt'));
         assert.ok(diagnostics.some(d => code(d) === 'image-alt'), messages(diagnostics));
-        assert.ok(diagnostics.every(d => d.source === 'Allyproof'));
+        assert.ok(diagnostics.every(d => d.source === 'Allyward'));
     });
 
     test('the Findings tree lists the file with accessible labels', async () => {
@@ -71,7 +71,7 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
         assert.ok(ignore?.command && !ignore.edit, actions.map(action => action.title).join('\n'));
         assert.ok(actions.some(action => action.title === 'Disable rule image-alt'));
         await vscode.commands.executeCommand(ignore.command.command, ...(ignore.command.arguments ?? []) as unknown[]);
-        assert.match(document.getText(), /<!-- allyproof-ignore image-alt -->\r?\n<img/);
+        assert.match(document.getText(), /<!-- allyward-ignore image-alt -->\r?\n<img/);
         await document.save();
         await diagnosticsOf(document.uri, found => !found.some(d => code(d) === 'image-alt'));
     });
@@ -87,11 +87,11 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
     });
 
     test('a read-only copy of a file, such as a diff side, gets no Findings', async () => {
-        const copies = vscode.workspace.registerTextDocumentContentProvider('allyproof-copy', {
+        const copies = vscode.workspace.registerTextDocumentContentProvider('allyward-copy', {
             provideTextDocumentContent: () => '<html><body><img src="logo.png"></body></html>'
         });
         try {
-            const copy = await vscode.workspace.openTextDocument(vscode.Uri.parse('allyproof-copy:/index.html'));
+            const copy = await vscode.workspace.openTextDocument(vscode.Uri.parse('allyward-copy:/index.html'));
             await vscode.languages.setTextDocumentLanguage(copy, 'html');
             // Pinned, so opening the file below does not replace the copy's tab and with it its Findings
             await vscode.window.showTextDocument(copy, { preview: false });
@@ -106,7 +106,7 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
     });
 
     test('Check Workspace fills the Findings tree with files that are not open, without diagnostics', async () => {
-        await vscode.commands.executeCommand('allyproof.checkWorkspace');
+        await vscode.commands.executeCommand('allyward.checkWorkspace');
         const file = api.findings.getChildren().find(node => api.findings.getTreeItem(node).label === 'unopened.html');
         assert.ok(file?.kind === 'file', 'unopened.html is not in the Findings tree');
         assert.match(String(api.findings.getTreeItem(file).accessibilityInformation?.label), /^unopened\.html, [1-9]\d* Findings?/);
@@ -122,13 +122,13 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
             response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ object: 'list', data: [] }));
         });
         await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
-        const settings = vscode.workspace.getConfiguration('allyproof');
+        const settings = vscode.workspace.getConfiguration('allyward');
         try {
             // User settings: in Restricted Mode the workspace's own provider settings are ignored by design
             await settings.update('aiReview.localEndpoint', `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`, vscode.ConfigurationTarget.Global);
             await settings.update('aiReview.provider', 'local', vscode.ConfigurationTarget.Global);
             await open('index.html');
-            await vscode.commands.executeCommand('allyproof.startAIReview');
+            await vscode.commands.executeCommand('allyward.startAIReview');
 
             if (trusted) {
                 assert.deepStrictEqual(requests, ['GET /v1/models']);
@@ -153,21 +153,21 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
             held.push(response);
         });
         await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
-        const settings = vscode.workspace.getConfiguration('allyproof');
+        const settings = vscode.workspace.getConfiguration('allyward');
         try {
             await settings.update('aiReview.localEndpoint', `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`, vscode.ConfigurationTarget.Global);
             await settings.update('aiReview.provider', 'local', vscode.ConfigurationTarget.Global);
             await open('index.html');
-            const first = vscode.commands.executeCommand('allyproof.startAIReview');
+            const first = vscode.commands.executeCommand('allyward.startAIReview');
             await until(() => requests.length === 1, 'the model lookup never reached the server');
 
-            await vscode.commands.executeCommand('allyproof.cancelAIReview');
+            await vscode.commands.executeCommand('allyward.cancelAIReview');
             await first;
             assert.match(api.aiReviewStatus.text, /AI Review cancelled/);
 
-            const second = vscode.commands.executeCommand('allyproof.startAIReview');
+            const second = vscode.commands.executeCommand('allyward.startAIReview');
             await until(() => requests.length === 2, 'the next AI Review never started');
-            await vscode.commands.executeCommand('allyproof.cancelAIReview');
+            await vscode.commands.executeCommand('allyward.cancelAIReview');
             await second;
         } finally {
             held.forEach(response => response.destroy());

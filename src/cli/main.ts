@@ -15,18 +15,18 @@ import manifest from '../../package.json';
 // and the checked project is data, never executed.
 
 const EXIT = { clean: 0, blocking: 1, usage: 2, unchecked: 3 } as const;
-const DEFAULT_BASELINE = '.allyproof-baseline.json';
+const DEFAULT_BASELINE = '.allyward-baseline.json';
 const VERSION = manifest.version;
 
 const USAGE = `Usage:
-  allyproof check [paths…] [--staged | --changed <base> | --stdin --stdin-filename <path>]
+  allyward check [paths…] [--staged | --changed <base> | --stdin --stdin-filename <path>]
                   [--format text|json|sarif] [--fail-on error|warning|information] [--baseline <file>]
-  allyproof baseline [paths…] [--baseline <file>]
-  allyproof explain <rule id> [--language <language id>]
-  allyproof rules [--format text|json]
-  allyproof mcp     an MCP server over stdio for coding agents: the check, explain_rule and list_rules tools,
-                    every rule's docs as a resource and the Allyproof Skill as a prompt
-  allyproof --version
+  allyward baseline [paths…] [--baseline <file>]
+  allyward explain <rule id> [--language <language id>]
+  allyward rules [--format text|json]
+  allyward mcp     an MCP server over stdio for coding agents: the check, explain_rule and list_rules tools,
+                    every rule's docs as a resource and the Allyward Skill as a prompt
+  allyward --version
 
 Exit codes: 0 no blocking Findings, 1 blocking Findings, 2 usage or configuration error, 3 a file could not be checked.
 `;
@@ -141,9 +141,9 @@ function stdinSource(root: string, filename: string): Source {
 }
 
 function explain(ruleId: string | undefined, languageId: string): number {
-    if (!ruleId) throw new UsageError('explain needs a rule id; `allyproof rules` lists them');
+    if (!ruleId) throw new UsageError('explain needs a rule id; `allyward rules` lists them');
     const text = explanation(ruleId, languageId);
-    if (text === undefined) throw new UsageError(`No rule ${ruleId}; \`allyproof rules\` lists them`);
+    if (text === undefined) throw new UsageError(`No rule ${ruleId}; \`allyward rules\` lists them`);
     process.stdout.write(text);
     return EXIT.clean;
 }
@@ -167,7 +167,7 @@ main(process.argv.slice(2)).then(
     code => { process.exitCode = code; },
     (error: unknown) => {
         const known = error instanceof UsageError || error instanceof ConfigError || (error as { code?: string }).code?.startsWith('ERR_PARSE_ARGS');
-        process.stderr.write(`allyproof: ${(error as Error).message}\n${known ? '' : (error as Error).stack ?? ''}`);
+        process.stderr.write(`allyward: ${(error as Error).message}\n${known ? '' : (error as Error).stack ?? ''}`);
         process.exitCode = EXIT.usage;
     }
 );

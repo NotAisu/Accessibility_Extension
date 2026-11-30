@@ -31,7 +31,7 @@ export interface AddedSkill {
 }
 
 export function skillPath(target: SkillTarget): string {
-    return `${target}/allyproof/SKILL.md`;
+    return `${target}/allyward/SKILL.md`;
 }
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;

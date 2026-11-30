@@ -19,11 +19,11 @@ const HELP = `Usage: npm run bench -- [--local <model>[@<endpoint>]]... [--copil
                                 http://localhost:1234/v1 (Ollama: http://localhost:11434/v1). Repeat for each model.
   --copilot                     the first Copilot chat model, in a VS Code window with its own profile in
                                 .vscode-test/b that gets Copilot Chat installed. On the first run sign in to GitHub
-                                Copilot there and allow Allyproof to use the model.
+                                Copilot there and allow Allyward to use the model.
   --deadline <s>                per model request, default 300
   --limit <n>                   at most n stratified cases from each set, to try a setup
 
-Skill Variants: the shipped skills/allyproof/SKILL.md and every test/bench/variants/*.md.
+Skill Variants: the shipped skills/allyward/SKILL.md and every test/bench/variants/*.md.
 Results: printed, and written to out/bench/results.json.
 
 Example:
@@ -31,7 +31,7 @@ Example:
 
 const root = path.join(__dirname, '..', '..');
 const LM_STUDIO = 'http://localhost:1234/v1';
-const SHIPPED = path.join(root, 'skills', 'allyproof', 'SKILL.md');
+const SHIPPED = path.join(root, 'skills', 'allyward', 'SKILL.md');
 const VARIANTS = path.join(__dirname, 'variants');
 
 async function main(): Promise<void> {
@@ -88,7 +88,7 @@ function report(results: BenchResult[]): void {
     } else if (winner.variant === 'shipped') {
         console.log('Winner: the shipped Skill. Nothing to ship.');
     } else {
-        console.log(`Winner: ${winner.variant}. Ship it with:\n  cp test/bench/variants/${winner.variant}.md skills/allyproof/SKILL.md`);
+        console.log(`Winner: ${winner.variant}. Ship it with:\n  cp test/bench/variants/${winner.variant}.md skills/allyward/SKILL.md`);
     }
 }
 
@@ -123,7 +123,7 @@ async function copilot(cases: BenchCase[], variants: Variant[], deadlineMs: numb
             '--disable-updates',
             '--skip-welcome',
             '--skip-release-notes'
-        ], { env: { ...process.env, ALLYPROOF_BENCH_INPUT: input, ALLYPROOF_BENCH_OUTPUT: output }, stdio: 'inherit' });
+        ], { env: { ...process.env, ALLYWARD_BENCH_INPUT: input, ALLYWARD_BENCH_OUTPUT: output }, stdio: 'inherit' });
         const code = await new Promise<number | null>((resolve, reject) => {
             child.on('error', reject);
             child.on('exit', resolve);

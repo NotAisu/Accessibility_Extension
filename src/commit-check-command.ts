@@ -28,9 +28,9 @@ export async function setUpCommitCheck(context: vscode.ExtensionContext): Promis
         }
     };
     const version = String((context.extension.packageJSON as { version: unknown }).version);
-    const plan = await planCommitCheck(read, { workflow: choice.workflow, actionRef: `NotAisu/Accessibility_Extension@v${version}` });
+    const plan = await planCommitCheck(read, { workflow: choice.workflow, actionRef: `NotAisu/allyward@v${version}` });
     if (plan.files.length === 0) {
-        void vscode.window.showInformationMessage('This repository already runs the Allyproof commit check.');
+        void vscode.window.showInformationMessage('This repository already runs the Allyward commit check.');
         return;
     }
     const answer = await vscode.window.showInformationMessage(`Set up the commit check with ${plan.manager}?`, {

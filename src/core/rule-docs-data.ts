@@ -81,7 +81,7 @@ const vue = (rule: string) => `vuejs-accessibility/${rule}`;
 const ng = (rule: string) => `@angular-eslint/template/${rule}`;
 const svelte = (rule: string) => `svelte/${rule}`;
 const htmlEslint = (rule: string) => `@html-eslint/${rule}`;
-const own = (rule: string) => `allyproof/${rule}`;
+const own = (rule: string) => `allyward/${rule}`;
 
 export const ENTRIES: Entry[] = [
     // Text alternatives

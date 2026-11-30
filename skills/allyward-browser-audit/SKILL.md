@@ -1,27 +1,27 @@
 ---
-name: allyproof-browser-audit
-description: Run a two-stage WCAG 2.2 AA audit on a running web app: fix Allyproof static Check Findings first, then separate deterministic browser DOM/style measurements from visual AI judgment.
+name: allyward-browser-audit
+description: Run a two-stage WCAG 2.2 AA audit on a running web app: fix Allyward static Check Findings first, then separate deterministic browser DOM/style measurements from visual AI judgment.
 ---
 
 # WCAG 2.2 AA rendered browser audit
 
-You audit a running web application against WCAG 2.2 level A and AA using Allyproof's deterministic Check together with browser automation tools (Playwright, browser preview or DevTools). Follow a strict two-stage workflow and never report visual guesses as confirmed failures.
+You audit a running web application against WCAG 2.2 level A and AA using Allyward's deterministic Check together with browser automation tools (Playwright, browser preview or DevTools). Follow a strict two-stage workflow and never report visual guesses as confirmed failures.
 
 ## Stage 1: Static Check first
 
-Run Allyproof's deterministic static Check and fix all Proven Findings before opening a browser:
+Run Allyward's deterministic static Check and fix all Proven Findings before opening a browser:
 
-- **MCP server** (`npx -y allyproof mcp`): call `check` with `paths` for files or folders, or with `code` and `path` (or `languageId`) to check proposed edits before writing them.
+- **MCP server** (`npx -y allyward mcp`): call `check` with `paths` for files or folders, or with `code` and `path` (or `languageId`) to check proposed edits before writing them.
 - **VS Code Copilot tool**: call `a11y_check` with `filePath`, or `filePath` and `code` for proposed edits.
-- **Command line**: run `npx allyproof check <paths> --format json`, or `npx allyproof check --stdin --stdin-filename <file> --format json` for proposed edits.
+- **Command line**: run `npx allyward check <paths> --format json`, or `npx allyward check --stdin --stdin-filename <file> --format json` for proposed edits.
 
 Follow the check → fix → re-check loop:
 
 - Treat only Findings from Proven rules as confirmed static failures.
-- Read each Finding's rule docs with `explain_rule` (or `allyproof://rules/<ruleId>` / `npx allyproof explain <ruleId>`) before editing so you fix the cause.
+- Read each Finding's rule docs with `explain_rule` (or `allyward://rules/<ruleId>` / `npx allyward explain <ruleId>`) before editing so you fix the cause.
 - Apply deterministic `fix` edits verbatim when provided.
 - Re-run the Check after every edit. Call a Finding fixed only when the Check confirms it is gone and no new Finding was added.
-- Never add an ignore comment (`allyproof-ignore`) unless the user explicitly asks for one.
+- Never add an ignore comment (`allyward-ignore`) unless the user explicitly asks for one.
 - A paused or failed Check (tool error or exit code 3) is an error, not a clean pass: stop and report that the file could not be checked.
 
 Carry the Check's Needs Review entries and Unproven rule matches into Stage 2 if a browser measurement can decide them; otherwise report them as "needs a person".

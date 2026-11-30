@@ -15,7 +15,7 @@ import { setUpCommitCheck } from './commit-check-command';
 import type { IgnoreFindingArgument } from './learn-hover';
 import { WorkspaceCheckCommand } from './workspace-check-ui';
 
-const REPOSITORY = 'https://github.com/NotAisu/Accessibility_Extension';
+const REPOSITORY = 'https://github.com/NotAisu/allyward';
 
 // VS Code language ids; TypeScript files hold inline Angular templates
 const SUPPORTED_LANGUAGES = ['html', 'vue', 'svelte', 'javascriptreact', 'typescriptreact', 'astro', 'typescript'];
@@ -33,9 +33,9 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
     // Editors without the language model API (some VS Code forks) hide the Skill and a11y_check, and the AI Review
     // unless it uses a local model
     const lmAvailable = typeof vscode.lm?.registerTool === 'function';
-    const aiAvailable = () => lmAvailable || vscode.workspace.getConfiguration('allyproof').get<string>('aiReview.provider') === 'local';
+    const aiAvailable = () => lmAvailable || vscode.workspace.getConfiguration('allyward').get<string>('aiReview.provider') === 'local';
     // Failures, deadlines, respawns and AI errors; never file contents or prompts
-    const log = vscode.window.createOutputChannel('Allyproof', { log: true });
+    const log = vscode.window.createOutputChannel('Allyward', { log: true });
     const tree = new FindingsTree(aiAvailable());
     const check = new CheckDiagnostics(tree, aiAvailable);
     const fixes = new CheckFixes(check);
@@ -69,19 +69,19 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
         vscode.languages.registerCodeActionsProvider(SUPPORTED_LANGUAGES, new IgnoreActions(), IgnoreActions.metadata),
         vscode.languages.registerCodeActionsProvider(SUPPORTED_LANGUAGES, fixes, CheckFixes.metadata),
         vscode.languages.registerCodeActionsProvider(SUPPORTED_LANGUAGES, aiFixes, AIFixes.metadata),
-        vscode.commands.registerCommand('allyproof.fixWithAI', (argument: FixWithAIArgument) => aiFixes.fix(argument)),
+        vscode.commands.registerCommand('allyward.fixWithAI', (argument: FixWithAIArgument) => aiFixes.fix(argument)),
         vscode.workspace.onWillSaveTextDocument(event => fixes.fixOnSave(event)),
-        vscode.commands.registerCommand('allyproof.startAIReview', () => aiReview.start()),
-        vscode.commands.registerCommand('allyproof.cancelAIReview', () => aiReview.cancel()),
-        vscode.commands.registerCommand('allyproof.clearAIReviewCache', () => aiReview.clearCache()),
-        vscode.commands.registerCommand('allyproof.filterFindings', () => tree.filter()),
-        vscode.commands.registerCommand('allyproof.checkWorkspace', () => workspaceCheck.run()),
-        vscode.commands.registerCommand('allyproof.disableRule', disableRule),
-        vscode.commands.registerCommand('allyproof.ignoreFinding', (argument: IgnoreFindingArgument) => ignoreFinding(check, argument)),
-        vscode.commands.registerCommand('allyproof.showLog', () => log.show()),
-        vscode.commands.registerCommand('allyproof.addSkillToRepository', () => addSkillToRepository(context)),
-        vscode.commands.registerCommand('allyproof.setUpCommitCheck', () => setUpCommitCheck(context)),
-        vscode.commands.registerCommand('allyproof.reportIssue', () => vscode.env.openExternal(vscode.Uri.parse(issueUrl(REPOSITORY, {
+        vscode.commands.registerCommand('allyward.startAIReview', () => aiReview.start()),
+        vscode.commands.registerCommand('allyward.cancelAIReview', () => aiReview.cancel()),
+        vscode.commands.registerCommand('allyward.clearAIReviewCache', () => aiReview.clearCache()),
+        vscode.commands.registerCommand('allyward.filterFindings', () => tree.filter()),
+        vscode.commands.registerCommand('allyward.checkWorkspace', () => workspaceCheck.run()),
+        vscode.commands.registerCommand('allyward.disableRule', disableRule),
+        vscode.commands.registerCommand('allyward.ignoreFinding', (argument: IgnoreFindingArgument) => ignoreFinding(check, argument)),
+        vscode.commands.registerCommand('allyward.showLog', () => log.show()),
+        vscode.commands.registerCommand('allyward.addSkillToRepository', () => addSkillToRepository(context)),
+        vscode.commands.registerCommand('allyward.setUpCommitCheck', () => setUpCommitCheck(context)),
+        vscode.commands.registerCommand('allyward.reportIssue', () => vscode.env.openExternal(vscode.Uri.parse(issueUrl(REPOSITORY, {
             extension: String((context.extension.packageJSON as { version: unknown }).version),
             editor: `${vscode.env.appName} ${vscode.version}`,
             os: `${os.platform()} ${os.release()} (${os.arch()})`,
@@ -101,9 +101,9 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
             aiReview.reviewOnSave(document);
         }),
         vscode.workspace.onDidChangeConfiguration(event => {
-            if (['allyproof.rules', 'allyproof.components', 'allyproof.polymorphicPropName'].some(setting => event.affectsConfiguration(setting))) vscode.workspace.textDocuments.forEach(document => void runDiagnostics(document));
-            if (event.affectsConfiguration('allyproof.aiReview')) {
-                void vscode.commands.executeCommand('setContext', 'allyproof.aiAvailable', aiAvailable());
+            if (['allyward.rules', 'allyward.components', 'allyward.polymorphicPropName'].some(setting => event.affectsConfiguration(setting))) vscode.workspace.textDocuments.forEach(document => void runDiagnostics(document));
+            if (event.affectsConfiguration('allyward.aiReview')) {
+                void vscode.commands.executeCommand('setContext', 'allyward.aiAvailable', aiAvailable());
                 void aiReview.showIdle();
             }
         }),
@@ -115,7 +115,7 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
             if (uri && !shownInTab(uri)) forget(uri);
         }))
     );
-    void vscode.commands.executeCommand('setContext', 'allyproof.aiAvailable', aiAvailable());
+    void vscode.commands.executeCommand('setContext', 'allyward.aiAvailable', aiAvailable());
     if (lmAvailable) {
         context.subscriptions.push(
             vscode.lm.onDidChangeChatModels(() => void aiReview.showIdle()),

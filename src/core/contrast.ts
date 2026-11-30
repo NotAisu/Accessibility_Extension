@@ -8,7 +8,7 @@ import { criterionUrl } from './wcag';
 // static ancestor's inline style and Tailwind default palette and arbitrary-value classes. A Finding only when
 // both colors are certain and the WCAG 2.x ratio fails; otherwise Needs Review with the reason. No APCA.
 
-const PREFIX = 'allyproof/';
+const PREFIX = 'allyward/';
 const NORMAL_TEXT_RATIO = 4.5;
 const LARGE_TEXT_RATIO = 3;
 const NON_TEXT_RATIO = 3;

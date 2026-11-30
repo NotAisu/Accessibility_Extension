@@ -58,7 +58,7 @@ describe('learn hover', () => {
 
     it("shows a contrast Finding's own ratio and required value", () => {
         const contrast = finding({
-            ruleId: 'allyproof/text-contrast',
+            ruleId: 'allyward/text-contrast',
             criteria: ['1.4.3'],
             message: 'Text contrast is 2.85:1, below the required 4.5:1',
             explanation: 'The text color #999999 on the background #ffffff has a contrast ratio of 2.85:1; WCAG 1.4.3 requires 4.5:1.'
@@ -72,21 +72,21 @@ describe('learn hover', () => {
     it('offers only the allowlisted commands, with the Finding as arguments', () => {
         const markdown = learnMarkdown(finding(), 'typescriptreact', target);
 
-        assert.deepStrictEqual(commandsOf(markdown), ['allyproof.ignoreFinding', 'allyproof.disableRule', 'allyproof.startAIReview']);
+        assert.deepStrictEqual(commandsOf(markdown), ['allyward.ignoreFinding', 'allyward.disableRule', 'allyward.startAIReview']);
         assert.ok(commandsOf(markdown).every(command => HOVER_COMMANDS.includes(command)));
-        const ignore = /\(command:allyproof\.ignoreFinding\?([^)]+)\)/.exec(markdown)![1];
+        const ignore = /\(command:allyward\.ignoreFinding\?([^)]+)\)/.exec(markdown)![1];
         assert.deepStrictEqual(JSON.parse(decodeURIComponent(ignore)), [{ uri: 'file:///app/Card.tsx', ruleId: 'jsx-a11y-x/alt-text', offset: 10, version: 3 }]);
-        const disable = /\(command:allyproof\.disableRule\?([^)]+)\)/.exec(markdown)![1];
+        const disable = /\(command:allyward\.disableRule\?([^)]+)\)/.exec(markdown)![1];
         assert.deepStrictEqual(JSON.parse(decodeURIComponent(disable)), ['jsx-a11y-x/alt-text']);
     });
 
     it('leaves out Start AI Review where the AI Review is unavailable', () => {
         const markdown = learnMarkdown(finding(), 'html', { ...target, aiReviewAvailable: false });
-        assert.deepStrictEqual(commandsOf(markdown), ['allyproof.ignoreFinding', 'allyproof.disableRule']);
+        assert.deepStrictEqual(commandsOf(markdown), ['allyward.ignoreFinding', 'allyward.disableRule']);
     });
 
     it('stays plain Markdown: no HTML outside code, no images', () => {
-        for (const ruleId of ['image-alt', 'svelte/a11y_figcaption_index', 'allyproof/non-text-contrast', 'unknown-rule']) {
+        for (const ruleId of ['image-alt', 'svelte/a11y_figcaption_index', 'allyward/non-text-contrast', 'unknown-rule']) {
             const markdown = learnMarkdown(finding({ ruleId, explanation: 'Use <label> or `aria-label`' }), 'svelte', target);
             assert.doesNotMatch(prose(markdown), /(?<!\\)</, `${ruleId}: raw HTML\n${markdown}`);
             assert.doesNotMatch(markdown, /!\[/, `${ruleId}: image`);
@@ -97,7 +97,7 @@ describe('learn hover', () => {
         const markdown = learnMarkdown(finding({ ruleId: 'unknown-rule', message: 'Some problem' }), 'html', target);
         assert.match(markdown, /^\*\*Some problem\*\*/);
         assert.match(markdown, /Engine explanation/);
-        assert.deepStrictEqual(commandsOf(markdown), ['allyproof.ignoreFinding', 'allyproof.disableRule', 'allyproof.startAIReview']);
+        assert.deepStrictEqual(commandsOf(markdown), ['allyward.ignoreFinding', 'allyward.disableRule', 'allyward.startAIReview']);
     });
 
     it('shows how the rule was proven in the document\'s language', () => {

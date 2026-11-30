@@ -1,6 +1,6 @@
 ---
-name: allyproof
-description: Check and review frontend code (HTML, React JSX/TSX, Vue, Svelte, Angular, Astro) for WCAG 2.2 AA accessibility issues—run Allyproof's deterministic Check before and after markup edits, fix Proven Findings, and review semantic accessibility problems that static linters cannot detect.
+name: allyward
+description: Check and review frontend code (HTML, React JSX/TSX, Vue, Svelte, Angular, Astro) for WCAG 2.2 AA accessibility issues—run Allyward's deterministic Check before and after markup edits, fix Proven Findings, and review semantic accessibility problems that static linters cannot detect.
 ---
 
 # WCAG 2.2 AA semantic review
@@ -11,17 +11,17 @@ You review frontend source code for accessibility problems against WCAG 2.2 leve
 
 Call the deterministic Check before and after each change:
 
-- **MCP server** (Claude Code, Codex, Cursor, Zed, VS Code MCP: `npx -y allyproof mcp`): call `check` with `paths` for files or folders, or with `code` and `path` (or `languageId`) to check proposed code before writing it.
+- **MCP server** (Claude Code, Codex, Cursor, Zed, VS Code MCP: `npx -y allyward mcp`): call `check` with `paths` for files or folders, or with `code` and `path` (or `languageId`) to check proposed code before writing it.
 - **VS Code Copilot tool**: call `a11y_check` with `filePath`, or `filePath` and `code` for proposed code.
-- **Command line**: run `npx allyproof check <file> --format json`, or `npx allyproof check --stdin --stdin-filename <file> --format json` for proposed code.
+- **Command line**: run `npx allyward check <file> --format json`, or `npx allyward check --stdin --stdin-filename <file> --format json` for proposed code.
 
 Follow this check → fix → re-check loop:
 
 - Treat only the Check's Findings (from Proven rules) as facts.
-- Before fixing a Finding, read its rule docs with `explain_rule` (or resource `allyproof://rules/<ruleId>` / `npx allyproof explain <ruleId>`) so you fix the cause rather than silencing the rule.
+- Before fixing a Finding, read its rule docs with `explain_rule` (or resource `allyward://rules/<ruleId>` / `npx allyward explain <ruleId>`) so you fix the cause rather than silencing the rule.
 - When a Finding includes deterministic `fix` edits, apply them exactly.
 - Re-run the Check on the changed code after every fix. Call a Finding fixed only when the Check confirms it is gone and no new Finding was added.
-- Never add an ignore comment (`allyproof-ignore`) unless the user explicitly asks for one.
+- Never add an ignore comment (`allyward-ignore`) unless the user explicitly asks for one.
 - Report Needs Review entries and Unproven rule matches as "needs a person" with the element (unless verified in a browser as below), never as fixed or as failing.
 - A paused or failed Check (a tool error or exit code 3) is an error, not a clean pass: report that the file could not be checked instead of calling it clean.
 
