@@ -128,7 +128,11 @@ The AI Review and your own agent use the same Skill, [`skills/allyward/SKILL.md`
 For coding agents with browser automation tools (Playwright, preview tools or DevTools), this repository also includes an optional rendered browser audit Skill, [`skills/allyward-browser-audit/SKILL.md`](skills/allyward-browser-audit/SKILL.md) (`allyward-browser-audit`). It runs the static Check first and fixes Proven Findings before auditing the running app, separating deterministic DOM/style measurements (1.4.3/1.4.11 contrast, 2.5.8 target size, 2.4.7/2.4.11 focus visible and not obscured, 1.4.10 reflow at 320px, computed accessibility tree, modal focus traps and live regions) from visual AI judgment. Copy `skills/allyward-browser-audit` alongside `skills/allyward` in your agent's skills folder; Claude Code installs both with the plugin.
 
 - **MCP server (`npx allyward mcp`)**: runs over stdio with no network requests, no AI and no file writes. It exposes `check` (files, folders with summary + `limit`, or proposed `code`), `explain_rule`, `list_rules`, each rule's docs as `allyward://rules/<ruleId>` and the Skill as the `allyward_review` prompt. Paths stay inside the client's MCP roots (or the project root when the client sends none); symlinks leaving a root are rejected.
-- **Claude Code**: this repository is a Claude Code plugin (`.claude-plugin/plugin.json`, `.mcp.json` and `skills/allyward/SKILL.md`) that installs the pinned MCP server and the Skill together. Or copy `skills/allyward` into `.claude/skills/allyward/`.
+- **Claude Code**: this repository is a Claude Code plugin and its own marketplace (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `.mcp.json` and `skills/allyward/SKILL.md`) that installs the pinned MCP server and the Skill together:
+  ```
+  /plugin install allyward --marketplace NotAisu/allyward
+  ```
+  Or copy `skills/allyward` into `.claude/skills/allyward/`.
 - **Codex**: add the MCP server in `~/.codex/config.toml` (or `.codex/config.toml`) and copy `skills/allyward` into `.agents/skills/allyward/`:
   ```toml
   [mcp_servers.allyward]
