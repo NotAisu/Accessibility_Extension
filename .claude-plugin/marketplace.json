@@ -1,0 +1,19 @@
+{
+  "name": "allyward",
+  "owner": {
+    "name": "NotAisu",
+    "url": "https://github.com/NotAisu"
+  },
+  "metadata": {
+    "description": "Allyward: WCAG 2.2 AA accessibility checks for HTML, React, Vue, Svelte, Angular and Astro."
+  },
+  "plugins": [
+    {
+      "name": "allyward",
+      "source": "./",
+      "description": "Check HTML, React, Vue, Svelte, Angular and Astro code against WCAG 2.2 AA with the deterministic Check and a verified fix loop.",
+      "homepage": "https://notaisu.github.io/allyward/",
+      "category": "development"
+    }
+  ]
+}
