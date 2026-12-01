@@ -1,6 +1,6 @@
 ---
 name: allyward-browser-audit
-description: Run a two-stage WCAG 2.2 AA audit on a running web app: fix Allyward static Check Findings first, then separate deterministic browser DOM/style measurements from visual AI judgment.
+description: Run a two-stage WCAG 2.2 AA audit on a running web app. Fix Allyward static Check Findings first, then separate deterministic browser DOM/style measurements from visual AI judgment.
 ---
 
 # WCAG 2.2 AA rendered browser audit

@@ -195,6 +195,14 @@ describe('Official MCP Registry descriptor (#110)', () => {
 });
 
 describe('Plugin repository for the plugin directories (#113)', () => {
+    it('keeps each Skill description a plain YAML scalar, which the plugin directory parses strictly', () => {
+        for (const name of fs.readdirSync(path.join(root, 'skills'))) {
+            const description = /^description: (.+)$/m.exec(fs.readFileSync(path.join(root, 'skills', name, 'SKILL.md'), 'utf-8'))?.[1] ?? '';
+            // ": " starts a mapping and " #" a comment in a plain scalar
+            assert.ok(description && !/: | #/.test(description), `${name}: quote the description or drop its ": " and " #"`);
+        }
+    });
+
     it('writes the plugin, both Skills and a README pinned to the release, and drops files the plugin no longer has', () => {
         const target = fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-plugin-'));
         try {
