@@ -127,9 +127,16 @@ describe('Static documentation site, llms.txt and Pages workflow (#112)', () => 
     });
 
     it('keeps site/index.html strictly static with zero scripts, zero trackers/CDNs, and links to llms.txt', () => {
-        const html = fs.readFileSync(indexHtmlPath, 'utf-8');
+        const page = fs.readFileSync(indexHtmlPath, 'utf-8');
+        // Structured data for search engines is inert JSON, and the canonical link names the page itself; neither loads anything
+        const structuredData = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(page);
+        assert.ok(structuredData, 'site/index.html must describe Allyward as JSON-LD structured data');
+        assert.strictEqual((JSON.parse(structuredData[1]) as { name: string }).name, 'Allyward');
+        const html = page
+            .replace(structuredData[0], '')
+            .replace('<link rel="canonical" href="https://notaisu.github.io/allyward/">', '');
 
-        assert.doesNotMatch(html, /<script\b/i, 'site/index.html must contain zero <script> tags');
+        assert.doesNotMatch(html, /<script\b/i, 'site/index.html must contain zero executable <script> tags');
         assert.doesNotMatch(
             html,
             /googletagmanager|google-analytics|gtag|plausible|fathom|posthog|segment\.com|mixpanel|clarity\.ms|cloudflareinsights|fonts\.googleapis|fonts\.gstatic|cdn\.jsdelivr|unpkg\.com|cdnjs\.cloudflare/i,

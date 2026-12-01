@@ -67,7 +67,7 @@ export function renderCoverageHtml(rows: CoverageRow[]): string {
 
     return [
         `        <p class="cov-summary">${rows.length} WCAG 2.2 A and AA criteria (4.1.1 Parsing is obsolete and excluded): <strong>${counts.Check} Check</strong> · <strong>${counts['AI Review']} AI Review</strong> · <strong>${counts['Browser audit']} Browser audit</strong> · <strong>${counts.Person} Person</strong>.</p>`,
-        '        <div class="table-wrap">',
+        '        <div class="table-wrap" tabindex="0" role="region" aria-label="WCAG 2.2 coverage map, scrollable">',
         '          <table class="coverage-table">',
         '            <caption>WCAG 2.2 Level A and AA coverage map by primary verification layer</caption>',
         '            <thead>',
