@@ -1,7 +1,9 @@
 import * as assert from 'assert';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { buildNpmManifest, type RootManifest } from '../../scripts/npm-package';
+import { writePluginRepo } from '../../scripts/plugin-repo';
 
 const root = path.join(__dirname, '..', '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8')) as RootManifest & { publisher: string };
@@ -188,6 +190,27 @@ describe('Official MCP Registry descriptor (#110)', () => {
             for (const spelling of spellings) {
                 assert.strictEqual(spelling, mcpName.split('/')[0], `${file} spells the registry namespace as ${spelling}`);
             }
+        }
+    });
+});
+
+describe('Plugin repository for the plugin directories (#113)', () => {
+    it('writes the plugin, both Skills and a README pinned to the release, and drops files the plugin no longer has', () => {
+        const target = fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-plugin-'));
+        try {
+            fs.mkdirSync(path.join(target, '.git'));
+            fs.writeFileSync(path.join(target, 'stale.md'), '');
+            writePluginRepo(target);
+            for (const file of ['.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', '.mcp.json', 'skills/allyward/SKILL.md', 'skills/allyward-browser-audit/SKILL.md', 'LICENSE']) {
+                assert.strictEqual(fs.readFileSync(path.join(target, file), 'utf-8'), fs.readFileSync(path.join(root, file), 'utf-8'), file);
+            }
+            assert.ok(fs.existsSync(path.join(target, '.git')));
+            assert.ok(!fs.existsSync(path.join(target, 'stale.md')));
+            const readme = fs.readFileSync(path.join(target, 'README.md'), 'utf-8');
+            assert.ok(readme.includes(`allyward@${plugin.version} mcp`));
+            assert.ok(readme.includes('/plugin install allyward --marketplace NotAisu/allyward-plugin'));
+        } finally {
+            fs.rmSync(target, { recursive: true, force: true });
         }
     });
 });

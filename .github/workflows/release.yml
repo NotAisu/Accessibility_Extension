@@ -126,6 +126,21 @@ jobs:
             echo "The MCP Registry does not find $package@$version on npm yet (attempt $attempt of $attempts); retrying in 30s"
             sleep 30
           done
+      # The plugin directories take a repository of at most 10,000 files, so the plugin also lives in the small
+      # NotAisu/allyward-plugin (#113). PLUGIN_DEPLOY_KEY on the release environment is its write deploy key
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: NotAisu/allyward-plugin
+          ssh-key: ${{ secrets.PLUGIN_DEPLOY_KEY }}
+          path: plugin-repo
+      - working-directory: plugin-repo
+        run: |
+          npx ts-node ../scripts/plugin-repo.ts .
+          git add -A
+          git diff --cached --quiet && { echo "allyward-plugin is already at this release"; exit 0; }
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Allyward ${GITHUB_REF_NAME#v}"
+          git push
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

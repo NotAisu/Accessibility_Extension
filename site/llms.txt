@@ -43,7 +43,7 @@ Allyward checks source code statically while you write, in CI, or inside coding 
 - Optional Rendered Browser Audit Skill (for agents with Playwright/preview/DevTools): `skills/allyward-browser-audit/SKILL.md` (https://github.com/NotAisu/allyward/blob/main/skills/allyward-browser-audit/SKILL.md)
 
 ### Claude Code Plugin
-- Manifest: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `.mcp.json` in `NotAisu/allyward`; install with `/plugin install allyward --marketplace NotAisu/allyward`
+- Manifest: `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` and `.mcp.json` in `NotAisu/allyward`, copied by each release to `NotAisu/allyward-plugin`; install with `/plugin install allyward --marketplace NotAisu/allyward-plugin`
 - Bundles the pinned stdio MCP server (`npx -y allyward@1.0.0 mcp`), `skills/allyward/SKILL.md`, and `skills/allyward-browser-audit/SKILL.md`.
 
 ### Cursor Plugin
