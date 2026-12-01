@@ -97,7 +97,6 @@ jobs:
           fi
           curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.16/mcp-publisher_linux_amd64.tar.gz" \
             | tar -xz mcp-publisher
-          ./mcp-publisher login github-oidc
           # The registry validates against npm, which can take minutes to show the version npm publish just pushed:
           # wait for npm to serve it, then retry publishing while the registry's own npm lookup still lags behind.
           # One budget (attempts, 30s apart) for both waits
@@ -110,6 +109,8 @@ jobs:
             sleep 30
           done
           for attempt in $(seq "$attempts"); do
+            # The registry token expires within minutes, so log in right before each attempt, not before the npm wait
+            ./mcp-publisher login github-oidc
             if output=$(./mcp-publisher publish 2>&1); then
               echo "$output"
               exit 0
