@@ -5,6 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Allyward — Accessible code, verified before it ships</title>
   <meta name="description" content="Local, offline WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular, and Astro. 57 Proven rules, zero false alarms, VS Code, CLI, local stdio MCP, and GitHub Action.">
+  <link rel="canonical" href="https://notaisu.github.io/allyward/">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <meta name="theme-color" content="#1b2a4a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Allyward">
+  <meta property="og:url" content="https://notaisu.github.io/allyward/">
+  <meta property="og:title" content="Allyward — Accessible code, verified before it ships">
+  <meta property="og:description" content="Free, offline WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular, and Astro in VS Code, the CLI, CI, and AI coding agents.">
+  <meta property="og:image" content="https://notaisu.github.io/allyward/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Allyward logo with the tagline: Accessible code, verified before it ships. WCAG 2.2 AA checks for VS Code, CLI, CI and AI agents.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Allyward",
+    "alternateName": "allyward",
+    "description": "Free, offline WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular, and Astro in VS Code, the CLI, CI, and AI coding agents.",
+    "url": "https://notaisu.github.io/allyward/",
+    "image": "https://notaisu.github.io/allyward/og.png",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Windows, macOS, Linux",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Duc Lâm Nguyen", "url": "https://github.com/NotAisu" },
+    "codeRepository": "https://github.com/NotAisu/allyward",
+    "sameAs": [
+      "https://github.com/NotAisu/allyward",
+      "https://marketplace.visualstudio.com/items?itemName=aisu.allyward",
+      "https://open-vsx.org/extension/aisu/allyward",
+      "https://www.npmjs.com/package/allyward"
+    ]
+  }
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -48,8 +86,8 @@
         --text-muted: #98989d;
         --accent: #60a5fa;
         --accent-hover: #93c5fd;
-        --accent-pill: #3b82f6;
-        --accent-pill-hover: #60a5fa;
+        --accent-pill: #2563eb;
+        --accent-pill-hover: #1d4ed8;
         --proven: #34d399;
         --proven-soft: rgba(52, 211, 153, 0.12);
         --review: #fbbf24;
@@ -84,7 +122,7 @@
 
     a:hover { color: var(--accent-hover); }
 
-    a:focus-visible, summary:focus-visible {
+    a:focus-visible, summary:focus-visible, pre:focus-visible, .table-wrap:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 3px;
       border-radius: 6px;
@@ -127,6 +165,15 @@
       background: color-mix(in srgb, var(--bg) 84%, transparent);
       backdrop-filter: saturate(180%) blur(18px);
       border-bottom: 1px solid var(--border);
+    }
+
+    /* Keep focused elements clear of the sticky header (WCAG 2.4.11) */
+    html { scroll-padding-top: 5.5rem; }
+
+    /* Where the navigation wraps, a sticky header would cover too much of the screen */
+    @media (max-width: 60rem) {
+      .site-header { position: static; }
+      html { scroll-padding-top: 1rem; }
     }
 
     .header-inner {
@@ -383,7 +430,7 @@
     }
 
     .crest-art .g { color: #34d399; font-weight: 700; }
-    .crest-art .d { color: #475569; }
+    .crest-art .d { color: #64748b; }
 
     .term-panel {
       min-width: 0;
@@ -932,7 +979,7 @@
           </div>
         </div>
 
-        <div class="sculpture" aria-label="Live example of Allyward terminal check distinguishing verified Findings from Needs Review">
+        <div class="sculpture" role="figure" aria-label="Live example of Allyward terminal check distinguishing verified Findings from Needs Review">
           <div class="sculpture-bar">
             <span class="win-dots" aria-hidden="true">
               <span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span>
@@ -988,7 +1035,7 @@
             <span class="badge proven">Verified Findings</span>
             <div>
               <div class="tile-stat">57 Proven rules</div>
-              <h3>Zero false positives across 5,613 real cases.</h3>
+              <h3>Zero false positives across 4,987 labelled cases.</h3>
               <p>Every blocking rule is independently tested per language against W3C accessibility test suites and real open-source components before it is allowed to fail a build.</p>
             </div>
           </div>
@@ -1027,28 +1074,28 @@
           <div class="tile span-6">
             <h3>VS Code &amp; Open VSX</h3>
             <p>Live inline diagnostics as you type, deterministic quick fixes, Findings tree, built-in Copilot <code>a11y_check</code> tool, and opt-in AI Review (Copilot, Ollama, or LM Studio).</p>
-            <pre><code>code --install-extension aisu.allyward</code></pre>
+            <pre tabindex="0"><code>code --install-extension aisu.allyward</code></pre>
             <p><a href="https://marketplace.visualstudio.com/items?itemName=aisu.allyward">VS Code Marketplace</a> · <a href="https://open-vsx.org/extension/aisu/allyward">Open VSX (Cursor, Windsurf, VSCodium)</a></p>
           </div>
 
           <div class="tile span-6">
             <h3>Command Line (Node 24.15+)</h3>
             <p>Check an entire repo, staged Git files, or a PR diff with text, JSON, SARIF 2.1.0, or Markdown report output and baselining for legacy codebases.</p>
-            <pre><code>npx allyward check .</code></pre>
+            <pre tabindex="0"><code>npx allyward check .</code></pre>
             <p>Also: <code>--staged</code>, <code>--changed origin/main --format sarif</code>, <code>--format markdown</code>, <code>baseline</code>, <code>explain</code></p>
           </div>
 
           <div class="tile tile-dark span-6">
             <h3>Local stdio MCP for Coding Agents</h3>
             <p>Offline, read-only MCP server with <code>check</code> (files, folders, or proposed code before writing), <code>explain_rule</code>, <code>list_rules</code>, and the <code>allyward_review</code> prompt.</p>
-            <pre><code>npx -y allyward@1.0.0 mcp</code></pre>
+            <pre tabindex="0"><code>npx -y allyward@1.0.0 mcp</code></pre>
             <p>Works with Claude Code, Cursor, Codex, VS Code, Windsurf, Cline, Roo Code, Zed, and Gemini CLI.</p>
           </div>
 
           <div class="tile span-6">
             <h3>GitHub Action</h3>
             <p>Checks pull request diffs automatically, blocks on verified Findings, and uploads SARIF alerts directly to GitHub Code Scanning.</p>
-            <pre><code>uses: NotAisu/allyward@v1.0.0</code></pre>
+            <pre tabindex="0"><code>uses: NotAisu/allyward@v1.0.0</code></pre>
             <p>Inputs: <code>base</code>, <code>paths</code>, <code>baseline</code>, <code>fail-on</code>, <code>upload-sarif</code></p>
           </div>
         </div>
@@ -1085,7 +1132,7 @@
 
         <!-- COVERAGE_MAP:START -->
         <p class="cov-summary">55 WCAG 2.2 A and AA criteria (4.1.1 Parsing is obsolete and excluded): <strong>11 Check</strong> · <strong>10 AI Review</strong> · <strong>15 Browser audit</strong> · <strong>19 Person</strong>.</p>
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="WCAG 2.2 coverage map, scrollable">
           <table class="coverage-table">
             <caption>WCAG 2.2 Level A and AA coverage map by primary verification layer</caption>
             <thead>
@@ -1545,7 +1592,7 @@
           <p>Allyward pairs naturally with rendered browser testing by catching high-precision WCAG 2.2 source issues offline across seven frameworks under an MIT license.</p>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tool comparison, scrollable">
           <table>
             <caption>Comparison of Allyward with common accessibility tools</caption>
             <thead>
@@ -1604,7 +1651,7 @@
           <p>Every commit runs the full accuracy suite on both source and unpacked release bundles. You can also benchmark how your own coding agent performs with and without Allyward locally.</p>
         </div>
 
-        <pre><code>npm run bundle
+        <pre tabindex="0"><code>npm run bundle
 npm run eval:agent -- --dry-run --limit 1
 npm run eval:agent -- --claude sonnet --limit 1</code></pre>
 

@@ -161,7 +161,7 @@ describe('Official MCP Registry descriptor (#110)', () => {
             url: 'https://github.com/NotAisu/allyward',
             source: 'github'
         });
-        assert.match(server.websiteUrl, /^https:\/\/github\.com\/NotAisu\/allyward/);
+        assert.strictEqual(server.websiteUrl, 'https://notaisu.github.io/allyward/');
 
         assert.strictEqual(server.packages.length, 1);
         const [pkg] = server.packages;

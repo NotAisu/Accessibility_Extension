@@ -5,6 +5,7 @@
 [![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyward&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHl3YXJkQDEuMC4wIiwibWNwIl19)
 [![npm](https://img.shields.io/npm/v/allyward?logo=npm&color=CB3837)](https://www.npmjs.com/package/allyward)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Website](https://img.shields.io/badge/website-allyward-1b2a4a)](https://notaisu.github.io/allyward/)
 
 **Find accessibility barriers in your frontend code while you write it: in VS Code, in your commit hook and CI, and in your AI coding agent.**
 

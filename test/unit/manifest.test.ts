@@ -145,7 +145,7 @@ describe('manifest', () => {
         for (const keyword of requiredKeywords) {
             assert.ok(npmManifest.keywords.includes(keyword), `missing npm keyword: ${keyword}`);
         }
-        assert.match(npmManifest.homepage, /^https:\/\/github\.com\/NotAisu\/allyward/);
+        assert.strictEqual(npmManifest.homepage, 'https://notaisu.github.io/allyward/');
     });
 
     it('gives the GitHub Action valid Marketplace branding', () => {
