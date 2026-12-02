@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "findings": [
+    {
+      "ruleId": "image-alt",
+      "file": "baselined.html",
+      "element": "<img src=\"old.png\">",
+      "count": 1
+    }
+  ]
+}

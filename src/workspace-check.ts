@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
 import ignore, { Ignore } from 'ignore';
 import type { CheckOutcome } from './analysis-worker';
-import { AnalysisDocument, AnalysisOptions, checkLanguageId, isChecked } from './core/analysis';
+import { AnalysisDocument, AnalysisOptions, checkLanguageId, Finding, isChecked } from './core/analysis';
 import { workspaceLanguageId } from './core/languages';
 import type { ReportFile } from './core/report';
 import { checkedFile } from './cli/output';
@@ -51,12 +51,15 @@ export interface WorkspaceFile {
     path: string;
 }
 
+/** A Check that ran to its end or paused, as the workspace Check shows it. */
+export type ShownOutcome = CheckOutcome & { status: 'done' | 'paused' };
+
 export interface WorkspaceCheckHost {
     read(file: WorkspaceFile): Promise<string>;
     options(file: WorkspaceFile): AnalysisOptions;
     check(file: WorkspaceFile, document: AnalysisDocument): Promise<CheckOutcome>;
     /** Shows the outcome of the file's Check, of exactly `text`. */
-    report(file: WorkspaceFile, text: string, outcome: CheckOutcome & { status: 'done' | 'paused' }): void;
+    report(file: WorkspaceFile, text: string, outcome: ShownOutcome): void | Promise<void>;
     /** Removes the results of a file that is no longer part of the workspace Check. */
     remove(uri: string): void;
 }
@@ -145,7 +148,7 @@ export class WorkspaceCheck {
         if (this.checked.get(file.uri) === fingerprint) return 'unchanged';
         const outcome = await this.host.check(file, document);
         if (outcome.status === 'dropped') return 'skipped';
-        this.host.report(file, text, outcome);
+        await this.host.report(file, text, outcome);
         // A paused file is checked again on the next run, unless its own size made it overrun the deadline
         this.checked.set(file.uri, outcome.status === 'done' || outcome.deadlineExceeded ? fingerprint : '');
         return outcome.status === 'done' ? 'checked' : 'paused';
@@ -163,6 +166,8 @@ export interface ReportCheckHost {
     check(file: WorkspaceFile, document: AnalysisDocument): Promise<CheckOutcome>;
     /** The path the report names the file by. */
     relative(file: WorkspaceFile): string;
+    /** Which of the file's Findings, in `text`, its baseline covers; none without it. */
+    baselined?(file: WorkspaceFile, text: string, findings: Finding[]): boolean[] | Promise<boolean[]>;
 }
 
 /**
@@ -183,7 +188,8 @@ export async function checkForReport(files: WorkspaceFile[], host: ReportCheckHo
         }
         const languageId = workspaceLanguageId(file.path);
         if (languageId === undefined) continue;
-        const output = await checkedFile(host.relative(file), checkLanguageId(languageId, file.path), text, document => host.check(file, document));
+        const output = await checkedFile(host.relative(file), checkLanguageId(languageId, file.path), text, document => host.check(file, document),
+            host.baselined && (result => host.baselined!(file, text, result.findings)));
         if (output) report.push(output);
     }
     run.progress(files.length, files.length);

@@ -1,9 +1,11 @@
 import * as vscode from 'vscode';
 import { AnalysisWorker, CheckOutcome, EngineUsage, WorkerLog } from './analysis-worker';
 import { CheckSchedule } from './check-schedule';
-import { AnalysisDocument, AnalysisOptions, checkLanguageId, Finding, RuleSetting } from './core/analysis';
+import { AnalysisDocument, AnalysisOptions, AnalysisResult, checkLanguageId, Finding, RuleSetting } from './core/analysis';
+import type { EditorBaseline } from './editor-baseline';
 import type { FindingsTree } from './findings-tree';
 import { diagnosticMessage, HOVER_COMMANDS, learnMarkdown } from './learn-hover';
+import { positionAtIn } from './text-positions';
 
 export const CHECK_SOURCE = 'Allyward';
 
@@ -22,11 +24,16 @@ export interface Reported {
 export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable {
     readonly collection = vscode.languages.createDiagnosticCollection('allyward');
     private readonly reported = new Map<string, { version: number; text: string; findings: Reported[] }>();
+    // Each file's last Check before the baseline hides anything, filtered again when the baseline changes; replaced by
+    // every newer Check or showing, so only the latest one lands
+    private readonly checkResults = new Map<string, { document: vscode.TextDocument; version: number; text: string; result: AnalysisResult }>();
+    // The files whose Check this class shows, paused or not
+    private readonly shownFiles = new Set<string>();
     private worker: AnalysisWorker | undefined;
     private readonly schedule = new CheckSchedule();
     private agentRequests = 0;
 
-    constructor(private readonly tree: FindingsTree, private readonly aiAvailable: () => boolean) {}
+    constructor(private readonly tree: FindingsTree, private readonly aiAvailable: () => boolean, private readonly baseline: EditorBaseline) {}
 
     /** Starts the analysis worker from its bundled script; the worker thread spawns on the first Check. */
     start(workerScript: string, log: WorkerLog): void {
@@ -50,17 +57,45 @@ export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable
         this.schedule.measured(uri, outcome);
         if (outcome.status === 'dropped' || document.isClosed || document.version !== version) return;
         this.schedule.checked(uri, version);
+        this.shownFiles.add(uri);
+        // A paused Check keeps its state; a baseline change has nothing to filter again
+        if (outcome.status === 'paused') this.checkResults.delete(uri);
         // The schedule now checks a file that overran its deadline on save only
         if (outcome.status === 'paused' && outcome.deadlineExceeded) return this.tree.setCheckedOnSave(document.uri, outcome.reason);
         if (outcome.status === 'paused') return this.tree.setPaused(document.uri, outcome.reason);
-        this.tree.setCheck(document, outcome.result);
-        const { findings } = outcome.result;
+        this.checkResults.set(uri, { document, version, text, result: outcome.result });
+        await this.show(uri);
+    }
 
-        const reported = findings.map(finding => ({
-            range: new vscode.Range(document.positionAt(finding.range.start), document.positionAt(finding.range.end)),
+    /** Shows every file's last Check again, after the baseline or the setting that hides baselined Findings changed. */
+    async baselineChanged(): Promise<void> {
+        // A file edited since its Check keeps its shifted diagnostics; its next Check applies the baseline
+        await Promise.all([...this.checkResults].filter(([, { document, version }]) => document.version === version).map(([uri]) => this.show(uri)));
+    }
+
+    /** Whether this file's own Check shows it in the tree, rather than the workspace Check. */
+    shows(uri: vscode.Uri): boolean {
+        return this.shownFiles.has(uri.toString());
+    }
+
+    // Shows the file's last Check without the Findings the committed baseline covers (#39), in editor and tree, with
+    // positions in the text it checked
+    private async show(uri: string): Promise<void> {
+        const last = this.checkResults.get(uri);
+        if (!last) return;
+        const checked = { ...last };
+        this.checkResults.set(uri, checked);
+        const { document, version, text } = checked;
+        const result = await this.baseline.shown(document.uri, text, checked.result);
+        // A newer Check or showing, or a closed file, replaced it meanwhile
+        if (this.checkResults.get(uri) !== checked) return;
+        const positionAt = positionAtIn(text);
+        this.tree.setCheck({ uri: document.uri, positionAt }, result);
+        const reported = result.findings.map(finding => ({
+            range: new vscode.Range(positionAt(finding.range.start), positionAt(finding.range.end)),
             finding
         }));
-        this.reported.set(document.uri.toString(), { version, text, findings: reported });
+        this.reported.set(uri, { version, text, findings: reported });
         this.collection.set(document.uri, reported.map(({ range, finding }) => toDiagnostic(range, finding)));
     }
 
@@ -119,6 +154,8 @@ export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable
     }
 
     delete(uri: vscode.Uri): void {
+        this.checkResults.delete(uri.toString());
+        this.shownFiles.delete(uri.toString());
         this.reported.delete(uri.toString());
         this.schedule.delete(uri.toString());
         this.collection.delete(uri);
@@ -144,6 +181,8 @@ export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable
         this.worker?.dispose();
         this.collection.dispose();
         this.reported.clear();
+        this.checkResults.clear();
+        this.shownFiles.clear();
     }
 }
 
