@@ -2,7 +2,7 @@
   "name": "allyward",
   "displayName": "Allyward – WCAG 2.2 Accessibility Checker",
   "description": "Check HTML, React, Vue, Svelte, Angular and Astro code against WCAG 2.2 AA while you type, with optional AI Review. No telemetry, no account.",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "publisher": "aisu",
   "license": "MIT",
   "pricing": "Free",
@@ -93,6 +93,11 @@
       {
         "command": "allyward.exportReport",
         "title": "Export Check Report",
+        "category": "Allyward"
+      },
+      {
+        "command": "allyward.toggleBaselinedFindings",
+        "title": "Toggle Baselined Findings",
         "category": "Allyward"
       },
       {
@@ -204,6 +209,11 @@
           "group": "report"
         },
         {
+          "command": "allyward.toggleBaselinedFindings",
+          "when": "view == allyward.findings && workspaceFolderCount != 0",
+          "group": "report"
+        },
+        {
           "command": "allyward.filterFindings",
           "when": "view == allyward.findings",
           "group": "navigation"
@@ -307,6 +317,12 @@
           "type": "boolean",
           "default": false,
           "description": "Also start an AI Review of the active file when it is saved. Off by default: code is only sent to the AI provider when you start a review."
+        },
+        "allyward.hideBaselinedFindings": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Hide the Findings that the repository's `.allyward-baseline.json` covers, in the editor and the Findings view, as `allyward check` passes them. Export Check Report still lists them, marked baselined."
         },
         "allyward.rules": {
           "type": "object",

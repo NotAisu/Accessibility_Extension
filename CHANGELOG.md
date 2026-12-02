@@ -2,6 +2,14 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
+## 1.2.0
+
+### Baseline in the editor
+
+- The editor reads the `.allyward-baseline.json` (or the old `.allyproof-baseline.json`) that `npx allyward baseline` writes at the repository root, also when you open a folder inside the repository, and hides the Findings it covers in the Problems panel, the editor and the Findings tree, matched as `allyward check` matches them. Changes to the file apply at once; a file that cannot be read shows a warning and hides nothing.
+- New setting `allyward.hideBaselinedFindings` (on by default) and command **Allyward: Toggle Baselined Findings**, also in the Findings view's menu, to show them again.
+- **Export Check Report** marks baselined Findings as the command line's Markdown report does: they are listed, marked baselined, and do not block.
+
 ## 1.0.0
 
 ### Renamed from Allyproof

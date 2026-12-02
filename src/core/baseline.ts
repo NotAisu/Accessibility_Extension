@@ -1,5 +1,5 @@
-import type { Finding } from '../core/analysis';
-import { currentRuleId } from '../core/ignore';
+import type { Finding } from './analysis';
+import { currentRuleId } from './ignore';
 
 /** A committed baseline: the Findings a legacy project accepts for now, so only new ones block. */
 export interface Baseline {
@@ -54,6 +54,12 @@ export function matchBaseline(baseline: Baseline, findings: Omit<BaselineEntry, 
     return { baselined, fixed };
 }
 
+/** Which of one file's Findings the baseline covers; none without a baseline. `file` is the path the baseline names it by. */
+export function baselinedIn(baseline: Baseline | undefined, file: string, text: string, findings: Pick<Finding, 'ruleId' | 'range'>[]): boolean[] {
+    if (!baseline) return findings.map(() => false);
+    return matchBaseline(baseline, findings.map(f => ({ ruleId: f.ruleId, file, element: elementOf(text, f) })), new Set()).baselined;
+}
+
 /** A baseline read from its file, its rule ids named as they are now; anything else is a configuration error the caller reports. */
 export function parseBaseline(text: string): Baseline {
     const value = JSON.parse(text) as Partial<Baseline>;
@@ -62,4 +68,15 @@ export function parseBaseline(text: string): Baseline {
         throw new Error('not an Allyward baseline (version 1)');
     }
     return { version: 1, findings: value.findings.map(entry => ({ ...entry, ruleId: currentRuleId(entry.ruleId) })) };
+}
+
+/**
+ * The folder a baseline names files from, as `git rev-parse --show-toplevel` finds it for the command line: the
+ * nearest of `dir` and its parents that holds `.git`, else `dir` itself. Paths are POSIX, as in a URI.
+ */
+export async function repositoryRootOf(dir: string, hasGit: (dir: string) => Promise<boolean>): Promise<string> {
+    for (let candidate = dir; ; candidate = candidate.slice(0, candidate.lastIndexOf('/')) || '/') {
+        if (await hasGit(candidate)) return candidate;
+        if (candidate === '/' || !candidate.includes('/')) return dir;
+    }
 }

@@ -1,8 +1,8 @@
 # Allyward – WCAG 2.2 Accessibility Checker
 
 [![Install in VS Code](https://img.shields.io/visual-studio-marketplace/v/aisu.allyward?label=VS%20Code%20Marketplace&logo=visualstudiocode&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=aisu.allyward)
-[![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=allyward&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22allyward%401.0.0%22%2C%22mcp%22%5D%7D)
-[![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyward&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHl3YXJkQDEuMC4wIiwibWNwIl19)
+[![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=allyward&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22allyward%401.2.0%22%2C%22mcp%22%5D%7D)
+[![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyward&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHl3YXJkQDEuMi4wIiwibWNwIl19)
 [![npm](https://img.shields.io/npm/v/allyward?logo=npm&color=CB3837)](https://www.npmjs.com/package/allyward)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Website](https://img.shields.io/badge/website-allyward-1b2a4a)](https://notaisu.github.io/allyward/)
@@ -62,7 +62,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0
-  - uses: NotAisu/allyward@v1.0.0
+  - uses: NotAisu/allyward@v1.2.0
 ```
 
 **Allyward: Set Up Commit Check** in the editor adds the check to lefthook, Husky, lint-staged, pre-commit or a plain Git hook for you. Details: [Block inaccessible commits](#block-inaccessible-commits).
@@ -72,7 +72,7 @@ steps:
 Give your agent the Check as an MCP server, so it verifies its own fixes before writing them:
 
 ```sh
-npx -y allyward@1.0.0 mcp
+npx -y allyward@1.2.0 mcp
 ```
 
 Use the install badges above for VS Code and Cursor, or see [Use the Skill and MCP server in your own agent](#use-the-skill-and-mcp-server-in-your-own-agent) for Claude Code, Codex, Windsurf, Cline, Roo Code, Zed and Gemini CLI.
@@ -99,6 +99,7 @@ Allyward helps you find accessibility barriers early. It is not a WCAG conforman
 - **Static contrast**: where both colors are certain from literal values (inline styles, Tailwind's default palette and arbitrary values), a contrast below the WCAG 2.x ratio is reported with the measured ratio, under Needs Review until the rule is a Proven rule.
 - **Quick fixes**: deterministic fixes for problems with exactly one right edit, such as removing `aria-hidden` from `<body>`. Fix on save is opt-in (`allyward.check.fixOnSave`, off by default).
 - **Findings tree**: an Activity Bar view grouped by file and criterion, filtered by Check, AI and Needs Review, plus a status bar summary of the current file. **Check Workspace** checks every supported file in the project.
+- **Baseline in the editor**: the Findings that the committed `.allyward-baseline.json` covers (written by `npx allyward baseline`) are hidden in the editor and the Findings tree, as `allyward check` passes them, so only new Findings show. **Toggle Baselined Findings** in the Findings view's menu, or `allyward.hideBaselinedFindings`, shows them again. Export Check Report always lists them, marked baselined.
 - **Ignore and configure**: ignore one Finding with a comment (`<!-- allyward-ignore image-alt -->`, in JSX `{/* allyward-ignore … */}`), turn rules off or change their severity in `allyward.rules`, and map your components to the native elements they render in `allyward.components`. Ignoring a Finding and disabling its rule are offered in the lightbulb.
 - **AI Review** (optional): reviews the current file or selection for semantic problems with GitHub Copilot (including models you added to Copilot with your own key) or a local model through LM Studio or Ollama. With Copilot it uses the cheapest capable model your plan offers: Claude Haiku 5.5, then GPT-6 Luna, GPT-5.6 Luna or GPT-5 mini. A Relevance Gate sends only regions with markup that changed since the last review. Its Findings appear as information marked "AI".
 - **AI fixes**: every Finding has a "Fix with AI" quick fix, never the preferred one. The Check re-runs on the proposed edit and discards a fix that adds Findings; the fix is then shown as a diff you apply or discard.
@@ -138,7 +139,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
   ```toml
   [mcp_servers.allyward]
   command = "npx"
-  args = ["-y", "allyward@1.0.0", "mcp"]
+  args = ["-y", "allyward@1.2.0", "mcp"]
   ```
 - **Cursor**: this repository is a Cursor plugin (`.cursor-plugin/plugin.json`, `.cursor/rules/allyward.mdc` and `skills/allyward/SKILL.md`) that bundles the pinned MCP server, the Skill and the check-first rule. Or use the one-click **Install MCP in Cursor** badge above, or add to `.cursor/mcp.json`:
   ```json
@@ -146,7 +147,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.0.0", "mcp"]
+        "args": ["-y", "allyward@1.2.0", "mcp"]
       }
     }
   }
@@ -157,7 +158,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.0.0", "mcp"]
+        "args": ["-y", "allyward@1.2.0", "mcp"]
       }
     }
   }
@@ -168,7 +169,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.0.0", "mcp"]
+        "args": ["-y", "allyward@1.2.0", "mcp"]
       }
     }
   }
@@ -179,7 +180,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "context_servers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.0.0", "mcp"]
+        "args": ["-y", "allyward@1.2.0", "mcp"]
       }
     }
   }
@@ -191,7 +192,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
       "allyward": {
         "type": "stdio",
         "command": "npx",
-        "args": ["-y", "allyward@1.0.0", "mcp"]
+        "args": ["-y", "allyward@1.2.0", "mcp"]
       }
     }
   }
@@ -202,7 +203,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.0.0", "mcp"]
+        "args": ["-y", "allyward@1.2.0", "mcp"]
       }
     }
   }
@@ -236,7 +237,8 @@ Only Findings block; Needs Review is listed and never blocks. `--fail-on error|w
 All commands are in the Command Palette under **Allyward**:
 
 - Check Workspace: checks every supported file that `files.exclude` and `.gitignore` leave and lists the Findings in the Findings tree; files that are not open get no diagnostics in the editor. Running it again re-checks only the files that changed.
-- Export Check Report: checks every supported file of the workspace, open files with their unsaved changes, and opens the Allyward Check report of `allyward check --format markdown` as a new untitled document.
+- Export Check Report: checks every supported file of the workspace, open files with their unsaved changes, and opens the Allyward Check report of `allyward check --format markdown` as a new untitled document. Findings in the baseline are marked baselined and do not count as blocking, as on the command line.
+- Toggle Baselined Findings: shows or hides the Findings in the repository's `.allyward-baseline.json`
 - Filter Findings
 - Start AI Review, Cancel AI Review, Clear AI Review Cache
 - Add Skill to Repository
@@ -251,6 +253,7 @@ All commands are in the Command Palette under **Allyward**:
 | `allyward.rules` | `{}` | Turn rules off or change their severity by rule id, for example `{ "image-alt": "off" }` |
 | `allyward.components` | `{}` | Component Mapping: the native element each of your components renders, so `<Button>` is checked like a `<button>` |
 | `allyward.polymorphicPropName` | `""` | The prop that names the rendered element, such as `as` for `<Link as="a">` |
+| `allyward.hideBaselinedFindings` | `true` | Hide the Findings the repository's `.allyward-baseline.json` covers, in the editor and the Findings tree |
 | `allyward.check.fixOnSave` | `false` | Apply deterministic fixes that guess nothing when a file is saved |
 | `allyward.aiReview.provider` | `copilot` | Where AI Review sends code: GitHub Copilot or a local model |
 | `allyward.aiReview.auto` | `false` | Also start an AI Review when a file is saved |

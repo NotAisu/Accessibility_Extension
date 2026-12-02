@@ -26,7 +26,7 @@ function fakeHost(disk: Record<string, string>) {
             if (document.text === 'huge') return { status: 'paused', reason: 'The Check took longer than 1000 ms', deadlineExceeded: true };
             return done(document.text);
         },
-        report: ({ uri }, _text, outcome) => reported.push({ uri, status: outcome.status }),
+        report: ({ uri }, _text, outcome) => void reported.push({ uri, status: outcome.status }),
         remove: uri => removed.push(uri)
     });
     return {
@@ -246,6 +246,12 @@ describe('workspace Check for the report', () => {
         ]);
         assert.deepStrictEqual(report[0].findings.map(f => [f.ruleId, f.range.start.line, f.baselined]), [['axe/image-alt', 3, false]]);
         assert.deepStrictEqual(report[0].needsReview, [{ criterion: '1.4.3', reason: 'contrast' }]);
+    });
+
+    it('marks the Findings the baseline covers as baselined, like the command line', async () => {
+        const report = (await checkForReport(files(disk), { ...host, baselined: (file, text, findings) => findings.map(() => file.path === '/p/b.html' && text === disk['file:///p/b.html']) }, quiet))!;
+
+        assert.deepStrictEqual(report[0].findings.map(f => [f.ruleId, f.baselined]), [['axe/image-alt', true]]);
     });
 
     it('stops with no report once cancelled', async () => {

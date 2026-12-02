@@ -14,6 +14,7 @@ import { addSkillToRepository } from './add-skill-command';
 import { setUpCommitCheck } from './commit-check-command';
 import type { IgnoreFindingArgument } from './learn-hover';
 import { WorkspaceCheckCommand } from './workspace-check-ui';
+import { EditorBaseline, toggleBaselinedFindings } from './editor-baseline';
 
 const REPOSITORY = 'https://github.com/NotAisu/allyward';
 
@@ -37,10 +38,11 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
     // Failures, deadlines, respawns and AI errors; never file contents or prompts
     const log = vscode.window.createOutputChannel('Allyward', { log: true });
     const tree = new FindingsTree(aiAvailable());
-    const check = new CheckDiagnostics(tree, aiAvailable);
+    const baseline = new EditorBaseline(log);
+    const check = new CheckDiagnostics(tree, aiAvailable, baseline);
     const fixes = new CheckFixes(check);
     const aiReview = new AIReview(context, checked, (document, scope) => check.findingsOf(document, scope), tree, log);
-    const workspaceCheck = new WorkspaceCheckCommand(check, tree, log);
+    const workspaceCheck = new WorkspaceCheckCommand(check, tree, log, baseline);
     const aiFixes = new AIFixes({
         aiAvailable,
         reviews: checked,
@@ -76,6 +78,7 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
         vscode.commands.registerCommand('allyward.clearAIReviewCache', () => aiReview.clearCache()),
         vscode.commands.registerCommand('allyward.filterFindings', () => tree.filter()),
         vscode.commands.registerCommand('allyward.checkWorkspace', () => workspaceCheck.run()),
+        vscode.commands.registerCommand('allyward.toggleBaselinedFindings', toggleBaselinedFindings),
         vscode.commands.registerCommand('allyward.exportReport', () => workspaceCheck.exportReport(String((context.extension.packageJSON as { version: unknown }).version))),
         vscode.commands.registerCommand('allyward.disableRule', disableRule),
         vscode.commands.registerCommand('allyward.ignoreFinding', (argument: IgnoreFindingArgument) => ignoreFinding(check, argument)),
@@ -89,6 +92,12 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
             remote: vscode.env.remoteName,
             engines: check.engines()
         })))),
+        baseline,
+        // The committed baseline or the setting that hides its Findings changed: show every checked file again
+        baseline.onDidChange(() => {
+            void check.baselineChanged();
+            void workspaceCheck.baselineChanged();
+        }),
         vscode.workspace.onDidOpenTextDocument(runDiagnostics),
         // A document reopened in a tab while VS Code still holds it is never opened again, but its Findings went with its tab
         vscode.window.onDidChangeVisibleTextEditors(editors => editors.forEach(({ document }) => {

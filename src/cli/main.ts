@@ -4,7 +4,7 @@ import { parseArgs } from 'util';
 import { type Severity } from '../core/analysis';
 import { markdownReport } from '../core/report';
 import { workspaceLanguageId } from '../core/languages';
-import { baselineOf, parseBaseline, type Baseline } from './baseline';
+import { baselineOf, parseBaseline, type Baseline } from '../core/baseline';
 import { checkAll, diskSource, elementAt, git, isRepository, posix, settingsOf, SEVERITY_RANK, treeFiles, type Source } from './check';
 import { serve } from './mcp';
 import { explanation, ruleList } from './rules';

@@ -4,7 +4,7 @@ import * as path from 'path';
 import { AnalysisWorker } from '../analysis-worker';
 import { checkLanguageId, type AnalysisOptions, type Severity } from '../core/analysis';
 import { workspaceLanguageId } from '../core/languages';
-import { elementOf, matchBaseline, type Baseline } from './baseline';
+import { baselinedIn, elementOf, matchBaseline, type Baseline } from '../core/baseline';
 import { checkedFile, SCHEMA_VERSION, type CheckOutput, type FileOutput } from './output';
 import { optionsFromSettings } from './settings';
 
@@ -82,7 +82,7 @@ export async function checkAll(sources: Source[], options: AnalysisOptions, base
             const content = source.read();
             const output = await checkedFile(source.file, languageId, content,
                 document => worker.check(`${run}\0${source.file}`, document, options, { background: true }),
-                baseline && (result => matchBaseline(baseline, result.findings.map(f => ({ ruleId: f.ruleId, file: source.file, element: elementOf(content, f) })), new Set()).baselined));
+                result => baselinedIn(baseline, source.file, content, result.findings));
             if (output) files.push(output);
         }
     } finally {

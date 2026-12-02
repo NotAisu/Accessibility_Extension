@@ -86,6 +86,42 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
         await diagnosticsOf(document.uri, found => found.length > 0);
     });
 
+    test('the workspace baseline hides the Findings it covers, unless Toggle Baselined Findings shows them', async () => {
+        const document = await open('baselined.html');
+        const imageAlt = (count: number) => diagnosticsOf(document.uri, found => found.filter(d => code(d) === 'image-alt').length === count)
+            .then(found => found.filter(d => code(d) === 'image-alt'));
+        const [shown] = await imageAlt(1);
+        assert.strictEqual(shown.range.start.line, 5, 'the new img is shown, not the baselined one above it');
+        try {
+            await vscode.commands.executeCommand('allyward.toggleBaselinedFindings');
+            await imageAlt(2);
+            await vscode.commands.executeCommand('allyward.toggleBaselinedFindings');
+            await imageAlt(1);
+        } finally {
+            await vscode.workspace.getConfiguration('allyward').update('hideBaselinedFindings', undefined, vscode.ConfigurationTarget.Global);
+        }
+    });
+
+    test('a changed baseline file applies at once, and the old .allyproof-baseline.json still counts', async () => {
+        const document = await open('baselined.html');
+        const folder = vscode.workspace.workspaceFolders![0].uri;
+        const current = vscode.Uri.joinPath(folder, '.allyward-baseline.json');
+        const old = vscode.Uri.joinPath(folder, '.allyproof-baseline.json');
+        const imageAlt = (count: number) => diagnosticsOf(document.uri, found => found.filter(d => code(d) === 'image-alt').length === count);
+        await imageAlt(1);
+        const content = await vscode.workspace.fs.readFile(current);
+        try {
+            await vscode.workspace.fs.delete(current);
+            await imageAlt(2);
+            await vscode.workspace.fs.writeFile(old, content);
+            await imageAlt(1);
+        } finally {
+            await vscode.workspace.fs.writeFile(current, content);
+            await vscode.workspace.fs.delete(old);
+        }
+        await imageAlt(1);
+    });
+
     test('a read-only copy of a file, such as a diff side, gets no Findings', async () => {
         const copies = vscode.workspace.registerTextDocumentContentProvider('allyward-copy', {
             provideTextDocumentContent: () => '<html><body><img src="logo.png"></body></html>'
@@ -121,6 +157,8 @@ suite(`Extension host (${trusted ? 'trusted' : 'untrusted'} workspace)`, () => {
         const text = report.getText();
         assert.match(text, /^# Allyward Check report: /);
         assert.match(text, /\| `unopened\.html:\d+` \| /);
+        assert.match(text, /\| `baselined\.html:5` \| \w+, baselined \| /);
+        assert.match(text, /\| `baselined\.html:6` \| \w+ \| /);
         assert.match(text, /## Needs Review \(not Findings\)/);
         assert.match(text, /## WCAG 2\.2 AA coverage/);
         await vscode.commands.executeCommand('workbench.action.revertAndCloseActiveEditor');

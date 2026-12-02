@@ -1,9 +1,11 @@
 import * as vscode from 'vscode';
 import type { CheckDiagnostics } from './check-diagnostics';
+import type { EditorBaseline } from './editor-baseline';
 import type { FindingsTree } from './findings-tree';
 import { markdownReport } from './core/report';
 import { WORKSPACE_GLOB } from './core/languages';
-import { checkForReport, Gitignore, ignoredFiles, positionsOf, WorkspaceCheck, WorkspaceFile, WorkspaceCheckSummary } from './workspace-check';
+import { positionAtIn } from './text-positions';
+import { checkForReport, Gitignore, ignoredFiles, ShownOutcome, WorkspaceCheck, WorkspaceFile, WorkspaceCheckSummary } from './workspace-check';
 
 /**
  * The "Check Workspace" command (#34): checks every supported file that `files.exclude` and `.gitignore` leave, in
@@ -13,23 +15,44 @@ import { checkForReport, Gitignore, ignoredFiles, positionsOf, WorkspaceCheck, W
 export class WorkspaceCheckCommand {
     private readonly workspace: WorkspaceCheck;
     private running: Promise<void> | undefined;
+    // The last finished Check per file with the text it read, filtered again when the baseline changes; replaced by
+    // every newer Check or showing, so only the latest one lands
+    private readonly lastOutcomes = new Map<string, { file: WorkspaceFile; text: string; outcome: ShownOutcome }>();
 
-    constructor(private readonly check: CheckDiagnostics, private readonly tree: FindingsTree, private readonly log: vscode.LogOutputChannel) {
+    constructor(private readonly check: CheckDiagnostics, private readonly tree: FindingsTree, private readonly log: vscode.LogOutputChannel, private readonly baseline: EditorBaseline) {
         this.workspace = new WorkspaceCheck({
             read: async file => new TextDecoder().decode(await vscode.workspace.fs.readFile(vscode.Uri.parse(file.uri))),
             options: file => check.optionsFor(vscode.Uri.parse(file.uri)),
             check: (file, document) => check.checkFile(vscode.Uri.parse(file.uri), document),
-            report: (file, text, outcome) => {
-                const uri = vscode.Uri.parse(file.uri);
-                if (outcome.status === 'paused') return this.tree.setPaused(uri, outcome.reason);
-                const position = positionsOf(text);
-                this.tree.setCheck({ uri, positionAt: offset => {
-                    const { line, character } = position(offset);
-                    return new vscode.Position(line, character);
-                } }, outcome.result);
-            },
-            remove: uri => this.tree.deleteCheck(vscode.Uri.parse(uri))
+            report: (file, text, outcome) => this.show(file, text, outcome),
+            remove: uri => {
+                this.lastOutcomes.delete(uri);
+                this.tree.deleteCheck(vscode.Uri.parse(uri));
+            }
         });
+    }
+
+    /** Shows the workspace Check's files again, after the baseline or the setting that hides baselined Findings changed. */
+    async baselineChanged(): Promise<void> {
+        for (const { file, text, outcome } of [...this.lastOutcomes.values()]) {
+            // An open file's own Check shows it
+            if (this.check.shows(vscode.Uri.parse(file.uri))) continue;
+            await this.show(file, text, outcome);
+        }
+    }
+
+    private async show(file: WorkspaceFile, text: string, outcome: ShownOutcome): Promise<void> {
+        const uri = vscode.Uri.parse(file.uri);
+        if (outcome.status === 'paused') {
+            this.lastOutcomes.delete(file.uri);
+            return this.tree.setPaused(uri, outcome.reason);
+        }
+        const shown = { file, text, outcome };
+        this.lastOutcomes.set(file.uri, shown);
+        // Findings the committed baseline covers stay hidden in the tree (#39)
+        const result = await this.baseline.shown(uri, text, outcome.result);
+        if (this.lastOutcomes.get(file.uri) !== shown) return;
+        this.tree.setCheck({ uri, positionAt: positionAtIn(text) }, result);
     }
 
     /** Runs the workspace Check; while one runs, invoking it again only shows its progress. */
@@ -59,7 +82,9 @@ export class WorkspaceCheckCommand {
                 read: async file => vscode.workspace.textDocuments.find(document => document.uri.toString() === file.uri)?.getText()
                     ?? new TextDecoder().decode(await vscode.workspace.fs.readFile(vscode.Uri.parse(file.uri))),
                 check: (file, document) => this.check.checkFile(vscode.Uri.parse(file.uri), document),
-                relative: file => vscode.workspace.asRelativePath(vscode.Uri.parse(file.uri))
+                relative: file => vscode.workspace.asRelativePath(vscode.Uri.parse(file.uri)),
+                // The report splits new and baselined Findings like the command line, whatever the editor hides (#39)
+                baselined: (file, text, findings) => this.baseline.covered(vscode.Uri.parse(file.uri), text, findings)
             }, {
                 progress: (done, total) => {
                     const percent = total === 0 ? 100 : Math.floor(done / total * 100);
