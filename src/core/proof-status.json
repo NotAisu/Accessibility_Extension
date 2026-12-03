@@ -42,6 +42,14 @@
         "proven": false
       }
     },
+    "@angular-eslint/template/no-distracting-elements": {
+      "angular": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
+        "proven": true
+      }
+    },
     "@angular-eslint/template/no-positive-tabindex": {
       "angular": {
         "correct": 80,
@@ -452,6 +460,14 @@
         "proven": false
       }
     },
+    "astro/jsx-a11y/no-distracting-elements": {
+      "astro": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
+        "proven": true
+      }
+    },
     "astro/jsx-a11y/no-noninteractive-element-interactions": {
       "astro": {
         "correct": 0,
@@ -798,6 +814,20 @@
         "proven": false
       }
     },
+    "jsx-a11y-x/no-distracting-elements": {
+      "javascriptreact": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
+        "proven": true
+      },
+      "typescriptreact": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
+        "proven": true
+      }
+    },
     "jsx-a11y-x/no-interactive-element-to-noninteractive-role": {
       "javascriptreact": {
         "correct": 1,
@@ -916,26 +946,26 @@
     },
     "marquee": {
       "html": {
-        "correct": 1,
+        "correct": 81,
         "wrong": 0,
-        "lowerBound": 0.05,
-        "proven": false
+        "lowerBound": 0.963,
+        "proven": true
       }
     },
     "meta-refresh": {
       "html": {
-        "correct": 4,
-        "wrong": 1,
-        "lowerBound": 0.342,
-        "proven": false
+        "correct": 84,
+        "wrong": 0,
+        "lowerBound": 0.964,
+        "proven": true
       }
     },
     "meta-viewport": {
       "html": {
-        "correct": 4,
+        "correct": 84,
         "wrong": 0,
-        "lowerBound": 0.472,
-        "proven": false
+        "lowerBound": 0.964,
+        "proven": true
       }
     },
     "nested-interactive": {
@@ -983,6 +1013,14 @@
         "correct": 119,
         "wrong": 0,
         "lowerBound": 0.975,
+        "proven": true
+      }
+    },
+    "svelte/a11y_distracting_elements": {
+      "svelte": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
         "proven": true
       }
     },
@@ -1183,6 +1221,14 @@
         "correct": 82,
         "wrong": 0,
         "lowerBound": 0.964,
+        "proven": true
+      }
+    },
+    "vuejs-accessibility/no-distracting-elements": {
+      "vue": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
         "proven": true
       }
     },

@@ -50,7 +50,7 @@ describe('Markdown report', () => {
         const report = markdownReport(INPUT);
 
         assert.match(report, /^# Allyward Check report: shop\n/);
-        assert.ok(report.includes('This report lists what Allyward\'s automated Check found. Automated checking covers only part of WCAG 2.2 AA: 11 of 55 criteria are checked in code, with a Proven rule in at least one language, and 2 more give Needs Review only; the rest need a browser audit or a person. It does not establish WCAG conformance or legal compliance and does not replace an audit.'));
+        assert.ok(report.includes('This report lists what Allyward\'s automated Check found. Automated checking covers only part of WCAG 2.2 AA: 14 of 55 criteria are checked in code, with a Proven rule in at least one language, and 2 more give Needs Review only; the rest need a browser audit or a person. It does not establish WCAG conformance or legal compliance and does not replace an audit.'));
         assert.ok(report.includes('| Date | 2026-12-01 |'));
         assert.ok(report.includes('| Allyward version | 1.0.0 |'));
         assert.ok(report.includes('| Files checked | 2 |'));

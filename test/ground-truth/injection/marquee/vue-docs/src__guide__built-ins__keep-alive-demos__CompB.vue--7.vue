@@ -1,0 +1,10 @@
+<script setup>
+import { ref } from 'vue'
+const msg = ref('')
+</script>
+
+<template>
+  <p><marquee>Current component: B</marquee></p>
+  <span style="margin-right: 20px">Message is: {{ msg }}</span>
+  <input v-model="msg">
+</template>

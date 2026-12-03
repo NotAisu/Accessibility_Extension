@@ -150,16 +150,16 @@ describe('proof of a rule\'s precision', () => {
 });
 
 describe('only Proven rules report Findings', () => {
-    // vuejs-accessibility/alt-text is a Proven rule in Vue, no-distracting-elements is Unproven.
-    const text = '<template>\n  <img :src="chart">\n  <marquee>Text</marquee>\n</template>\n';
+    // vuejs-accessibility/alt-text is a Proven rule in Vue, media-has-caption is Unproven.
+    const text = '<template>\n  <img :src="chart">\n  <video src="clip.mp4"></video>\n</template>\n';
 
     it('reports a Proven rule\'s match as a Finding and an Unproven rule\'s as Needs Review at its element', async () => {
         const { findings, needsReview } = await analyse({ languageId: 'vue', text });
 
         assert.deepStrictEqual(findings.map(f => f.ruleId), ['vuejs-accessibility/alt-text']);
         const likely = needsReview.filter(e => e.ruleId);
-        assert.deepStrictEqual(likely.map(e => [e.ruleId, e.criterion]), [['vuejs-accessibility/no-distracting-elements', '2.2.2']]);
-        assert.strictEqual(text.slice(likely[0].range!.start, likely[0].range!.end), '<marquee>Text</marquee>');
+        assert.deepStrictEqual(likely.map(e => [e.ruleId, e.criterion]), [['vuejs-accessibility/media-has-caption', '1.2.2']]);
+        assert.strictEqual(text.slice(likely[0].range!.start, likely[0].range!.end), '<video src="clip.mp4"></video>');
         assert.match(likely[0].reason, /^Likely failure, verify: .*not yet a Proven rule/);
     });
 
@@ -187,11 +187,11 @@ describe('only Proven rules report Findings', () => {
     });
 
     it('lets a setting turn an Unproven rule off, never promote it to Findings', async () => {
-        const promoted = await analyse({ languageId: 'vue', text }, { rules: { 'vuejs-accessibility/no-distracting-elements': 'error' } });
-        const off = await analyse({ languageId: 'vue', text }, { rules: { 'vuejs-accessibility/no-distracting-elements': 'off' } });
+        const promoted = await analyse({ languageId: 'vue', text }, { rules: { 'vuejs-accessibility/media-has-caption': 'error' } });
+        const off = await analyse({ languageId: 'vue', text }, { rules: { 'vuejs-accessibility/media-has-caption': 'off' } });
 
         assert.deepStrictEqual(promoted.findings.map(f => f.ruleId), ['vuejs-accessibility/alt-text']);
-        assert.ok(promoted.needsReview.some(e => e.ruleId === 'vuejs-accessibility/no-distracting-elements'));
+        assert.ok(promoted.needsReview.some(e => e.ruleId === 'vuejs-accessibility/media-has-caption'));
         assert.ok(!off.needsReview.some(e => e.ruleId));
     });
 });

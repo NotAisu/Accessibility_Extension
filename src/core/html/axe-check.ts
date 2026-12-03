@@ -92,7 +92,7 @@ function toFindings(text: string, dom: JSDOM, violations: axe.Result[]): Finding
         const criteria = criteriaOf(violation);
         if (criteria.length === 0) continue;
         for (const node of violation.nodes) {
-            if (isUnexpandedComboboxRequiredAttr(violation, node)) continue;
+            if (isUnexpandedComboboxRequiredAttr(violation, node) || isIgnoredMetaRefresh(violation, node)) continue;
             findings.push({
                 range: locate(text, dom, node),
                 criteria,
@@ -116,6 +116,21 @@ function isUnexpandedComboboxRequiredAttr(violation: axe.Result, node: axe.NodeR
     if (violation.id !== 'aria-required-attr' || !node.element) return false;
     const role = node.element.getAttribute('role')?.trim().toLowerCase().split(/\s+/)[0];
     return role === 'combobox' && node.element.getAttribute('aria-expanded')?.trim().toLowerCase() !== 'true';
+}
+
+// A browser follows only the first meta refresh whose content it can parse, so axe-core's meta-refresh on a later
+// one judges a refresh that never happens (ACT bc659a passed example 2)
+function isIgnoredMetaRefresh(violation: axe.Result, node: axe.NodeResult): boolean {
+    if (violation.id !== 'meta-refresh' || !node.element) return false;
+    const first = [...node.element.ownerDocument.querySelectorAll('meta[http-equiv="refresh" i][content]')]
+        .find(meta => validRefresh(meta.getAttribute('content') ?? ''));
+    return first !== undefined && first !== node.element;
+}
+
+// The HTML shared declarative refresh steps: a time in whole seconds, possibly with a fraction, then the end, a
+// separator or white space
+function validRefresh(content: string): boolean {
+    return /^[\t\n\f\r ]*(?:\d+[\d.]*|\.[\d.]*)(?:[\t\n\f\r ;,]|$)/.test(content);
 }
 
 // axe tags criteria as "wcag111" or "wcag1410"; the rule-id table picks the primary one
