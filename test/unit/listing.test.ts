@@ -7,7 +7,7 @@ import { RULE_CRITERIA as VUE_RULES } from '../../src/core/vue/engine';
 import { ELEMENTS_CONTENT_CRITERIA, RULE_CRITERIA as ANGULAR_RULES } from '../../src/core/angular/engine';
 import { MISSING_ATTRIBUTE_CRITERIA, WARNING_CRITERIA as SVELTE_WARNINGS } from '../../src/core/svelte/engine';
 import { RULE_CRITERIA as HTML_ESLINT_RULES } from '../../src/core/html/html-eslint-check';
-import { AXE_TAGS, LAYOUT_RULES } from '../../src/core/html/axe-check';
+import { AXE_TAGS, LAYOUT_RULES, REPLACED_RULES } from '../../src/core/html/axe-check';
 import { isTargetCriterion } from '../../src/core/wcag';
 import { ruleDoc } from '../../src/core/rule-docs';
 
@@ -35,7 +35,7 @@ const criteriaOf = (...tables: Record<string, string[]>[]) => tables.flatMap(tab
 
 // axe-core tags its rules with the criteria they fail, as "wcag111" or "wcag1410"
 const axeCriteria = axe.getRules(AXE_TAGS)
-    .filter(rule => !LAYOUT_RULES.includes(rule.ruleId))
+    .filter(rule => !LAYOUT_RULES.includes(rule.ruleId) && !REPLACED_RULES.includes(rule.ruleId))
     .flatMap(rule => rule.tags.flatMap(tag => {
         const match = /^wcag(\d)(\d)(\d{1,2})$/.exec(tag);
         return match ? [`${match[1]}.${match[2]}.${match[3]}`] : [];

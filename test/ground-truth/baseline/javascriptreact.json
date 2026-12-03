@@ -77,11 +77,11 @@
     "fn": 4
   },
   "2.5.3": {
-    "precision": null,
-    "recall": 0,
-    "tp": 0,
+    "precision": 1,
+    "recall": 0.889,
+    "tp": 72,
     "fp": 0,
-    "fn": 1
+    "fn": 9
   },
   "2.5.8": {
     "precision": 1,

@@ -599,7 +599,7 @@ export const ENTRIES: Entry[] = [
         }
     },
     {
-        rules: ['label-content-name-mismatch'],
+        rules: ['label-content-name-mismatch', own('label-in-name')],
         message: 'The accessible name must contain the visible label',
         why: 'Speech input users say what they see; when aria-label replaces the visible text with other words, the command does not match.',
         fix: 'Start the accessible name with the visible text, or drop the aria-label.',
@@ -868,7 +868,7 @@ export const ENTRIES: Entry[] = [
         }]))
     },
     {
-        rules: ['avoid-inline-spacing'],
+        rules: ['avoid-inline-spacing', own('text-spacing')],
         message: 'Inline text spacing must stay adjustable',
         why: 'People with dyslexia or low vision override letter, word and line spacing with their own styles; !important in a style attribute blocks that.',
         fix: 'Remove !important from letter-spacing, word-spacing and line-height in style attributes.',

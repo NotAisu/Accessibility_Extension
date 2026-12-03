@@ -4,6 +4,8 @@ import { criterionUrl } from './wcag';
 import { contrast } from './contrast';
 import type { ContrastTheme } from './theme';
 import { demoteOpenElementFindings } from './open-element';
+import { labelNotInName } from './label-in-name';
+import { tightSpacing, type SpacingProperty } from './text-spacing';
 
 // Allyward's own rules for WCAG 2.2 AA criteria no upstream engine checks. They read the elements every
 // engine collects in its own syntax, so they work alike in every language; bound values are never guessed.
@@ -15,14 +17,17 @@ export interface OwnRuleOptions {
     inputPurpose?: boolean;
     /** The Theme the document's colors resolve against. */
     theme?: ContrastTheme;
+    /** React drops !important from style objects, so an inline style there cannot keep the user's spacing out. */
+    noImportantStyles?: boolean;
 }
 
 /** An engine's Findings with the own Findings added, and the document's Needs Review entries. */
 export function withOwnRules(findings: Finding[], content: RenderedContent, options: OwnRuleOptions = {}): AnalysisResult {
     const own = content.elements.flatMap(element => [
         ...passwordAutocomplete(element),
-        ...options.inputPurpose ? invalidAutocomplete(element) : []
-    ]);
+        ...options.inputPurpose ? invalidAutocomplete(element) : [],
+        ...options.noImportantStyles ? [] : textSpacing(element)
+    ]).concat(labelInName(content.elements));
     const contrasts = contrast(content, options.theme?.theme, options.theme?.project);
     const demoted = demoteOpenElementFindings([...findings, ...own, ...contrasts.findings], content.elements);
     return {
@@ -43,6 +48,43 @@ export function buttonNameFinding(range: TextRange): Finding {
         explanation: 'A button without visible text or an accessible name (such as aria-label or aria-labelledby) is announced as just "button" by screen readers.',
         helpUrl: criterionUrl('4.1.2')
     };
+}
+
+// Visible text that the accessible name leaves out: speech users say what they see and the control is not found
+function labelInName(elements: SourceElement[]): Finding[] {
+    return labelNotInName(elements).map(({ element, label, name }) => ({
+        range: element.range,
+        criteria: ['2.5.3'],
+        ruleId: `${PREFIX}label-in-name`,
+        layer: 'check',
+        severity: 'warning',
+        message: `The accessible name "${name.trim()}" does not contain the visible text "${label.trim()}"`,
+        explanation: 'Speech input users activate a control by saying the text they see. Start the aria-label or '
+            + 'aria-labelledby name with the visible text, or remove it so the visible text becomes the name.',
+        helpUrl: criterionUrl('2.5.3')
+    }));
+}
+
+const SPACING_MINIMUM: Record<SpacingProperty, string> = {
+    'letter-spacing': '0.12 times the font size',
+    'word-spacing': '0.16 times the font size',
+    'line-height': '1.5 times the font size'
+};
+
+// An inline !important spacing below the minimum, which the user's own style sheet cannot raise
+function textSpacing(element: SourceElement): Finding[] {
+    return tightSpacing(element).map(({ property, value }) => ({
+        range: element.range,
+        criteria: ['1.4.12'],
+        ruleId: `${PREFIX}text-spacing`,
+        layer: 'check',
+        severity: 'warning',
+        message: `${property}: ${value} !important keeps users from raising the ${property} to ${SPACING_MINIMUM[property]}`,
+        explanation: 'Users who need more space between letters, words or lines set it in their own style sheet, '
+            + 'which an inline !important declaration overrides. Drop !important, or declare at least '
+            + `${SPACING_MINIMUM[property]}.`,
+        helpUrl: criterionUrl('1.4.12')
+    }));
 }
 
 const literal = (element: SourceElement, name: string) => {

@@ -243,6 +243,8 @@ function templateFacts(ast: unknown, base: number): TemplateFacts {
             boundEvents.set(start, new Set((node.outputs as { name: string }[]).map(output => output.name)));
             parent = element;
         }
+        // @if, @for, @switch, @defer, ng-template, <ng-content> and ICU messages decide at run time what shows
+        if (parent && !['Element', 'Text', 'BoundText', 'Comment'].includes(node.type as string)) parent.uncertainContent = true;
         forEachChild(node, child => visit(child, parent));
     };
     (ast as { templateNodes: TemplateNode[] }).templateNodes.forEach(node => visit(node));

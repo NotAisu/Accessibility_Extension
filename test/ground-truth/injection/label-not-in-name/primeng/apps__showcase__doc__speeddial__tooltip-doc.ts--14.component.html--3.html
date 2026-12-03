@@ -1,0 +1,13 @@
+
+        <app-docsectiontext>
+            <p>Items display a tooltip on hover when a standalone <a aria-label="Untitled control" href="#" [routerLink]="['/tooltip']">Tooltip</a> is present with a target that matches the items.</p>
+        </app-docsectiontext>
+        <div class="card">
+            <div [style]="{ position: 'relative', height: '350px' }">
+                <p-toast />
+                <p-speeddial [model]="items" direction="up" [style]="{ position: 'absolute', right: 0, bottom: 0 }" [buttonProps]="{ severity: 'help', rounded: true }" [tooltipOptions]="{ tooltipPosition: 'left' }" />
+                <p-speeddial [model]="items" direction="up" [style]="{ position: 'absolute', left: 0, bottom: 0 }" [buttonProps]="{ severity: 'danger', rounded: true }" [tooltipOptions]="{ tooltipPosition: 'right' }" />
+            </div>
+        </div>
+        <app-code></app-code>
+    

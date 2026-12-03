@@ -1,0 +1,10 @@
+<!-- #docplaster -->
+<!-- #docregion trigger -->
+<nav>
+  <button style="word-spacing: 0.05em !important" type="button" (click)="toggle()">Toggle Open/Close</button>
+</nav>
+
+<div [@openClose]="isOpen ? 'open' : 'closed'" class="open-close-container">
+  <p>The box is now {{ isOpen ? 'Open' : 'Closed' }}!</p>
+</div>
+<!-- #enddocregion trigger -->

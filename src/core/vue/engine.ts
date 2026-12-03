@@ -186,6 +186,8 @@ function renderedContent(template: VueNode | undefined, findings: Finding[]): Re
             if (component) element.component = component;
             if (bindsClassOrStyle(node) || hasVShow(node)) element.boundStyle = true;
             if (hasObjectVBind(node)) element.open = true;
+            // v-html and v-text replace the children
+            if (directives(node).some(({ name }) => name === 'html' || name === 'text')) element.uncertainContent = true;
             content.elements.push(element);
             if (element.tag === 'iframe' && needsIframeName(element) && !hasUncertainIframeMarkup(node)) {
                 findings.push({

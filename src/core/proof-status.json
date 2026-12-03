@@ -84,7 +84,7 @@
     },
     "allyward/autocomplete-valid": {
       "angular": {
-        "correct": 78,
+        "correct": 79,
         "wrong": 0,
         "lowerBound": 0.962,
         "proven": true
@@ -114,6 +114,50 @@
         "wrong": 1,
         "lowerBound": 0.942,
         "proven": false
+      }
+    },
+    "allyward/label-in-name": {
+      "angular": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
+        "proven": true
+      },
+      "astro": {
+        "correct": 80,
+        "wrong": 0,
+        "lowerBound": 0.963,
+        "proven": true
+      },
+      "html": {
+        "correct": 92,
+        "wrong": 0,
+        "lowerBound": 0.967,
+        "proven": true
+      },
+      "javascriptreact": {
+        "correct": 72,
+        "wrong": 0,
+        "lowerBound": 0.959,
+        "proven": true
+      },
+      "svelte": {
+        "correct": 61,
+        "wrong": 0,
+        "lowerBound": 0.952,
+        "proven": true
+      },
+      "typescriptreact": {
+        "correct": 60,
+        "wrong": 0,
+        "lowerBound": 0.951,
+        "proven": true
+      },
+      "vue": {
+        "correct": 78,
+        "wrong": 0,
+        "lowerBound": 0.962,
+        "proven": true
       }
     },
     "allyward/non-text-contrast": {
@@ -176,6 +220,38 @@
         "proven": true
       }
     },
+    "allyward/text-spacing": {
+      "angular": {
+        "correct": 155,
+        "wrong": 0,
+        "lowerBound": 0.98,
+        "proven": true
+      },
+      "astro": {
+        "correct": 153,
+        "wrong": 0,
+        "lowerBound": 0.98,
+        "proven": true
+      },
+      "html": {
+        "correct": 163,
+        "wrong": 0,
+        "lowerBound": 0.981,
+        "proven": true
+      },
+      "svelte": {
+        "correct": 151,
+        "wrong": 0,
+        "lowerBound": 0.98,
+        "proven": true
+      },
+      "vue": {
+        "correct": 160,
+        "wrong": 0,
+        "lowerBound": 0.981,
+        "proven": true
+      }
+    },
     "area-alt": {
       "html": {
         "correct": 1,
@@ -186,7 +262,7 @@
     },
     "aria-allowed-attr": {
       "html": {
-        "correct": 78,
+        "correct": 79,
         "wrong": 0,
         "lowerBound": 0.962,
         "proven": true
@@ -250,9 +326,9 @@
     },
     "aria-valid-attr": {
       "html": {
-        "correct": 77,
+        "correct": 74,
         "wrong": 0,
-        "lowerBound": 0.961,
+        "lowerBound": 0.96,
         "proven": true
       }
     },
@@ -1016,7 +1092,7 @@
     },
     "valid-lang": {
       "html": {
-        "correct": 80,
+        "correct": 81,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true

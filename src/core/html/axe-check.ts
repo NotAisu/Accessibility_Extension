@@ -11,6 +11,9 @@ import type { ContrastTheme } from '../theme';
 
 // JSDOM has no layout, so rules that need rendering cannot be decided
 export const LAYOUT_RULES = ['color-contrast', 'target-size', 'link-in-text-block', 'scrollable-region-focusable'];
+// Rules an own rule decides as ACT does: avoid-inline-spacing flags an !important spacing that a later declaration
+// overrides or that sits on hidden text, so allyward/text-spacing replaces it
+export const REPLACED_RULES = ['avoid-inline-spacing'];
 
 // The rules axe-core runs: those tagged with a WCAG 2.x level A or AA criterion
 export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
@@ -18,7 +21,7 @@ export const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 
 const AXE_OPTIONS: axe.RunOptions = {
     runOnly: { type: 'tag', values: AXE_TAGS },
     resultTypes: ['violations'],
-    rules: Object.fromEntries(LAYOUT_RULES.map(rule => [rule, { enabled: false }])),
+    rules: Object.fromEntries([...LAYOUT_RULES, ...REPLACED_RULES].map(rule => [rule, { enabled: false }])),
     elementRef: true,
     preload: false
 };

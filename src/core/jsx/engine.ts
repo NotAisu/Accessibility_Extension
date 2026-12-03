@@ -171,5 +171,6 @@ export function checkJsx(text: string, typescript: boolean, components?: Compone
     const source = linter.getSourceCode();
     addMarkupFindings(findings, source, PREFIX, components);
     // Spread attributes can set the class or style
-    return withOwnRules(findings, renderedJsxContent(source, { textParents: ['JSXElement', 'JSXFragment'], bindsStyle: hasSpread, components }), { theme });
+    const content = renderedJsxContent(source, { textParents: ['JSXElement', 'JSXFragment'], bindsStyle: hasSpread, components });
+    return withOwnRules(findings, content, { theme, noImportantStyles: true });
 }

@@ -100,6 +100,8 @@ export function checkSvelte(text: string, components?: ComponentMapping, theme?:
 
 // Nodes that render children inside something not known from this file
 const OPAQUE = ['Component', 'SvelteComponent', 'SvelteElement', 'SvelteSelf', 'SlotElement'];
+// Nodes whose rendered text is known from the markup (or, for expressions, known to be bound)
+const KNOWN_CONTENT = ['Fragment', 'Text', 'ExpressionTag', 'HtmlTag', 'Comment', 'RegularElement', ...OPAQUE];
 
 interface SvelteNode {
     type: string;
@@ -133,8 +135,11 @@ function renderedContent(ast: AST.Root, text: string, components: ComponentMappi
             if (nodeAttributes.some(a => a.type === 'SpreadAttribute')) element.open = true;
             // Unmapped components and dynamic elements are opaque, but their children are known to be inside them
             if (node.type === 'RegularElement' || mapped) content.elements.push(element);
+            else if (parent) parent.uncertainContent = true;
             parent = element;
         }
+        // {#if}, {#each}, {#await}, {#key}, {#snippet} and {@render} decide at run time what shows
+        if (parent && !KNOWN_CONTENT.includes(node.type)) parent.uncertainContent = true;
         if (node.type === 'Fragment') (node.nodes as SvelteNode[]).forEach(child => visit(child, parent));
         // Blocks and elements hold their children in fragments (fragment, consequent, body, then, …)
         for (const value of Object.values(node)) {

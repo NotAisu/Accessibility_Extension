@@ -15,6 +15,8 @@ export interface SourceElement {
     text?: string;
     /** An expression renders text directly inside the element. */
     boundText?: true;
+    /** A block, slot, ICU message or component renders some of the element's content, so which text shows is not known. */
+    uncertainContent?: true;
     /** A class or style is bound to an expression, so the element's colors are not known from source. */
     boundStyle?: true;
     /** Unknown attributes are spread or bound onto the element, so missing-attribute rules cannot decide it from source. */
