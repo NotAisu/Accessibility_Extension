@@ -7,6 +7,7 @@ import { eslintOffsetAt, lintSkippingCrashedRules } from '../eslint';
 import { addText, cssSetsColors, type RenderedContent, type SourceElement } from '../needs-review';
 import { withOwnRules } from '../own-rules';
 import { mappedElement, writtenNames, type ComponentMapping } from '../components';
+import type { ContrastTheme } from '../theme';
 
 // The Angular engine as one chunk, loaded on the first Angular template or component file.
 
@@ -94,13 +95,13 @@ function config(skip: Set<string>, components: ComponentMapping | undefined): Li
 const linter = new Linter({ configType: 'flat' });
 
 /** An external component template. */
-export function checkAngularTemplate(text: string, components?: ComponentMapping): AnalysisResult {
+export function checkAngularTemplate(text: string, components?: ComponentMapping, theme?: ContrastTheme): AnalysisResult {
     const { findings, content } = checkTemplate(text, 0, components);
-    return withOwnRules(findings, content, { inputPurpose: true });
+    return withOwnRules(findings, content, { inputPurpose: true, theme });
 }
 
 /** The inline `template` strings of the `@Component` decorators in a TypeScript file. */
-export function checkAngularComponents(text: string, mapping?: ComponentMapping): AnalysisResult {
+export function checkAngularComponents(text: string, mapping?: ComponentMapping, theme?: ContrastTheme): AnalysisResult {
     const findings: Finding[] = [];
     const { templates, stylesheetColors } = components(text);
     const content: RenderedContent = { text: false, elements: [], stylesheetColors };
@@ -110,7 +111,7 @@ export function checkAngularComponents(text: string, mapping?: ComponentMapping)
         content.text ||= checked.content.text;
         content.elements.push(...checked.content.elements);
     }
-    return withOwnRules(findings, content, { inputPurpose: true });
+    return withOwnRules(findings, content, { inputPurpose: true, theme });
 }
 
 // Ranges are offsets into the template text plus `base`, its start in the checked document

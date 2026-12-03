@@ -16,6 +16,8 @@ export interface GroundTruthCase {
     note?: string;
     /** Every criterion is labelled, so a Finding on any criterion not expected there is a false positive. */
     complete?: boolean;
+    /** The project stylesheet the file renders with, relative to expectations.json: its Theme (#38). */
+    theme?: string;
     expect: Expectation[];
 }
 

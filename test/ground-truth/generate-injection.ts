@@ -55,11 +55,36 @@ interface Mutation {
     kind: string;
     criteria: string[];
     languages?: string[];
+    /** At most this many cases per language instead of PER_KIND. */
+    perKind?: number;
+    /** The project stylesheet every case of the mutation renders with (#38), written next to the cases. */
+    theme?: string;
     /** Returns a single-line edit preserving line count, or undefined when the mutation does not apply. */
     apply(lines: string[], index: number, markup: boolean[], languageId: string): MutationResult | undefined;
 }
 
+// Text colors below 3:1 against their background fail 1.4.3 at any text size
+const CONTRAST_LANGUAGES = ['html', 'javascriptreact', 'typescriptreact', 'vue'];
+const CONTRAST_PER_KIND = 50;
+
 const MUTATIONS: Mutation[] = [
+    {
+        // Text whose own color and background are set inline to #999 on #fff, 2.84:1 (F24)
+        kind: 'low-contrast-text',
+        criteria: ['1.4.3'],
+        languages: CONTRAST_LANGUAGES,
+        perKind: CONTRAST_PER_KIND,
+        apply: (lines, i, _markup, languageId) => colored(lines, i, languageId, '#999', '#fff')
+    },
+    {
+        // The same through the project's theme variables: 7:1 in the light theme, 2.33:1 in its .dark variant
+        kind: 'low-contrast-theme-text',
+        criteria: ['1.4.3'],
+        languages: CONTRAST_LANGUAGES,
+        perKind: CONTRAST_PER_KIND,
+        theme: ':root {\n  --text-muted: #595959;\n  --surface: #ffffff;\n}\n\n.dark {\n  --text-muted: #555555;\n  --surface: #1a1a1a;\n}\n',
+        apply: (lines, i, _markup, languageId) => colored(lines, i, languageId, 'var(--text-muted)', 'var(--surface)')
+    },
     {
         // An image without a text alternative (F65)
         kind: 'img-without-alt',
@@ -306,6 +331,28 @@ const MUTATIONS: Mutation[] = [
     }
 ];
 
+// Elements whose own text sits on the line, without markup or expressions in it
+const TEXT_ELEMENTS = 'p|span|li|h[1-6]|td|th|label|strong|em|small|a|button';
+// Attributes that style the element otherwise, hide it, or disable it, and classes that hide it visually
+const RESTYLED = /\s(?::|v-bind:)?style\s*=|\s(?:disabled|hidden|inert)(?=[\s=>/])|\b(?:sr-only|visually-hidden|visuallyhidden|screen-reader)\b|\{\s*\.\.\./i;
+
+// Sets the text color and background of an element whose plain text is on the same line
+function colored(lines: string[], i: number, languageId: string, color: string, background: string): MutationResult | undefined {
+    const line = lines[i];
+    if (languageId === 'html') {
+        if (lines.some(l => /%sveltekit\.|\{\{/.test(l))) return undefined;
+        const bodyLine = lines.findIndex(l => /<body\b/i.test(l));
+        if (bodyLine === -1 || i <= bodyLine) return undefined;
+    }
+    const match = new RegExp(`(<(${TEXT_ELEMENTS}))(\\b[^<>{}]*)>([^<>{}]*[A-Za-z]{2}[^<>{}]*)</\\2>`).exec(line);
+    if (!match || inQuotes(line.slice(0, match.index))) return undefined;
+    const tag = `${match[1]}${match[3]}>`;
+    if (!canMutateName(tag) || RESTYLED.test(tag) || /&[a-z]+;|&#/.test(match[4])) return undefined;
+    const jsx = languageId === 'javascriptreact' || languageId === 'typescriptreact';
+    const style = jsx ? `style={{ color: '${color}', background: '${background}' }}` : `style="color: ${color}; background: ${background}"`;
+    return { editLine: i, mutated: line.replace(tag, `${match[1]} ${style}${match[3]}>`) };
+}
+
 function inQuotes(prefix: string): boolean {
     return ((prefix.match(/"/g)?.length ?? 0) % 2 !== 0) || ((prefix.match(/'/g)?.length ?? 0) % 2 !== 0);
 }
@@ -428,7 +475,9 @@ async function main(sourcesDir: string) {
         const selected = unique.size >= PER_KIND ? [...unique.values()]
             : [...new Map(samples.map(sample => [`${sample.text}\0${sample.editLine}\0${sample.mutated}`, sample])).values()];
         const written = new Set<string>();
-        for (const { source, file, origin, text, editLine, reportLine, mutated } of evenly(selected, PER_KIND)) {
+        if (mutation.theme !== undefined) fs.mkdirSync(path.join(outDir, kind), { recursive: true });
+        if (mutation.theme !== undefined) fs.writeFileSync(path.join(outDir, kind, 'theme.css'), mutation.theme);
+        for (const { source, file, origin, text, editLine, reportLine, mutated } of evenly(selected, mutation.perKind ?? PER_KIND)) {
             const lines = text.split('\n');
             lines[editLine] = mutated;
             const mutatedText = lines.join('\n').replace(/AIza[0-9A-Za-z_-]{35}/g, 'REDACTED_API_KEY');
@@ -447,6 +496,7 @@ async function main(sourcesDir: string) {
                 note: origin
                     ? `${url}/blob/${commit}/${origin} (licence in licenses/${source}), ${kind} inserted on fixture line ${reportLine + 1}.`
                     : `${url}/blob/${commit}/${file} (licence in licenses/${source}), ${kind} inserted on line ${reportLine + 1}.`,
+                ...mutation.theme === undefined ? {} : { theme: `${kind}/theme.css` },
                 expect: mutation.criteria.map(criterion => ({ criterion, line: reportLine + 1 }))
             };
             set.cases.push(testCase);

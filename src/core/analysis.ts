@@ -1,6 +1,7 @@
 import { currentRuleId, withoutIgnored } from './ignore';
 import { withFixes } from './fixes';
 import type { ComponentMapping } from './components';
+import { buildTheme, mergeThemes, styleBlocks, type ContrastTheme, type Theme } from './theme';
 import proofStatus from './proof-status.json';
 import bestPracticeRules from './best-practice-rules.json';
 
@@ -83,6 +84,8 @@ export interface AnalysisOptions {
     components?: ComponentMapping;
     /** Which rules are Proven rules; the bundled proof status unless a test of the engines checks every rule. */
     proven?: (ruleId: string, languageId: string) => boolean;
+    /** The project's Theme, from its stylesheets (#38); the file's own `<style>` blocks are added to it. */
+    theme?: Theme;
 }
 
 export interface AnalysisResult {
@@ -141,7 +144,7 @@ export function isProven(ruleId: string, languageId: string): boolean {
  * whatever its setting says, since no setting can promote it.
  */
 export async function analyse(document: AnalysisDocument, options: AnalysisOptions = {}): Promise<AnalysisResult> {
-    const { findings, needsReview } = await check(document, options.components);
+    const { findings, needsReview } = await check(document, options.components, contrastTheme(document, options.theme));
     const rules = currentRuleSettings(options.rules ?? {});
     const kept = withoutIgnored(document, findings);
     const isOn = (finding: Finding) => rules[finding.ruleId] !== 'off';
@@ -177,26 +180,34 @@ function currentRuleSettings(rules: Record<string, RuleSetting>): Record<string,
     return Object.fromEntries([...old.map(([ruleId, setting]): [string, RuleSetting] => [currentRuleId(ruleId), setting]), ...entries.filter(entry => !old.includes(entry))]);
 }
 
-async function check(document: AnalysisDocument, components?: ComponentMapping): Promise<AnalysisResult> {
+// The project's Theme with the file's own <style> blocks; none when neither sets a custom property
+function contrastTheme(document: AnalysisDocument, project: Theme | undefined): ContrastTheme | undefined {
+    const blocks = styleBlocks(document.text);
+    const own = blocks.length > 0 ? buildTheme(blocks.map(text => ({ file: 'the file\'s <style>', text }))) : undefined;
+    const theme = project && own ? mergeThemes(project, own) : project ?? own;
+    return theme ? { theme, project: project !== undefined } : undefined;
+}
+
+async function check(document: AnalysisDocument, components?: ComponentMapping, theme?: ContrastTheme): Promise<AnalysisResult> {
     if (!document.text.trim()) return { findings: [], needsReview: [] };
     if (document.languageId === 'javascriptreact' || document.languageId === 'typescriptreact') {
         const { checkJsx } = await import('./jsx/engine');
-        const { findings, needsReview } = checkJsx(document.text, document.languageId === 'typescriptreact', components);
+        const { findings, needsReview } = checkJsx(document.text, document.languageId === 'typescriptreact', components, theme);
         return { findings: sortByPosition(findings), needsReview };
     }
     if (document.languageId === 'vue') {
         const { checkVue } = await import('./vue/engine');
-        const { findings, needsReview } = checkVue(document.text, components);
+        const { findings, needsReview } = checkVue(document.text, components, theme);
         return { findings: sortByPosition(findings), needsReview };
     }
     if (document.languageId === 'svelte') {
         const { checkSvelte } = await import('./svelte/engine');
-        const { findings, needsReview } = checkSvelte(document.text, components);
+        const { findings, needsReview } = checkSvelte(document.text, components, theme);
         return { findings: sortByPosition(findings), needsReview };
     }
     if (document.languageId === 'astro') {
         const { checkAstro } = await import('./astro/engine');
-        const { findings, needsReview } = checkAstro(document.text, components);
+        const { findings, needsReview } = checkAstro(document.text, components, theme);
         return { findings: sortByPosition(findings), needsReview };
     }
     // Angular component templates are inline in TypeScript files that call @Component(; other files never
@@ -205,12 +216,12 @@ async function check(document: AnalysisDocument, components?: ComponentMapping):
     if (document.languageId === 'angular' || document.languageId === 'typescript') {
         const { checkAngularTemplate, checkAngularComponents } = await import('./angular/engine');
         const checkAngular = document.languageId === 'angular' ? checkAngularTemplate : checkAngularComponents;
-        const { findings, needsReview } = checkAngular(document.text, components);
+        const { findings, needsReview } = checkAngular(document.text, components, theme);
         return { findings: sortByPosition(findings), needsReview };
     }
     if (document.languageId !== 'html') return { findings: [], needsReview: [] };
     const { checkHtmlWithAxe, checkHtmlWithEslint } = await import('./html/engine');
-    const axe = await checkHtmlWithAxe(document.text);
+    const axe = await checkHtmlWithAxe(document.text, theme);
     const eslint = checkHtmlWithEslint(document.text);
     return {
         findings: sortByPosition([...axe.findings, ...notReportedBy(axe.findings, eslint)]),

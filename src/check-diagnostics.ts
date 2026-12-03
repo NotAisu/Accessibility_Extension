@@ -6,6 +6,7 @@ import type { EditorBaseline } from './editor-baseline';
 import type { FindingsTree } from './findings-tree';
 import { diagnosticMessage, HOVER_COMMANDS, learnMarkdown } from './learn-hover';
 import { positionAtIn } from './text-positions';
+import type { WorkspaceThemes } from './workspace-themes';
 
 export const CHECK_SOURCE = 'Allyward';
 
@@ -33,7 +34,18 @@ export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable
     private readonly schedule = new CheckSchedule();
     private agentRequests = 0;
 
-    constructor(private readonly tree: FindingsTree, private readonly aiAvailable: () => boolean, private readonly baseline: EditorBaseline) {}
+    constructor(
+        private readonly tree: FindingsTree,
+        private readonly aiAvailable: () => boolean,
+        private readonly baseline: EditorBaseline,
+        private readonly themes?: WorkspaceThemes
+    ) {}
+
+    // The settings of the file's folder and the Theme of its workspace folder's stylesheets
+    private options(scope?: vscode.TextDocument | vscode.Uri): AnalysisOptions {
+        const theme = this.themes?.of(scope instanceof vscode.Uri ? scope : scope?.uri);
+        return theme ? { ...options(scope), theme } : options(scope);
+    }
 
     /** Starts the analysis worker from its bundled script; the worker thread spawns on the first Check. */
     start(workerScript: string, log: WorkerLog): void {
@@ -52,7 +64,7 @@ export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable
         const text = document.getText();
         // A file checked on save only overran the typing deadline, so its Check gets the longer background one
         const background = this.schedule.onSaveOnly(uri);
-        const outcome = await this.worker.check(uri, { languageId: checkLanguageId(document.languageId, document.fileName), text }, options(document), { background });
+        const outcome = await this.worker.check(uri, { languageId: checkLanguageId(document.languageId, document.fileName), text }, this.options(document), { background });
         // How long the run took counts even when the document changed meanwhile
         this.schedule.measured(uri, outcome);
         if (outcome.status === 'dropped' || document.isClosed || document.version !== version) return;
@@ -107,31 +119,31 @@ export class CheckDiagnostics implements vscode.HoverProvider, vscode.Disposable
     /** Check Findings of exactly this text of the file at `scope`, for the AI Review; none while the Check is paused. */
     async findingsOf(document: AnalysisDocument, scope: vscode.Uri): Promise<Finding[]> {
         // Its own request key, so it never drops or is dropped by the document's own Check
-        const outcome = await this.worker?.check(`ai-review:${document.languageId}`, document, options(scope));
+        const outcome = await this.worker?.check(`ai-review:${document.languageId}`, document, this.options(scope));
         return outcome?.status === 'done' ? outcome.result.findings : [];
     }
 
     /** The Check of exactly this text for an agent; every call has its own request key, so none drops another. */
     async checkFor(document: AnalysisDocument): Promise<CheckOutcome> {
         if (!this.worker) return { status: 'paused', reason: 'The Check has not started yet', deadlineExceeded: false };
-        return this.worker.check(`a11y-check:${++this.agentRequests}`, document, options());
+        return this.worker.check(`a11y-check:${++this.agentRequests}`, document, this.options());
     }
 
     /** The Check of a file that is not open, for the workspace Check; never shown as diagnostics. */
     async checkFile(uri: vscode.Uri, document: AnalysisDocument): Promise<CheckOutcome> {
         if (!this.worker) return { status: 'paused', reason: 'The Check has not started yet', deadlineExceeded: false };
-        return this.worker.check(`workspace:${uri.toString()}`, document, options(uri), { background: true });
+        return this.worker.check(`workspace:${uri.toString()}`, document, this.options(uri), { background: true });
     }
 
     /** The rule settings the file is checked with. */
     optionsFor(uri: vscode.Uri): AnalysisOptions {
-        return options(uri);
+        return this.options(uri);
     }
 
     /** The Check of exactly this text of the file at `scope`, for verifying an AI fix; undefined when it could not run. */
     async verify(document: AnalysisDocument, scope: vscode.Uri): Promise<Finding[] | undefined> {
         if (!this.worker) return undefined;
-        const outcome = await this.worker.check(`ai-fix:${++this.agentRequests}`, document, options(scope));
+        const outcome = await this.worker.check(`ai-fix:${++this.agentRequests}`, document, this.options(scope));
         return outcome.status === 'done' ? outcome.result.findings : undefined;
     }
 

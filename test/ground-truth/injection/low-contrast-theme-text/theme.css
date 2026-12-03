@@ -1,0 +1,9 @@
+:root {
+  --text-muted: #595959;
+  --surface: #ffffff;
+}
+
+.dark {
+  --text-muted: #555555;
+  --surface: #1a1a1a;
+}

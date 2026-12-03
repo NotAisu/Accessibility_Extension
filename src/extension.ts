@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import { isChecked } from './core/analysis';
 import { logText } from './core/log-text';
 import { CheckDiagnostics } from './check-diagnostics';
+import { WorkspaceThemes } from './workspace-themes';
 import { AIReview } from './ai-review-ui';
 import { FindingsTree } from './findings-tree';
 import { A11yCheckTool } from './a11y-check-tool';
@@ -39,7 +40,8 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
     const log = vscode.window.createOutputChannel('Allyward', { log: true });
     const tree = new FindingsTree(aiAvailable());
     const baseline = new EditorBaseline(log);
-    const check = new CheckDiagnostics(tree, aiAvailable, baseline);
+    const themes = new WorkspaceThemes(log);
+    const check = new CheckDiagnostics(tree, aiAvailable, baseline, themes);
     const fixes = new CheckFixes(check);
     const aiReview = new AIReview(context, checked, (document, scope) => check.findingsOf(document, scope), tree, log);
     const workspaceCheck = new WorkspaceCheckCommand(check, tree, log, baseline);
@@ -64,6 +66,8 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
     context.subscriptions.push(
         log,
         tree,
+        themes,
+        themes.onDidChange(() => vscode.workspace.textDocuments.forEach(document => void runDiagnostics(document))),
         check,
         aiReview,
         aiFixes,
@@ -135,6 +139,10 @@ export function activate(context: vscode.ExtensionContext): TestingApi | undefin
 
     check.start(context.asAbsolutePath('dist/worker.mjs'), log);
     vscode.window.visibleTextEditors.forEach(editor => void runDiagnostics(editor.document));
+    // The first Checks go without the stylesheets' Theme; once it is read, the files are checked against it
+    void themes.build().then(() => {
+        if (themes.any()) vscode.workspace.textDocuments.forEach(document => void runDiagnostics(document));
+    });
     if (context.extensionMode === vscode.ExtensionMode.Test) {
         return { findings: tree, findingsStatus: tree.status, aiReviewStatus: aiReview.status };
     }

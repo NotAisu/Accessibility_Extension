@@ -9,6 +9,7 @@ import { hasNamedContentAt, hasSpread, isHiddenAt, renderedJsxContent, type JsxN
 import { withOwnRules } from '../own-rules';
 import { addMarkupFindings, jsxA11ySettings, RULE_CRITERIA, RULE_OPTIONS } from '../jsx/engine';
 import type { ComponentMapping } from '../components';
+import type { ContrastTheme } from '../theme';
 
 // The Astro engine as one chunk, loaded on the first Astro document.
 // eslint-plugin-astro wraps the eslint-plugin-jsx-a11y-x rules for the template, so the rules, their
@@ -42,7 +43,7 @@ function config(skip: Set<string>, components: ComponentMapping | undefined): Li
 
 const linter = new Linter({ configType: 'flat' });
 
-export function checkAstro(text: string, components?: ComponentMapping): AnalysisResult {
+export function checkAstro(text: string, components?: ComponentMapping, theme?: ContrastTheme): AnalysisResult {
     const toOffset = eslintOffsetAt(text);
     const findings: Finding[] = [];
     for (const message of lintSkippingCrashedRules(linter, text, 'document.astro', skip => config(skip, components))) {
@@ -77,7 +78,7 @@ export function checkAstro(text: string, components?: ComponentMapping): Analysi
         components
     });
     content.stylesheetColors = styleBlocksSetColors(text);
-    return withOwnRules(findings, content);
+    return withOwnRules(findings, content, { theme });
 }
 
 // Starlight adds aria-hidden="true" to inline <script> inside display:contents containers to work around

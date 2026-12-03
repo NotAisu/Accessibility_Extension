@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Allyward — Accessible code, verified before it ships</title>
-  <meta name="description" content="Local, offline WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular, and Astro. 57 Proven rules, zero false alarms, VS Code, CLI, local stdio MCP, and GitHub Action.">
+  <meta name="description" content="Local, offline WCAG 2.2 AA accessibility checker for HTML, React, Vue, Svelte, Angular, and Astro. 61 Proven rules, zero false alarms, VS Code, CLI, local stdio MCP, and GitHub Action.">
   <link rel="canonical" href="https://notaisu.github.io/allyward/">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -951,7 +951,7 @@
     <div class="container header-inner">
       <a class="brand" href="#main">
         <span>Allyward</span>
-        <span class="version-pill">v1.2.0</span>
+        <span class="version-pill">v1.4.0</span>
       </a>
       <nav aria-label="Primary">
         <ul class="nav-list">
@@ -1016,7 +1016,7 @@
                 </div>
                 <p>Rendered text contrast and 24×24 CSS px tap targets depend on live styles — never guessed from class names.</p>
               </div>
-              <div class="term-foot">57 Proven rules · 4,987 of 4,987 labelled cases correct · 0 bytes sent</div>
+              <div class="term-foot">61 Proven rules · 5,340 of 5,340 labelled cases correct · 0 bytes sent</div>
             </div>
           </div>
         </div>
@@ -1034,8 +1034,8 @@
           <div class="tile tile-proven span-6">
             <span class="badge proven">Verified Findings</span>
             <div>
-              <div class="tile-stat">57 Proven rules</div>
-              <h3>Zero false positives across 4,987 labelled cases.</h3>
+              <div class="tile-stat">61 Proven rules</div>
+              <h3>Zero false positives across 5,340 labelled cases.</h3>
               <p>Every blocking rule is independently tested per language against W3C accessibility test suites and real open-source components before it is allowed to fail a build.</p>
             </div>
           </div>
@@ -1067,7 +1067,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="install-heading">One checker for your editor, terminal, CI, and AI agents.</h2>
-          <p>Every integration runs the exact same offline engine with the same 57 Proven rules, <code>.vscode/settings.json</code> overrides, component mappings, and ignore comments.</p>
+          <p>Every integration runs the exact same offline engine with the same 61 Proven rules, <code>.vscode/settings.json</code> overrides, component mappings, and ignore comments.</p>
         </div>
 
         <div class="bento">
@@ -1088,14 +1088,14 @@
           <div class="tile tile-dark span-6">
             <h3>Local stdio MCP for Coding Agents</h3>
             <p>Offline, read-only MCP server with <code>check</code> (files, folders, or proposed code before writing), <code>explain_rule</code>, <code>list_rules</code>, and the <code>allyward_review</code> prompt.</p>
-            <pre tabindex="0"><code>npx -y allyward@1.2.0 mcp</code></pre>
+            <pre tabindex="0"><code>npx -y allyward@1.4.0 mcp</code></pre>
             <p>Works with Claude Code, Cursor, Codex, VS Code, Windsurf, Cline, Roo Code, Zed, and Gemini CLI.</p>
           </div>
 
           <div class="tile span-6">
             <h3>GitHub Action</h3>
             <p>Checks pull request diffs automatically, blocks on verified Findings, and uploads SARIF alerts directly to GitHub Code Scanning.</p>
-            <pre tabindex="0"><code>uses: NotAisu/allyward@v1.2.0</code></pre>
+            <pre tabindex="0"><code>uses: NotAisu/allyward@v1.4.0</code></pre>
             <p>Inputs: <code>base</code>, <code>paths</code>, <code>baseline</code>, <code>fail-on</code>, <code>upload-sarif</code></p>
           </div>
         </div>
@@ -1104,19 +1104,19 @@
           <details>
             <summary>Claude Code plugin &amp; Agent Skills</summary>
             <div class="details-body">
-              <p>Bundles <code>.claude-plugin/plugin.json</code>, <code>.mcp.json</code> (pinned <code>npx -y allyward@1.2.0 mcp</code>), the core check-first Skill (<code>skills/allyward/SKILL.md</code>), and the optional rendered browser audit Skill (<code>skills/allyward-browser-audit/SKILL.md</code>).</p>
+              <p>Bundles <code>.claude-plugin/plugin.json</code>, <code>.mcp.json</code> (pinned <code>npx -y allyward@1.4.0 mcp</code>), the core check-first Skill (<code>skills/allyward/SKILL.md</code>), and the optional rendered browser audit Skill (<code>skills/allyward-browser-audit/SKILL.md</code>).</p>
             </div>
           </details>
           <details>
             <summary>Cursor plugin &amp; check-first rule</summary>
             <div class="details-body">
-              <p>Bundles <code>.cursor-plugin/plugin.json</code>, <code>.cursor/rules/allyward.mdc</code>, <code>skills/allyward/SKILL.md</code>, and <code>npx -y allyward@1.2.0 mcp</code> so Cursor checks markup before and after every edit.</p>
+              <p>Bundles <code>.cursor-plugin/plugin.json</code>, <code>.cursor/rules/allyward.mdc</code>, <code>skills/allyward/SKILL.md</code>, and <code>npx -y allyward@1.4.0 mcp</code> so Cursor checks markup before and after every edit.</p>
             </div>
           </details>
           <details>
             <summary>Codex, Zed, Windsurf, Cline, Roo Code &amp; Gemini CLI</summary>
             <div class="details-body">
-              <p>Register <code>npx -y allyward@1.2.0 mcp</code> as a local stdio MCP server and add <code>skills/allyward/SKILL.md</code> to your agent's skills directory. See <a href="./llms.txt">llms.txt</a> or the <a href="https://github.com/NotAisu/allyward#readme">README</a> for ready-to-paste configs.</p>
+              <p>Register <code>npx -y allyward@1.4.0 mcp</code> as a local stdio MCP server and add <code>skills/allyward/SKILL.md</code> to your agent's skills directory. See <a href="./llms.txt">llms.txt</a> or the <a href="https://github.com/NotAisu/allyward#readme">README</a> for ready-to-paste configs.</p>
             </div>
           </details>
         </div>
@@ -1610,8 +1610,8 @@
                 <th scope="row">Allyward</th>
                 <td>HTML, JSX, TSX, Vue, Svelte, Angular, Astro</td>
                 <td>Yes (no browser or build needed)</td>
-                <td>57 Proven rules (100% measured precision); uncertain &rarr; Needs Review</td>
-                <td>Yes (<code>npx -y allyward@1.2.0 mcp</code> + Skills)</td>
+                <td>61 Proven rules (100% measured precision); uncertain &rarr; Needs Review</td>
+                <td>Yes (<code>npx -y allyward@1.4.0 mcp</code> + Skills)</td>
                 <td>MIT, free</td>
               </tr>
               <tr>
@@ -1662,7 +1662,7 @@ npm run eval:agent -- --claude sonnet --limit 1</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Allyward <code>v1.2.0</code> · MIT License · Local, offline WCAG 2.2 AA checking</p>
+      <p>Allyward <code>v1.4.0</code> · MIT License · Local, offline WCAG 2.2 AA checking</p>
       <ul class="footer-links">
         <li><a href="./llms.txt">llms.txt</a></li>
         <li><a href="https://github.com/NotAisu/allyward">GitHub</a></li>

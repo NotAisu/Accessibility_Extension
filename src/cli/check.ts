@@ -4,6 +4,7 @@ import * as path from 'path';
 import { AnalysisWorker } from '../analysis-worker';
 import { checkLanguageId, type AnalysisOptions, type Severity } from '../core/analysis';
 import { workspaceLanguageId } from '../core/languages';
+import { buildTheme, isStylesheet, MAX_STYLESHEET_BYTES, MAX_STYLESHEETS } from '../core/theme';
 import { baselinedIn, elementOf, matchBaseline, type Baseline } from '../core/baseline';
 import { checkedFile, SCHEMA_VERSION, type CheckOutput, type FileOutput } from './output';
 import { optionsFromSettings } from './settings';
@@ -25,10 +26,27 @@ export interface Source {
 
 export const posix = (file: string) => file.split(path.sep).join('/');
 
-/** The Check's options from the project's `.vscode/settings.json`, read as data. */
+/** The Check's options from the project's `.vscode/settings.json` and its Theme from its stylesheets, all read as data. */
 export function settingsOf(root: string): AnalysisOptions {
     const file = path.join(root, '.vscode', 'settings.json');
-    return fs.existsSync(file) ? optionsFromSettings(fs.readFileSync(file, 'utf-8'), posix(path.relative(process.cwd(), file)) || file) : {};
+    const options = fs.existsSync(file) ? optionsFromSettings(fs.readFileSync(file, 'utf-8'), posix(path.relative(process.cwd(), file)) || file) : {};
+    const theme = themeOf(root);
+    return theme ? { ...options, theme } : options;
+}
+
+// The Theme of the project's stylesheets (#38); none without any. A symlink may point out of the project, so only
+// regular files are read
+function themeOf(root: string) {
+    const sheets = projectFiles(root).filter(isStylesheet).slice(0, MAX_STYLESHEETS).flatMap(file => {
+        const full = path.join(root, file);
+        try {
+            const stat = fs.lstatSync(full);
+            return stat.isFile() && stat.size <= MAX_STYLESHEET_BYTES ? [{ file, text: fs.readFileSync(full, 'utf-8') }] : [];
+        } catch {
+            return [];
+        }
+    });
+    return sheets.length > 0 ? buildTheme(sheets) : undefined;
 }
 
 export function git(root: string, args: string[]): string {
@@ -43,10 +61,14 @@ export const isRepository = (root: string) => fs.existsSync(path.join(root, '.gi
  */
 export function treeFiles(root: string, prefixes: string[]): string[] {
     const inside = (file: string) => prefixes.some(prefix => prefix === '' || file === prefix || file.startsWith(`${prefix}/`));
-    const files = isRepository(root)
+    return projectFiles(root).filter(file => inside(file) && workspaceLanguageId(file) && fs.existsSync(path.join(root, file))).sort();
+}
+
+// The files Git does not ignore, or every file outside node_modules and dot folders in a folder that is not a repository
+function projectFiles(root: string): string[] {
+    return isRepository(root)
         ? git(root, ['ls-files', '--cached', '--others', '--exclude-standard', '-z']).split('\0').filter(Boolean)
         : walk(root, '');
-    return files.filter(file => inside(file) && workspaceLanguageId(file) && fs.existsSync(path.join(root, file))).sort();
 }
 
 function walk(root: string, dir: string): string[] {

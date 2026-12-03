@@ -7,6 +7,7 @@ import { isTargetCriterion } from '../wcag';
 import { withOwnRules } from '../own-rules';
 import { addText, cssSetsColors, type SourceElement } from '../needs-review';
 import type { AnalysisResult, Finding, TextRange } from '../analysis';
+import type { ContrastTheme } from '../theme';
 
 // JSDOM has no layout, so rules that need rendering cannot be decided
 export const LAYOUT_RULES = ['color-contrast', 'target-size', 'link-in-text-block', 'scrollable-region-focusable'];
@@ -36,13 +37,13 @@ let queue: Promise<unknown> = Promise.resolve();
  * Runs axe-core over the text in a JSDOM document. JSDOM's default script handling
  * is kept, so scripts in the checked file are parsed but never executed.
  */
-export function checkHtmlWithAxe(text: string): Promise<AnalysisResult> {
-    const run = queue.then(() => runAxe(text));
+export function checkHtmlWithAxe(text: string, theme?: ContrastTheme): Promise<AnalysisResult> {
+    const run = queue.then(() => runAxe(text, theme));
     queue = run.catch(() => undefined);
     return run;
 }
 
-async function runAxe(text: string): Promise<AnalysisResult> {
+async function runAxe(text: string, theme: ContrastTheme | undefined): Promise<AnalysisResult> {
     // A silent console: JSDOM reports unimplemented APIs (canvas) that axe-core probes
     // A file's UTF-8 BOM is an encoding marker. Replacing it preserves every source offset.
     const source = text.startsWith('\uFEFF') ? ` ${text.slice(1)}` : text;
@@ -76,7 +77,7 @@ async function runAxe(text: string): Promise<AnalysisResult> {
             // Without stylesheets or scripts nothing but inline styles changes the browser's default styles
             userAgentStylesOnly: !document.querySelector('style, link[rel~="stylesheet" i], script'),
             stylesheetColors: [...document.querySelectorAll('style')].some(style => cssSetsColors(style.textContent ?? ''))
-        });
+        }, { theme });
     } finally {
         dom.window.close();
     }

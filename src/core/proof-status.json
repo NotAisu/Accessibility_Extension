@@ -146,16 +146,16 @@
         "proven": false
       },
       "html": {
-        "correct": 4,
+        "correct": 64,
         "wrong": 0,
-        "lowerBound": 0.472,
-        "proven": false
+        "lowerBound": 0.954,
+        "proven": true
       },
       "javascriptreact": {
-        "correct": 19,
+        "correct": 116,
         "wrong": 0,
-        "lowerBound": 0.854,
-        "proven": false
+        "lowerBound": 0.974,
+        "proven": true
       },
       "svelte": {
         "correct": 5,
@@ -164,10 +164,16 @@
         "proven": false
       },
       "typescriptreact": {
-        "correct": 1,
+        "correct": 89,
         "wrong": 0,
-        "lowerBound": 0.05,
-        "proven": false
+        "lowerBound": 0.966,
+        "proven": true
+      },
+      "vue": {
+        "correct": 84,
+        "wrong": 0,
+        "lowerBound": 0.964,
+        "proven": true
       }
     },
     "area-alt": {
