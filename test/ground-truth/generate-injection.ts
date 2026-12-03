@@ -328,6 +328,27 @@ const MUTATIONS: Mutation[] = [
             const stripped = tag.replace(forAttr[0], '');
             return stripped === tag ? undefined : { editLine: i, mutated: line.replace(tag, stripped) };
         }
+    },
+    {
+        // A link or button whose aria-label leaves out its visible text (ACT 2ee8b8, 2.5.3)
+        kind: 'label-not-in-name',
+        criteria: ['2.5.3'],
+        apply: (lines, i, _markup, languageId) => labelNotInName(lines, i, languageId)
+    },
+    {
+        // Text whose letter spacing is held below 0.12 em by an inline !important declaration (ACT 24afc2, 1.4.12).
+        // React drops !important from style objects, so JSX cannot hold it
+        kind: 'important-letter-spacing',
+        criteria: ['1.4.12'],
+        languages: ['html', 'vue', 'svelte', 'astro', 'angular'],
+        apply: (lines, i, _markup, languageId) => tightSpacing(lines, i, languageId, 'letter-spacing: 0.05em !important', 1)
+    },
+    {
+        // Text whose word spacing is held below 0.16 em by an inline !important declaration (ACT 9e45ec, 1.4.12)
+        kind: 'important-word-spacing',
+        criteria: ['1.4.12'],
+        languages: ['html', 'vue', 'svelte', 'astro', 'angular'],
+        apply: (lines, i, _markup, languageId) => tightSpacing(lines, i, languageId, 'word-spacing: 0.05em !important', 2)
     }
 ];
 
@@ -351,6 +372,53 @@ function colored(lines: string[], i: number, languageId: string, color: string, 
     const jsx = languageId === 'javascriptreact' || languageId === 'typescriptreact';
     const style = jsx ? `style={{ color: '${color}', background: '${background}' }}` : `style="color: ${color}; background: ${background}"`;
     return { editLine: i, mutated: line.replace(tag, `${match[1]} ${style}${match[3]}>`) };
+}
+
+const INJECTED_LABEL = 'Untitled control';
+// The words of a text as ACT's label in name comparison reads them: text in parentheses dropped, case and
+// diacritics folded, anything but letters and digits a separator. Written apart from the rule, which it tests
+function words(text: string): string[] {
+    return text.replace(/\([^()]*\)/g, ' ').toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+        .split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+// Plain visible text a sighted user reads: no expressions, markup or character references
+const PLAIN_TEXT = /^[^<>{}&@]*[\p{L}\p{N}][^<>{}&@]*$/u;
+// Content set by an attribute, classes that hide the element or draw icons, and styles bound to expressions
+const UNCERTAIN_TAG = /v-html|v-text|innerhtml|textcontent|set:|dangerouslysetinnerhtml|\bclass:|\bstyle:|\[(?:class|style|ngclass|ngstyle)\b|:class=|:style=|v-bind:|\bsr-only\b|visually-?hidden|screen-reader|\bhidden\b|\binvisible\b|\bd-none\b|icon|symbol|glyph|\bfa-/i;
+
+// A link or button whose plain visible text gets an aria-label that leaves the text out
+function labelNotInName(lines: string[], i: number, languageId: string): MutationResult | undefined {
+    const line = lines[i];
+    const match = /(<(button|a)\b)((?:[^<>{}]|\{[^{}]*\})*>)([^<>]*)(<\/\2>)/.exec(line);
+    if (!match || inQuotes(line.slice(0, match.index))) return undefined;
+    const tag = match[1] + match[3];
+    if (!canMutateName(tag) || UNCERTAIN_TAG.test(tag) || /\{\{/.test(tag)) return undefined;
+    if (match[2] === 'a' && !/\s(?::|v-bind:|\[)?href\]?=/.test(tag)) return undefined;
+    if (languageId === 'html' && lines.some(l => /%sveltekit\.|\{\{/.test(l))) return undefined;
+    const text = match[4];
+    const visible = PLAIN_TEXT.test(text) ? words(text) : [];
+    const label = words(INJECTED_LABEL);
+    // A lone x is a symbol, and text the label already holds stays a pass
+    if (visible.length === 0 || (visible.length === 1 && visible[0] === 'x')) return undefined;
+    if (visible.every(word => label.includes(word))) return undefined;
+    return { editLine: i, mutated: line.replace(tag, `${match[1]} aria-label="${INJECTED_LABEL}"${match[3]}`) };
+}
+
+// An element with plain visible text gets an inline letter or word spacing below the 1.4.12 minimum, !important
+function tightSpacing(lines: string[], i: number, languageId: string, declaration: string, minimumWords: number): MutationResult | undefined {
+    const line = lines[i];
+    if (languageId === 'html') {
+        if (lines.some(l => /%sveltekit\.|\{\{/.test(l))) return undefined;
+        const bodyLine = lines.findIndex(l => /<body\b/i.test(l));
+        if (bodyLine === -1 || i <= bodyLine) return undefined;
+    }
+    const match = /(<(p|li|h[1-6]|td|th|label|strong|em|small|span|button|dt|dd|figcaption|caption|blockquote)\b)((?:[^<>{}]|\{[^{}]*\})*>)([^<>]*)(<\/\2>)/.exec(line);
+    if (!match || inQuotes(line.slice(0, match.index))) return undefined;
+    const tag = match[1] + match[3];
+    if (!canMutateName(tag) || UNCERTAIN_TAG.test(tag) || /\bstyle\b|\{\{|\.\.\./i.test(tag)) return undefined;
+    const text = match[4];
+    if (!PLAIN_TEXT.test(text) || words(text).length < minimumWords) return undefined;
+    return { editLine: i, mutated: line.replace(tag, `${match[1]} style="${declaration}"${match[3]}`) };
 }
 
 function inQuotes(prefix: string): boolean {

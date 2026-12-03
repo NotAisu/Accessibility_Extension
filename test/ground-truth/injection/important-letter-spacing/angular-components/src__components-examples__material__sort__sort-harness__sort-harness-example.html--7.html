@@ -1,0 +1,19 @@
+<table matSort (matSortChange)="sortData($event)">
+  <tr>
+    <th mat-sort-header="name">Dessert</th>
+    <th mat-sort-header="calories">Calories</th>
+    <th mat-sort-header="fat" [disabled]="disableThirdHeader()">Fat</th>
+    <th mat-sort-header="carbs">Carbs</th>
+    <th style="letter-spacing: 0.05em !important" mat-sort-header="protein">Protein</th>
+  </tr>
+
+  @for (dessert of sortedData(); track dessert) {
+    <tr>
+      <td>{{dessert.name}}</td>
+      <td>{{dessert.calories}}</td>
+      <td>{{dessert.fat}}</td>
+      <td>{{dessert.carbs}}</td>
+      <td>{{dessert.protein}}</td>
+    </tr>
+  }
+</table>

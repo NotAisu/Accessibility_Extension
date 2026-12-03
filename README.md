@@ -279,7 +279,7 @@ The Check reports only what the source decides. Each language runs its own stati
 
 | Language | Engine | Criteria |
 | --- | --- | --- |
-| HTML | axe-core (layout rules off), @html-eslint | 1.1.1, 1.2.1, 1.2.2, 1.3.1, 1.3.4, 1.3.5, 1.4.2, 1.4.4, 1.4.12, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.5.3, 3.1.1, 3.1.2, 3.3.2, 4.1.2 |
+| HTML | axe-core (layout rules off), @html-eslint | 1.1.1, 1.2.1, 1.2.2, 1.3.1, 1.3.4, 1.3.5, 1.4.2, 1.4.4, 2.1.1, 2.2.1, 2.2.2, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.5.3, 3.1.1, 3.1.2, 3.3.2, 4.1.2 |
 | JSX, TSX, Astro | eslint-plugin-jsx-a11y-x (Astro through eslint-plugin-astro) | 1.1.1, 1.2.2, 1.3.1, 1.3.5, 2.1.1, 2.2.2, 2.4.3, 2.4.4, 2.4.6, 3.1.1, 4.1.2 |
 | Vue | eslint-plugin-vuejs-accessibility | 1.1.1, 1.2.2, 1.3.1, 2.1.1, 2.2.2, 2.4.3, 2.4.4, 2.4.6, 4.1.2 |
 | Svelte | Svelte compiler a11y warnings | 1.1.1, 1.2.2, 1.3.1, 1.3.5, 2.1.1, 2.2.2, 2.4.3, 2.4.4, 2.4.6, 3.1.1, 4.1.2 |
@@ -297,7 +297,11 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Angular | `@angular-eslint/template/elements-content` | 2.4.4, 4.1.2, 2.4.6, 1.3.1 | 166 of 166 | 98.2 % |
 | Angular | `@angular-eslint/template/role-has-required-aria` | 4.1.2 | 80 of 80 | 96.3 % |
 | Angular | `allyward/autocomplete-valid` | 1.3.5 | 78 of 78 | 96.2 % |
+| Angular | `allyward/label-in-name` | 2.5.3 | 80 of 80 | 96.3 % |
+| Angular | `allyward/text-spacing` | 1.4.12 | 155 of 155 | 98.0 % |
 | Astro | `allyward/button-name` | 4.1.2 | 88 of 88 | 96.6 % |
+| Astro | `allyward/label-in-name` | 2.5.3 | 80 of 80 | 96.3 % |
+| Astro | `allyward/text-spacing` | 1.4.12 | 153 of 153 | 98.0 % |
 | Astro | `astro/jsx-a11y/alt-text` | 1.1.1 | 109 of 109 | 97.2 % |
 | Astro | `astro/jsx-a11y/anchor-has-content` | 2.4.4, 4.1.2 | 105 of 105 | 97.1 % |
 | Astro | `astro/jsx-a11y/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -306,7 +310,9 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Astro | `astro/jsx-a11y/heading-has-content` | 2.4.6, 1.3.1 | 78 of 78 | 96.2 % |
 | Astro | `astro/jsx-a11y/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | Astro | `astro/jsx-a11y/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
+| HTML | `allyward/label-in-name` | 2.5.3 | 92 of 92 | 96.7 % |
 | HTML | `allyward/text-contrast` | 1.4.3 | 64 of 64 | 95.4 % |
+| HTML | `allyward/text-spacing` | 1.4.12 | 163 of 163 | 98.1 % |
 | HTML | `aria-allowed-attr` | 4.1.2 | 78 of 78 | 96.2 % |
 | HTML | `aria-hidden-body` | 1.3.1, 4.1.2 | 80 of 80 | 96.3 % |
 | HTML | `aria-valid-attr` | 4.1.2 | 77 of 77 | 96.1 % |
@@ -318,6 +324,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | HTML | `link-name` | 2.4.4, 4.1.2 | 108 of 108 | 97.2 % |
 | HTML | `valid-lang` | 3.1.2 | 80 of 80 | 96.3 % |
 | JSX | `allyward/button-name` | 4.1.2 | 86 of 86 | 96.5 % |
+| JSX | `allyward/label-in-name` | 2.5.3 | 72 of 72 | 95.9 % |
 | JSX | `allyward/text-contrast` | 1.4.3 | 116 of 116 | 97.4 % |
 | JSX | `jsx-a11y-x/alt-text` | 1.1.1 | 89 of 89 | 96.6 % |
 | JSX | `jsx-a11y-x/anchor-has-content` | 2.4.4, 4.1.2 | 84 of 84 | 96.4 % |
@@ -328,6 +335,8 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | JSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 76 of 76 | 96.1 % |
 | JSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | JSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
+| Svelte | `allyward/label-in-name` | 2.5.3 | 61 of 61 | 95.2 % |
+| Svelte | `allyward/text-spacing` | 1.4.12 | 151 of 151 | 98.0 % |
 | Svelte | `svelte/a11y_consider_explicit_label` | 4.1.2, 2.4.4 | 119 of 119 | 97.5 % |
 | Svelte | `svelte/a11y_incorrect_aria_attribute_type_token` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_missing_attribute` | 1.1.1, 2.1.1, 3.1.1, 4.1.2 | 81 of 81 | 96.3 % |
@@ -336,6 +345,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Svelte | `svelte/a11y_role_supports_aria_props_implicit` | 4.1.2 | 79 of 79 | 96.2 % |
 | Svelte | `svelte/a11y_unknown_aria_attribute` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_unknown_role` | 4.1.2 | 80 of 80 | 96.3 % |
+| TSX | `allyward/label-in-name` | 2.5.3 | 60 of 60 | 95.1 % |
 | TSX | `allyward/text-contrast` | 1.4.3 | 89 of 89 | 96.6 % |
 | TSX | `jsx-a11y-x/alt-text` | 1.1.1 | 103 of 103 | 97.1 % |
 | TSX | `jsx-a11y-x/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -345,7 +355,9 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | TSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 63 of 63 | 95.3 % |
 | TSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
+| Vue | `allyward/label-in-name` | 2.5.3 | 78 of 78 | 96.2 % |
 | Vue | `allyward/text-contrast` | 1.4.3 | 84 of 84 | 96.4 % |
+| Vue | `allyward/text-spacing` | 1.4.12 | 160 of 160 | 98.1 % |
 | Vue | `vuejs-accessibility/alt-text` | 1.1.1 | 134 of 134 | 97.7 % |
 | Vue | `vuejs-accessibility/anchor-has-content` | 2.4.4, 4.1.2 | 86 of 86 | 96.5 % |
 | Vue | `vuejs-accessibility/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -364,6 +376,8 @@ Allyward's own rules add what the engines miss, in every language and from liter
 | 1.3.5 Identify Input Purpose (Vue, Angular) | `allyward/autocomplete-valid`: an `autocomplete` value that is not an HTML autofill token sequence, such as `autocomplete="emal"`; the other languages' engines check 1.3.5 themselves |
 | 1.4.3 Contrast (Minimum) | `allyward/text-contrast`: text whose color and background are both certain from inline styles, Tailwind classes or the project's CSS custom properties and `@theme` tokens, on the element or a static ancestor, and fail 4.5:1 (3:1 for large text) in any theme variant |
 | 1.4.11 Non-text Contrast | `allyward/non-text-contrast`: a text field whose border and background are both certain and neither reaches 3:1 against its surroundings |
+| 1.4.12 Text Spacing (all but JSX and TSX) | `allyward/text-spacing`: text whose own `style` attribute holds `letter-spacing`, `word-spacing` or `line-height` below the minimum with `!important`, such as `style="letter-spacing: 0.05em !important"`, which the user's own style sheet cannot raise; React drops `!important` from style objects |
+| 2.5.3 Label in Name | `allyward/label-in-name`: a link, button or other widget whose `aria-label` or `aria-labelledby` name leaves out the visible text, such as `<button aria-label="Submit form">Send</button>`, when all of that text is literal in the source |
 | 3.3.8 Accessible Authentication (Minimum) | `allyward/password-autocomplete`: a password field with `autocomplete="off"` |
 | 4.1.2 Name, Role, Value (JSX, TSX, Astro) | `allyward/button-name`: a `<button>` with no visible text, accessible name attribute or potentially naming child |
 

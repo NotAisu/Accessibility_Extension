@@ -82,9 +82,16 @@ describe('analyse judges markup, not formatting or names (metamorphic, field and
         // The static attributes of a one-line start tag, in reverse order
         ['attributes reordered', text => text.replace(/<([a-z][\w-]*)((?:[ \t]+[\w:.-]+="[^"{}\n]*")+)([ \t]*\/?>)/g,
             (_, tag: string, attributes: string, close: string) => `<${tag} ${attributes.trim().split(/(?<=")[ \t]+/).reverse().join(' ')}${close}`)],
-        // Every static id and every static reference to one, in the attributes that hold id references
-        ['ids renamed', text => text.replace(/(\s(?:id|for|headers|aria-labelledby|aria-describedby|aria-controls|aria-owns|aria-activedescendant|list)=")([^"{}$]*)"/g,
-            (_, attribute: string, ids: string) => `${attribute}${ids.split(' ').map(id => id && `renamed-${id}`).join(' ')}"`)]
+        // Every static id and every static reference to one, in the attributes that hold id references and in the
+        // id selectors of style elements, which can hide what an id names
+        ['ids renamed', text => {
+            const ids = new Set([...text.matchAll(/\sid="([^"{}$\s]+)"/g)].map(match => match[1]));
+            return text
+                .replace(/(\s(?:id|for|headers|aria-labelledby|aria-describedby|aria-controls|aria-owns|aria-activedescendant|list)=")([^"{}$]*)"/g,
+                    (_, attribute: string, ids: string) => `${attribute}${ids.split(' ').map(id => id && `renamed-${id}`).join(' ')}"`)
+                .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_, open: string, css: string, close: string) =>
+                    open + css.replace(/#([\w-]+)/g, (selector, id: string) => ids.has(id) ? `#renamed-${id}` : selector) + close);
+        }]
     ];
     for (const [name, transform] of transforms) {
         it(name, async function () {

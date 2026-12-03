@@ -6,7 +6,8 @@
  *
  * Only static examples are kept: a single HTML code block without scripts, media,
  * frames, embedded objects or CSS, because the Check analyses source and has no layout.
- * Text contrast keeps inline styles: static contrast decides it from literal colors.
+ * Text contrast keeps inline styles: static contrast decides it from literal colors. So do the text spacing
+ * rules, which only apply to !important declarations in style attributes.
  */
 import { execFileSync } from 'child_process';
 import * as fs from 'fs';
@@ -16,8 +17,8 @@ import type { GroundTruthSet } from './ground-truth';
 
 const NOT_STATIC = /<script|<video|<audio|<track|<object|<embed|<iframe|<frame|<canvas|<link|<style|\sstyle=|<math/i;
 const NOT_STATIC_KEEPING_INLINE_STYLES = /<script|<video|<audio|<track|<object|<embed|<iframe|<frame|<canvas|<link|<style|<math/i;
-// Rules whose examples keep inline styles: "Text has minimum contrast"
-const INLINE_STYLE_RULES = new Set(['afw4f7']);
+// Rules whose examples keep inline styles: "Text has minimum contrast" and the three important spacing rules
+const INLINE_STYLE_RULES = new Set(['afw4f7', '24afc2', '9e45ec', '78fd32']);
 
 const outcomes = { Passed: 'passed', Failed: 'failed', Inapplicable: 'inapplicable' } as const;
 

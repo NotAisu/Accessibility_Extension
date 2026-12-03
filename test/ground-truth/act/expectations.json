@@ -3115,6 +3115,534 @@
       ]
     },
     {
+      "file": "cases/24afc2-passed-1.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", passed example 1",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-passed-3.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", passed example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-passed-4.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", passed example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-passed-5.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", passed example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-passed-6.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", passed example 6",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-failed-1.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", failed example 1",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-failed-3.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", failed example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-failed-4.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", failed example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-2.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 2",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-3.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-4.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-5.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-7.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 7",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-8.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 8",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/24afc2-inapplicable-9.html",
+      "languageId": "html",
+      "note": "ACT rule 24afc2 \"Important letter spacing in style attributes is wide enough\", inapplicable example 9",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-passed-1.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", passed example 1",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-passed-4.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", passed example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-passed-5.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", passed example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-passed-6.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", passed example 6",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-passed-7.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", passed example 7",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-passed-8.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", passed example 8",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-failed-1.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", failed example 1",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-failed-4.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", failed example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-failed-5.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", failed example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-failed-6.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", failed example 6",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-2.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 2",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-3.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-4.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-5.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-6.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 6",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-8.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 8",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-9.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 9",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/78fd32-inapplicable-10.html",
+      "languageId": "html",
+      "note": "ACT rule 78fd32 \"Important line height in style attributes is wide enough\", inapplicable example 10",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-passed-1.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", passed example 1",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-passed-3.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", passed example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-passed-4.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", passed example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-passed-5.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", passed example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-passed-6.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", passed example 6",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-failed-1.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", failed example 1",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-failed-3.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", failed example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-failed-4.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", failed example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": true
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-2.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 2",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-3.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 3",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-4.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 4",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-5.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 5",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-7.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 7",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-8.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 8",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
+      "file": "cases/9e45ec-inapplicable-9.html",
+      "languageId": "html",
+      "note": "ACT rule 9e45ec \"Important word spacing in style attributes is wide enough\", inapplicable example 9",
+      "expect": [
+        {
+          "criterion": "1.4.12",
+          "present": false
+        }
+      ]
+    },
+    {
       "file": "cases/36b590-passed-1.html",
       "languageId": "html",
       "note": "ACT rule 36b590 \"Error message describes invalid form field value\", passed example 1",
