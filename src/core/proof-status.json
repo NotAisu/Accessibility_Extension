@@ -84,7 +84,7 @@
     },
     "allyward/autocomplete-valid": {
       "angular": {
-        "correct": 79,
+        "correct": 78,
         "wrong": 0,
         "lowerBound": 0.962,
         "proven": true
@@ -262,7 +262,7 @@
     },
     "aria-allowed-attr": {
       "html": {
-        "correct": 79,
+        "correct": 78,
         "wrong": 0,
         "lowerBound": 0.962,
         "proven": true
@@ -326,9 +326,9 @@
     },
     "aria-valid-attr": {
       "html": {
-        "correct": 74,
+        "correct": 77,
         "wrong": 0,
-        "lowerBound": 0.96,
+        "lowerBound": 0.961,
         "proven": true
       }
     },
@@ -1092,7 +1092,7 @@
     },
     "valid-lang": {
       "html": {
-        "correct": 81,
+        "correct": 80,
         "wrong": 0,
         "lowerBound": 0.963,
         "proven": true

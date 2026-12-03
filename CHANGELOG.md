@@ -2,6 +2,13 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
+## Unreleased
+
+### Label in Name and Text Spacing in the Check
+
+- New rule `allyward/label-in-name` (2.5.3) in every language: a link, button or other widget whose `aria-label` or `aria-labelledby` name leaves out its visible text, as in ACT rule 2ee8b8, such as `<button aria-label="Submit form">Send</button>`. Only text that is literal in the source counts; text from expressions, slots, child components or blocks is never guessed.
+- New rule `allyward/text-spacing` (1.4.12) in HTML, Vue, Svelte, Astro and Angular: text whose own `style` attribute holds `letter-spacing`, `word-spacing` or `line-height` below the minimum with `!important`, as in ACT rules 24afc2, 9e45ec and 78fd32. JSX and TSX are left out, because React drops `!important` from style objects.
+
 ## 1.4.0
 
 ### Contrast from the project's theme
