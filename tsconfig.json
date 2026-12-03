@@ -19,7 +19,8 @@
     "src/**/*",
     "src/**/*.svelte",
     "test/**/*.ts",
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "sunset/**/*.ts"
   ],
   "exclude": [
     "node_modules",
