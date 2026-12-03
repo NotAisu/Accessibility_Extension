@@ -21,7 +21,7 @@ Formerly Allyproof; the [CHANGELOG](CHANGELOG.md) lists the old and new names of
 ## Why Allyward
 
 - **Findings you can trust.** A rule reports Findings only once it is a Proven rule: at least 95 % precision (95 % confidence) on independently labelled real code. Every Finding names its WCAG 2.2 success criterion and explains how to fix it.
-- **Honest about its limits.** Contrast from stylesheets, target size and other things only the rendered page decides are listed as Needs Review, so a clean Check never pretends to be a clean audit.
+- **Honest about its limits.** Contrast the source cannot decide, target size and other things only the rendered page decides are listed as Needs Review, so a clean Check never pretends to be a clean audit.
 - **One Check everywhere.** The editor, the command line, the GitHub Action and the MCP server for coding agents run the same engines and rules with the same settings, so your agent, your CI and you see the same result.
 - **Safe for any codebase.** Your files are parsed, never executed, and your workspace's own lint config is never loaded.
 
@@ -84,7 +84,7 @@ Automated checking covers only part of WCAG 2.2. Allyward says exactly which par
 | Layer | What it covers | Where you see it |
 | --- | --- | --- |
 | **Check** | Failures the source decides, such as a missing `alt`, an unnamed button or an invalid ARIA attribute, reported only by Proven rules | Problems panel, CLI, CI, MCP |
-| **Needs Review** | Likely failures a rule is not yet proven for, and criteria only the rendered page decides (contrast from stylesheets, target size) | Findings tree, report, CLI output |
+| **Needs Review** | Likely failures a rule is not yet proven for, and criteria only the rendered page decides (contrast the source cannot decide, target size) | Findings tree, report, CLI output |
 | **AI Review** (optional) | Meaning: alt text that does not describe its image, vague link text, a custom control without a label | Information marked "AI" |
 | **Browser audit / Person** | Focus visibility, reflow, keyboard traps, captions and anything that needs the running page or a human | The optional browser audit Skill, and you |
 
@@ -95,8 +95,8 @@ Allyward helps you find accessibility barriers early. It is not a WCAG conforman
 ## Features
 
 - **Check while you type**: Findings appear in the Problems panel for HTML, Vue, Svelte, JSX, TSX and Astro files and Angular component templates (`*.component.html` or an inline `template`). Each language runs its own accessibility linter. Only Proven rules report Findings: rules whose precision on labelled real code is at least 95 % at 95 % confidence; the others list their matches as likely failures under Needs Review. Every Finding names its WCAG 2.2 success criterion, and a hover explains why it is a problem and how to fix it, with links to the criterion. Your file is parsed, never executed, and your workspace's own lint config is never loaded.
-- **Needs Review instead of silent passes**: criteria the Check cannot decide from source, such as text contrast or target size, are listed per file in the Findings tree, not guessed.
-- **Static contrast**: where both colors are certain from literal values (inline styles, Tailwind's default palette and arbitrary values), a contrast below the WCAG 2.x ratio is reported with the measured ratio, under Needs Review until the rule is a Proven rule.
+- **Needs Review instead of silent passes**: criteria the Check cannot decide from source, such as contrast that depends on a stylesheet class or an expression, or target size, are listed per file in the Findings tree, not guessed.
+- **Static contrast**: where both colors are certain from literal values (inline styles, Tailwind's default palette and arbitrary values), a contrast below the WCAG 2.x ratio is reported with the measured ratio. `allyward/text-contrast` is a Proven rule in HTML, JSX, TSX and Vue, so these show as Findings there; in Svelte, Astro and Angular they stay Needs Review.
 - **Theme-aware contrast**: `var(--x)` and Tailwind v4 theme colors such as `bg-primary` resolve from the CSS custom properties and `@theme` tokens of the project's stylesheets (`.css`, `.scss`, `.less`, `.pcss`), read as data and never run. Every theme variant (a `.dark` class, a `[data-theme]` attribute, `prefers-color-scheme`, and Tailwind's `dark:` classes) is checked on its own, and a Finding names the variant it fails in. A variable with different values in different files or rules stays Needs Review. A Tailwind v3 JavaScript config is not read.
 - **Quick fixes**: deterministic fixes for problems with exactly one right edit, such as removing `aria-hidden` from `<body>`. Fix on save is opt-in (`allyward.check.fixOnSave`, off by default).
 - **Findings tree**: an Activity Bar view grouped by file and criterion, filtered by Check, AI and Needs Review, plus a status bar summary of the current file. **Check Workspace** checks every supported file in the project.
