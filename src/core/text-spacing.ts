@@ -1,4 +1,4 @@
-import { inlineDisplayNone, inlineVisibilityHidden } from './inline-visibility';
+import { classNames, hidingClass, inlineDeclarations, inlineDisplayNone, inlineVisibilityHidden, type Declared } from './inline-visibility';
 import type { SourceElement } from './needs-review';
 
 // 1.4.12 Text Spacing, as in ACT rules 24afc2, 9e45ec and 78fd32: an inline !important declaration beats the
@@ -7,9 +7,9 @@ import type { SourceElement } from './needs-review';
 
 export type SpacingProperty = 'letter-spacing' | 'word-spacing' | 'line-height';
 
-const MINIMUM: Record<SpacingProperty, number> = { 'letter-spacing': 0.12, 'word-spacing': 0.16, 'line-height': 1.5 };
-// Classes that hide content, or keep text on one line, in the common CSS frameworks
-const HIDING_CLASS = /^(?:sr-only|visually-hidden|visuallyhidden|screen-reader-text|screen-reader-only|hidden|invisible|d-none|hide|is-hidden|cdk-visually-hidden)$/;
+/** The least spacing 1.4.12 asks users be able to set, as a multiple of the font size. */
+export const MINIMUM: Record<SpacingProperty, number> = { 'letter-spacing': 0.12, 'word-spacing': 0.16, 'line-height': 1.5 };
+// Classes that keep text on one line, in the common CSS frameworks
 const ONE_LINE_CLASS = /^(?:truncate|text-truncate|text-nowrap|whitespace-nowrap|text-ellipsis|nowrap|line-clamp-\d+)$/;
 // Text this long wraps at the viewport widths 1.4.10 asks for, unless something keeps it on one line
 const WRAPPING_TEXT_LENGTH = 120;
@@ -29,7 +29,7 @@ export function tightSpacing(element: SourceElement): TightSpacing[] {
     const style = element.attributes.get('style');
     if (typeof style !== 'string' || element.boundStyle || element.open || element.component) return [];
     if (!/[\p{L}\p{N}]/u.test(element.text ?? '') || SKIPPED_TAGS.has(element.tag) || hidden(element)) return [];
-    const declarations = parse(style);
+    const declarations = inlineDeclarations(style);
     const tight: TightSpacing[] = [];
     for (const property of Object.keys(MINIMUM) as SpacingProperty[]) {
         const declared = declarations.get(property);
@@ -41,28 +41,6 @@ export function tightSpacing(element: SourceElement): TightSpacing[] {
         tight.push({ element, property, value: declared.value });
     }
     return tight;
-}
-
-interface Declared {
-    value: string;
-    important: boolean;
-}
-
-// The cascade within one style attribute: the last declaration wins, but a later one without !important
-// does not override one with it
-function parse(style: string): Map<string, Declared> {
-    const declarations = new Map<string, Declared>();
-    for (const declaration of style.replace(/\/\*[\s\S]*?\*\//g, '').split(';')) {
-        const colon = declaration.indexOf(':');
-        if (colon === -1) continue;
-        const property = declaration.slice(0, colon).trim().toLowerCase();
-        const raw = declaration.slice(colon + 1).trim().toLowerCase();
-        const important = /!\s*important$/.test(raw);
-        const value = raw.replace(/!\s*important$/, '').trim();
-        if (!value || (declarations.get(property)?.important && !important)) continue;
-        declarations.set(property, { value, important });
-    }
-    return declarations;
 }
 
 // The spacing as a multiple of the font size; undefined when it depends on something the source does not say
@@ -92,7 +70,7 @@ function wraps(element: SourceElement, declarations: Map<string, Declared>): boo
     for (let current: SourceElement | undefined = element; current; current = current.parent) {
         const style = current.attributes.get('style');
         if (typeof style === 'string' && /(?:white-space|text-wrap|overflow(?:-x)?|text-overflow)\s*:/i.test(style)) return false;
-        if (style === true || classes(current).some(name => ONE_LINE_CLASS.test(name))) return false;
+        if (style === true || classNames(current).some(name => ONE_LINE_CLASS.test(name))) return false;
         if (current !== element && typeof style === 'string' && /(?:^|;)\s*(?:min-)?width\s*:/i.test(style)) return false;
     }
     const text = element.text ?? '';
@@ -109,12 +87,7 @@ function hidden(element: SourceElement): boolean {
         if (current.attributes.get('hidden') !== undefined || inlineDisplayNone(style) || inlineVisibilityHidden(style)) return true;
         // Positioned out of view, as screen-reader-only text is
         if (typeof style === 'string' && /position\s*:\s*(?:absolute|fixed)/i.test(style) && /(?:top|left|right|bottom|clip|clip-path)\s*:/i.test(style)) return true;
-        if (classes(current).some(name => HIDING_CLASS.test(name))) return true;
+        if (hidingClass(current)) return true;
     }
     return false;
-}
-
-function classes(element: SourceElement): string[] {
-    const value = element.attributes.get('class') ?? element.attributes.get('classname');
-    return typeof value === 'string' ? value.toLowerCase().split(/\s+/) : [];
 }

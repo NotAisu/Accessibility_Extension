@@ -1,4 +1,4 @@
-import { inlineDisplayNone, inlineVisibilityHidden } from './inline-visibility';
+import { classNames, hidingClass, inlineDisplayNone, inlineVisibilityHidden } from './inline-visibility';
 import type { SourceElement } from './needs-review';
 
 // 2.5.3 Label in Name, as in ACT rule 2ee8b8: a widget whose name comes from content but is set by aria-label or
@@ -12,8 +12,6 @@ const WIDGET_ROLES = new Set([
 ]);
 // Attributes that replace or add content the source does not show
 const CONTENT_ATTRIBUTES = ['v-html', 'v-text', 'innerhtml', 'textcontent', 'innertext', 'set:html', 'set:text', 'dangerouslysetinnerhtml'];
-// Classes that hide content visually or entirely, in the common CSS frameworks
-const HIDING_CLASS = /^(?:sr-only|visually-hidden|visuallyhidden|screen-reader-text|screen-reader-only|hidden|invisible|d-none|hide|is-hidden|cdk-visually-hidden)$/;
 // Named character references that stand for something other than a letter or digit, so they count as a space
 const SEPARATOR_ENTITIES = new Set([
     'nbsp', 'amp', 'lt', 'gt', 'quot', 'apos', 'times', 'hellip', 'mdash', 'ndash', 'middot', 'bull', 'rsaquo', 'lsaquo',
@@ -74,8 +72,8 @@ function visibleText(element: SourceElement, children: Map<SourceElement, Source
 
 // Icon fonts draw a ligature such as "close" or "menu" as a symbol, which is no text a user reads
 function iconFont(element: SourceElement): boolean {
-    const classes = element.attributes.get('class') ?? element.attributes.get('classname');
-    return classes === true || /icon|symbol|glyph|\bfa-|\bfa\b/i.test(classes ?? '');
+    return element.attributes.get('class') === true || element.attributes.get('classname') === true
+        || classNames(element).some(name => /icon|symbol|glyph|\bfa-|\bfa\b/.test(name));
 }
 
 // aria-labelledby wins over aria-label; each id has to name exactly one element whose text is known
@@ -103,8 +101,7 @@ function hidden(element: SourceElement): boolean {
         const style = attributes.get('style');
         if (style === true || attributes.get('hidden') !== undefined || attributes.get('aria-hidden') !== undefined
             || inlineDisplayNone(style) || inlineVisibilityHidden(style)) return true;
-        const classes = attributes.get('class') ?? attributes.get('classname');
-        if (classes === true || (classes ?? '').split(/\s+/).some(name => HIDING_CLASS.test(name.toLowerCase()))) return true;
+        if (attributes.get('class') === true || attributes.get('classname') === true || hidingClass(current)) return true;
     }
     return false;
 }

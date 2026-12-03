@@ -14,7 +14,6 @@ import { execFileSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { analyse } from '../../src/core/analysis';
-import { tokens } from '../../src/core/label-in-name';
 import type { GroundTruthCase, GroundTruthSet } from './ground-truth';
 import { SOURCES } from './injection-sources';
 import { vueIframeCases } from './vue-iframe-injection';
@@ -376,6 +375,12 @@ function colored(lines: string[], i: number, languageId: string, color: string, 
 }
 
 const INJECTED_LABEL = 'Untitled control';
+// The words of a text as ACT's label in name comparison reads them: text in parentheses dropped, case and
+// diacritics folded, anything but letters and digits a separator. Written apart from the rule, which it tests
+function words(text: string): string[] {
+    return text.replace(/\([^()]*\)/g, ' ').toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
+        .split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
 // Plain visible text a sighted user reads: no expressions, markup or character references
 const PLAIN_TEXT = /^[^<>{}&@]*[\p{L}\p{N}][^<>{}&@]*$/u;
 // Content set by an attribute, classes that hide the element or draw icons, and styles bound to expressions
@@ -391,16 +396,16 @@ function labelNotInName(lines: string[], i: number, languageId: string): Mutatio
     if (match[2] === 'a' && !/\s(?::|v-bind:|\[)?href\]?=/.test(tag)) return undefined;
     if (languageId === 'html' && lines.some(l => /%sveltekit\.|\{\{/.test(l))) return undefined;
     const text = match[4];
-    const words = PLAIN_TEXT.test(text) ? tokens(text) : undefined;
-    const label = tokens(INJECTED_LABEL)!;
+    const visible = PLAIN_TEXT.test(text) ? words(text) : [];
+    const label = words(INJECTED_LABEL);
     // A lone x is a symbol, and text the label already holds stays a pass
-    if (!words || words.length === 0 || (words.length === 1 && words[0] === 'x')) return undefined;
-    if (words.every(word => label.includes(word))) return undefined;
+    if (visible.length === 0 || (visible.length === 1 && visible[0] === 'x')) return undefined;
+    if (visible.every(word => label.includes(word))) return undefined;
     return { editLine: i, mutated: line.replace(tag, `${match[1]} aria-label="${INJECTED_LABEL}"${match[3]}`) };
 }
 
 // An element with plain visible text gets an inline letter or word spacing below the 1.4.12 minimum, !important
-function tightSpacing(lines: string[], i: number, languageId: string, declaration: string, words: number): MutationResult | undefined {
+function tightSpacing(lines: string[], i: number, languageId: string, declaration: string, minimumWords: number): MutationResult | undefined {
     const line = lines[i];
     if (languageId === 'html') {
         if (lines.some(l => /%sveltekit\.|\{\{/.test(l))) return undefined;
@@ -412,7 +417,7 @@ function tightSpacing(lines: string[], i: number, languageId: string, declaratio
     const tag = match[1] + match[3];
     if (!canMutateName(tag) || UNCERTAIN_TAG.test(tag) || /\bstyle\b|\{\{|\.\.\./i.test(tag)) return undefined;
     const text = match[4];
-    if (!PLAIN_TEXT.test(text) || (tokens(text)?.length ?? 0) < words) return undefined;
+    if (!PLAIN_TEXT.test(text) || words(text).length < minimumWords) return undefined;
     return { editLine: i, mutated: line.replace(tag, `${match[1]} style="${declaration}"${match[3]}`) };
 }
 

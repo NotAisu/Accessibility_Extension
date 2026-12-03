@@ -5,7 +5,7 @@ import { contrast } from './contrast';
 import type { ContrastTheme } from './theme';
 import { demoteOpenElementFindings } from './open-element';
 import { labelNotInName } from './label-in-name';
-import { tightSpacing, type SpacingProperty } from './text-spacing';
+import { MINIMUM as SPACING_MINIMUM, tightSpacing } from './text-spacing';
 
 // Allyward's own rules for WCAG 2.2 AA criteria no upstream engine checks. They read the elements every
 // engine collects in its own syntax, so they work alike in every language; bound values are never guessed.
@@ -65,12 +65,6 @@ function labelInName(elements: SourceElement[]): Finding[] {
     }));
 }
 
-const SPACING_MINIMUM: Record<SpacingProperty, string> = {
-    'letter-spacing': '0.12 times the font size',
-    'word-spacing': '0.16 times the font size',
-    'line-height': '1.5 times the font size'
-};
-
 // An inline !important spacing below the minimum, which the user's own style sheet cannot raise
 function textSpacing(element: SourceElement): Finding[] {
     return tightSpacing(element).map(({ property, value }) => ({
@@ -79,10 +73,10 @@ function textSpacing(element: SourceElement): Finding[] {
         ruleId: `${PREFIX}text-spacing`,
         layer: 'check',
         severity: 'warning',
-        message: `${property}: ${value} !important keeps users from raising the ${property} to ${SPACING_MINIMUM[property]}`,
+        message: `${property}: ${value} !important keeps users from raising the ${property} to ${SPACING_MINIMUM[property]} times the font size`,
         explanation: 'Users who need more space between letters, words or lines set it in their own style sheet, '
             + 'which an inline !important declaration overrides. Drop !important, or declare at least '
-            + `${SPACING_MINIMUM[property]}.`,
+            + `${SPACING_MINIMUM[property]} times the font size.`,
         helpUrl: criterionUrl('1.4.12')
     }));
 }
