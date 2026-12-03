@@ -3,8 +3,11 @@
  * failure inserted, so every rule meets enough labelled failures to prove its precision (#78).
  *   for each source below: git clone <url> <dir>/<name> && git -C <dir>/<name> checkout <commit>
  *   npx ts-node test/ground-truth/generate-injection.ts <dir>
+ *   npx ts-node test/ground-truth/generate-injection.ts <dir> --check
  *
- * A base file is a file the Check reports nothing in. Each mutation rewrites one line and keeps the line count,
+ * The case paths in expectations.json record the existing selection. Regeneration applies the mutations again
+ * to the pinned sources in that order. Only new kinds sample files the current Check reports nothing in.
+ * Each mutation rewrites one line and keeps the line count,
  * and makes a failure that holds whatever the rest of the file does, so the case expects the mutation's criteria on
  * that line and on no other line. At most PER_KIND cases per language and mutation are evenly spaced over the
  * sorted candidates, preferring distinct source content when enough is available. Identical mutations count once.
@@ -581,9 +584,51 @@ function emptied(lines: string[], i: number, markup: boolean[], element: string,
     return { editLine: end + 1, mutated: '', reportLine: i };
 }
 
-async function main(sourcesDir: string) {
+async function main(sourcesDir: string, check: boolean) {
     const outDir = path.join(__dirname, 'injection');
+    const expectations = path.join(outDir, 'expectations.json');
+    const previous = fs.existsSync(expectations)
+        ? (JSON.parse(fs.readFileSync(expectations, 'utf8')) as GroundTruthSet).cases
+        : [];
+    const scratch = path.join(__dirname, '..', '..', 'out');
+    fs.mkdirSync(scratch, { recursive: true });
+    const generatedDir = fs.mkdtempSync(path.join(scratch, 'injection-'));
+    try {
+        const count = await generate(sourcesDir, generatedDir, previous);
+        if (check) {
+            checkOutput(outDir, generatedDir);
+            console.log(`Verified ${count} injection cases`);
+        } else {
+            fs.rmSync(outDir, { recursive: true, force: true });
+            fs.renameSync(generatedDir, outDir);
+            console.log(`Generated ${count} cases`);
+        }
+    } finally {
+        fs.rmSync(generatedDir, { recursive: true, force: true });
+    }
+}
+
+function outputFiles(dir: string): string[] {
+    return fs.readdirSync(dir, { recursive: true, withFileTypes: true })
+        .filter(entry => !entry.isDirectory())
+        .map(entry => path.relative(dir, path.join(entry.parentPath, entry.name)));
+}
+
+function checkOutput(expectedDir: string, generatedDir: string): void {
+    const expected = new Set(outputFiles(expectedDir));
+    for (const file of outputFiles(generatedDir)) {
+        if (!expected.delete(file)) throw new Error(`Extra generated injection file: ${file}`);
+        if (!fs.readFileSync(path.join(expectedDir, file)).equals(fs.readFileSync(path.join(generatedDir, file)))) {
+            throw new Error(`Generated injection file differs: ${file}`);
+        }
+    }
+    for (const file of expected) throw new Error(`Missing generated injection file: ${file}`);
+}
+
+async function generate(sourcesDir: string, outDir: string, previous: GroundTruthCase[]): Promise<number> {
     const vueIframes = await vueIframeCases(sourcesDir);
+    const previousFiles = new Set(previous.map(testCase => testCase.file));
+    const previousKinds = new Set(previous.map(({ file }) => file.split('/')[0]));
     const candidates = new Map<string, (EvidenceDocument & { source: string; editLine: number; reportLine: number; mutated: string })[]>();
     for (const [source, { commit }] of Object.entries(SOURCES)) {
         const clone = path.join(sourcesDir, source);
@@ -604,45 +649,45 @@ async function main(sourcesDir: string) {
                     return result === undefined ? [] : [{ mutation, editLine: result.editLine, reportLine: result.reportLine ?? i, mutated: result.mutated }];
                 });
             });
-            if (applicable.length === 0 || !(await isClean(languageId, text))) continue;
+            let clean: boolean | undefined;
             for (const { mutation, editLine, reportLine, mutated } of applicable) {
                 const key = `${languageId} ${mutation.kind}`;
+                if (previousKinds.has(mutation.kind)) {
+                    if (!previousFiles.has(casePath(mutation.kind, source, document, reportLine))) continue;
+                } else {
+                    clean ??= await isClean(languageId, text);
+                    if (!clean) continue;
+                }
                 if (!candidates.has(key)) candidates.set(key, []);
                 candidates.get(key)!.push({ ...document, source, editLine, reportLine, mutated });
             }
         }
     }
 
-    const set: GroundTruthSet = {
-        source: 'Component files of open-source projects at pinned commits, each with one inserted failure; each case names its source, commit and licence in its note.',
-        cases: []
-    };
-    fs.rmSync(outDir, { recursive: true, force: true });
+    const generated = new Map<string, GroundTruthCase>();
     for (const key of [...candidates.keys()].sort()) {
         const [languageId, kind] = key.split(' ');
         const mutation = MUTATIONS.find(m => m.kind === kind)!;
         const samples = candidates.get(key)!;
-        const unique = new Map(samples.map(sample => [sample.text, sample]));
-        const selected = unique.size >= PER_KIND ? [...unique.values()]
-            : [...new Map(samples.map(sample => [`${sample.text}\0${sample.editLine}\0${sample.mutated}`, sample])).values()];
+        const selected = previousKinds.has(kind) ? samples : sampleCases(samples, mutation.perKind ?? PER_KIND);
         const written = new Set<string>();
         if (mutation.theme !== undefined) fs.mkdirSync(path.join(outDir, kind), { recursive: true });
         if (mutation.theme !== undefined) fs.writeFileSync(path.join(outDir, kind, 'theme.css'), mutation.theme);
-        for (const { source, file, origin, text, editLine, reportLine, mutated } of evenly(selected, mutation.perKind ?? PER_KIND)) {
+        for (const sample of selected) {
+            const { source, file, origin, text, editLine, reportLine, mutated } = sample;
             const lines = text.split('\n');
             lines[editLine] = mutated;
             const mutatedText = lines.join('\n').replace(/AIza[0-9A-Za-z_-]{35}/g, 'REDACTED_API_KEY');
             if (written.has(mutatedText)) continue;
             written.add(mutatedText);
-            const ext = languageId === 'javascriptreact' ? '.jsx' : path.extname(file);
-            const caseFile = path.join(kind, source, `${file.replace(/[\\/]/g, '__')}--${reportLine + 1}${ext}`);
+            const caseFile = casePath(kind, source, sample, reportLine);
             fs.mkdirSync(path.dirname(path.join(outDir, caseFile)), { recursive: true });
             fs.writeFileSync(path.join(outDir, caseFile), mutatedText);
             const licence = path.join(outDir, 'licenses', source);
             if (!fs.existsSync(licence)) copyLicence(path.join(sourcesDir, source), licence);
             const { url, commit } = SOURCES[source];
             const testCase: GroundTruthCase = {
-                file: caseFile.split(path.sep).join('/'),
+                file: caseFile,
                 languageId,
                 note: origin
                     ? `${url}/blob/${commit}/${origin} (licence in licenses/${source}), ${kind} inserted on fixture line ${reportLine + 1}.`
@@ -650,7 +695,7 @@ async function main(sourcesDir: string) {
                 ...mutation.theme === undefined ? {} : { theme: `${kind}/theme.css` },
                 expect: mutation.criteria.map(criterion => ({ criterion, line: reportLine + 1 }))
             };
-            set.cases.push(testCase);
+            generated.set(caseFile, testCase);
         }
     }
     for (const { testCase, text, licenceFile, licence } of vueIframes) {
@@ -658,10 +703,25 @@ async function main(sourcesDir: string) {
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, text);
         fs.writeFileSync(path.join(outDir, licenceFile), licence);
-        set.cases.push(testCase);
+        generated.set(testCase.file, testCase);
     }
+    const cases = previous.map(({ file }) => {
+        const testCase = generated.get(file);
+        if (!testCase) throw new Error(`Could not regenerate selected injection case: ${file}`);
+        generated.delete(file);
+        return testCase;
+    });
+    const set: GroundTruthSet = {
+        source: 'Component files of open-source projects at pinned commits, each with one inserted failure; each case names its source, commit and licence in its note.',
+        cases: [...cases, ...generated.values()]
+    };
     fs.writeFileSync(path.join(outDir, 'expectations.json'), JSON.stringify(set, null, 2) + '\n');
-    console.log(`Generated ${set.cases.length} cases`);
+    return set.cases.length;
+}
+
+function casePath(kind: string, source: string, { file, languageId }: EvidenceDocument, reportLine: number): string {
+    const ext = languageId === 'javascriptreact' ? '.jsx' : path.extname(file);
+    return `${kind}/${source}/${file.replace(/[\\/]/g, '__')}--${reportLine + 1}${ext}`;
 }
 
 interface EvidenceDocument {
@@ -766,9 +826,16 @@ function evenly<T>(items: T[], max: number): T[] {
     return Array.from({ length: max }, (_, i) => items[Math.floor(i * items.length / max)]);
 }
 
-const sources = process.argv[2];
-if (!sources) {
-    console.error('Usage: npx ts-node test/ground-truth/generate-injection.ts <dir with the sources checked out>');
+function sampleCases<T extends { text: string; editLine: number; mutated: string }>(samples: T[], max: number): T[] {
+    const unique = new Map(samples.map(sample => [sample.text, sample]));
+    const selected = unique.size >= PER_KIND ? [...unique.values()]
+        : [...new Map(samples.map(sample => [`${sample.text}\0${sample.editLine}\0${sample.mutated}`, sample])).values()];
+    return evenly(selected, max);
+}
+
+const [sources, mode, ...extra] = process.argv.slice(2);
+if (!sources || sources.startsWith('-') || (mode !== undefined && mode !== '--check') || extra.length > 0) {
+    console.error('Usage: npx ts-node test/ground-truth/generate-injection.ts <dir with the sources checked out> [--check]');
     process.exit(1);
 }
-void main(sources);
+void main(sources, mode === '--check');
