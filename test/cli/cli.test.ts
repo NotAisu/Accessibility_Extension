@@ -209,6 +209,19 @@ describe('allyward check', function () {
         assert.strictEqual(result.code, 0, result.stdout + result.stderr);
     });
 
+    it('resolves CSS variables from the project\'s stylesheets, read as data', () => {
+        const page = 'export const Note = () => <p style={{ color: \'var(--muted)\', background: \'#fff\' }}>Muted</p>;\n';
+        const check = (files: Record<string, string>) => json(run(repository(files), ['check', '--format', 'json']).stdout).files;
+
+        const themed = check({ 'src/Note.jsx': page, 'src/app.css': ':root { --muted: #999; }\n' })
+            .flatMap(f => f.findings.filter(x => x.ruleId === 'allyward/text-contrast').map(x => x.message));
+        const plain = check({ 'src/Note.jsx': page })
+            .flatMap(f => f.needsReview.filter(entry => entry.criterion === '1.4.3').map(entry => entry.reason));
+
+        assert.deepStrictEqual(themed, ['Text contrast is 2.84:1, below the required 4.5:1']);
+        assert.ok(plain.some(reason => reason.includes('the color var(--muted) is a CSS variable')), plain.join('\n'));
+    });
+
     it('writes a Markdown report with Findings, Needs Review and ignored Findings, exiting as the other formats do', () => {
         const dir = repository({
             'src/Chart.vue': FAILING,

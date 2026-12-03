@@ -3,6 +3,7 @@ import { AnalysisResult, Finding, ParseError } from '../analysis';
 import { addText, cssSetsColors, type RenderedContent, type SourceElement } from '../needs-review';
 import { withOwnRules } from '../own-rules';
 import { mappedElement, type ComponentMapping } from '../components';
+import type { ContrastTheme } from '../theme';
 
 // The Svelte engine as one chunk, loaded on the first Svelte document.
 
@@ -69,7 +70,7 @@ export function criteriaOf(code: string, message: string): string[] | undefined 
 const PREFIX = 'svelte/';
 
 /** The compiler's warnings know no Component Mapping; only own rules and Needs Review read it. */
-export function checkSvelte(text: string, components?: ComponentMapping): AnalysisResult {
+export function checkSvelte(text: string, components?: ComponentMapping, theme?: ContrastTheme): AnalysisResult {
     const { warnings, ast } = compileComponent(text);
     const findings: Finding[] = [];
     for (const warning of warnings) {
@@ -94,7 +95,7 @@ export function checkSvelte(text: string, components?: ComponentMapping): Analys
     }
     const content = renderedContent(ast, text, components);
     content.stylesheetColors = ast.css !== null && cssSetsColors(ast.css.content.styles);
-    return withOwnRules(findings, content);
+    return withOwnRules(findings, content, { theme });
 }
 
 // Nodes that render children inside something not known from this file

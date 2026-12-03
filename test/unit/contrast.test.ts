@@ -78,6 +78,18 @@ describe('static contrast: certain failures', () => {
         assert.deepStrictEqual(contrastFindings(result, text), [['allyward/text-contrast', '<p class="text-[#aaa] bg-[#fff]">']]);
     });
 
+    it('checks text in a Vue <template> with a directive, which renders its children', async () => {
+        const text = '<template>\n    <el-drawer>\n        <template #header>\n            <h4 style="color: #999; background: #fff">Title</h4>\n        </template>\n    </el-drawer>\n    <template v-if="open"><p style="color: #999; background: #fff">Open</p></template>\n    <template><p style="color: #999; background: #fff">Inert</p></template>\n</template>\n';
+
+        const result = await analyse({ languageId: 'vue', text });
+
+        assert.deepStrictEqual(contrastFindings(result, text), [
+            ['allyward/text-contrast', '<h4 style="color: #999; background: #fff">'],
+            ['allyward/text-contrast', '<p style="color: #999; background: #fff">']
+        ]);
+        assert.strictEqual(result.findings.filter(f => f.ruleId === 'allyward/text-contrast')[1].range.start, text.indexOf('<p'));
+    });
+
     it('reads inline styles in Svelte, Astro and Angular', async () => {
         for (const languageId of ['svelte', 'astro', 'angular']) {
             const text = '<div style="background: white">\n    <p style="color: #999">Optional</p>\n</div>\n';
@@ -119,8 +131,8 @@ describe('static contrast: certain passes', () => {
         assert.deepStrictEqual(contrastFindings(result, text), []);
     });
 
-    it('judges the base state only, not hover or dark variants', async () => {
-        const text = 'export const Link = () => <p className="text-gray-900 bg-white hover:text-gray-300 dark:bg-gray-900">Docs</p>;\n';
+    it('judges the base state only, not hover states', async () => {
+        const text = 'export const Link = () => <p className="text-gray-900 bg-white hover:text-gray-300">Docs</p>;\n';
 
         const result = await analyse({ languageId: 'javascriptreact', text });
 

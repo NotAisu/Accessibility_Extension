@@ -32,6 +32,7 @@ import { AnalysisWorker } from '../../src/analysis-worker';
 import * as source from '../../src/core/analysis';
 import type { Finding, NeedsReview, TextRange } from '../../src/core/analysis';
 import type { CheckOutput, Location } from '../../src/cli/output';
+import { buildTheme, type StyleSheet } from '../../src/core/theme';
 import { GroundTruthSet, Tally, addTallies, precision, recall, scoreCase } from './ground-truth';
 import { CaseJudgements, Judged, MIN_FIELD_FILES, ProofStatus, addJudged, caseChanges, judgeCase, judgeMatches, lineAt, proofChanges, proofStatus, repeatedEvidence, ruleMatches } from './proof';
 
@@ -48,7 +49,8 @@ const CASE_BASELINES = path.join(BASELINES, 'cases');
 type Scores = Record<string, { precision: number | null; recall: number | null } & Tally>;
 
 // What the gate reads of a result: where each Finding and Needs Review entry is, its rule and its criteria
-type Analyse = (document: { languageId: string; text: string }) => Promise<{
+// `theme`: the project stylesheet of a case that renders with one
+type Analyse = (document: { languageId: string; text: string }, theme?: StyleSheet) => Promise<{
     findings: Pick<Finding, 'ruleId' | 'range' | 'criteria'>[];
     needsReview: NeedsReview[];
 }>;
@@ -73,7 +75,8 @@ async function measure(analyse: Analyse, silent: Set<string>): Promise<Measured>
         const set = JSON.parse(fs.readFileSync(path.join(dir, 'expectations.json'), 'utf-8')) as GroundTruthSet;
         for (const testCase of set.cases) {
             const text = fs.readFileSync(path.join(dir, testCase.file), 'utf-8');
-            const { findings, needsReview } = await analyse({ languageId: testCase.languageId, text });
+            const theme = testCase.theme === undefined ? undefined : { file: testCase.theme, text: fs.readFileSync(path.join(dir, testCase.theme), 'utf-8') };
+            const { findings, needsReview } = await analyse({ languageId: testCase.languageId, text }, theme);
             // A likely failure points at its element, so it is judged like a Finding
             const located = needsReview.flatMap(entry => entry.range ? [{ range: entry.range, criteria: [entry.criterion] }] : []);
             const reported = [...findings, ...located].map(f => ({ line: lineAt(text, f.range.start), criteria: f.criteria }));
@@ -146,17 +149,19 @@ function regressions(scores: Scores, baseline: Scores): string[] {
     return problems;
 }
 
+const sourceAnalyse: Analyse = (document, theme) => source.analyse(document, theme ? { theme: buildTheme([theme]) } : {});
+
 // The bundle is measured through the analysis worker, exactly as the extension runs it
 function loadAnalyse(): Analyse {
     const bundle = argValue('--bundle');
-    if (!bundle) return source.analyse;
+    if (!bundle) return sourceAnalyse;
     const script = path.resolve(bundle, 'dist', 'worker.mjs');
     console.log(`Measuring the bundle ${script}`);
     // The gate measures what the Check finds, not how fast; a slow CI machine must not fail it
     const worker = new AnalysisWorker(script, { deadlineMs: 30_000 });
     let request = 0;
-    return async document => {
-        const outcome = await worker.check(String(request++), document);
+    return async (document, theme) => {
+        const outcome = await worker.check(String(request++), document, theme ? { theme: buildTheme([theme]) } : {});
         if (outcome.status !== 'done') throw new Error(`The analysis worker did not check a case: ${JSON.stringify(outcome)}`);
         return outcome.result;
     };
@@ -170,7 +175,11 @@ async function connectServer(cli: string): Promise<{ analyse: Analyse; close: ()
     const client = new Client({ name: 'allyward-gate', version: '1.0.0' });
     await client.connect(new StdioClientTransport({ command: process.execPath, args: [cli, 'mcp'], cwd: project, stderr: 'inherit' }));
     const range = (location: Location): TextRange => ({ start: location.start.offset, end: location.end.offset });
-    const analyse: Analyse = async ({ languageId, text }) => {
+    const analyse: Analyse = async ({ languageId, text }, theme) => {
+        // The project's stylesheet, read by the server as it reads a real project's
+        const sheet = path.join(project, 'theme.css');
+        if (theme) fs.writeFileSync(sheet, theme.text);
+        else fs.rmSync(sheet, { force: true });
         const result = await client.callTool({ name: 'check', arguments: { code: text, languageId } }) as { isError?: boolean; content: { text: string }[] };
         if (result.isError) throw new Error(`allyward mcp did not check a ${languageId} case: ${result.content.map(c => c.text).join('\n')}`);
         const output = JSON.parse(result.content[0].text) as CheckOutput;
@@ -227,7 +236,7 @@ async function mainServer(cli: string, against?: string): Promise<void> {
     } finally {
         await server.close();
     }
-    const fromSource = against ? readMeasured(path.resolve(against)) : await measure(source.analyse, new Set());
+    const fromSource = against ? readMeasured(path.resolve(against)) : await measure(sourceAnalyse, new Set());
     const problems: string[] = [];
     const languages = new Set([...fromSource.scoresByLanguage.keys(), ...viaServer.scoresByLanguage.keys()]);
     for (const languageId of [...languages].sort()) {

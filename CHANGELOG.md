@@ -2,6 +2,16 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
+## 1.4.0
+
+### Contrast from the project's theme
+
+- Static contrast resolves `var(--x)`, Tailwind v4 theme colors (`text-muted`, `bg-primary`), `text-(--x)` and `bg-[var(--x)]` from the CSS custom properties and `@theme` tokens of the project's stylesheets and the file's own `<style>` blocks. The stylesheets are read as data, in the editor, `allyward check` and `allyward mcp` alike, and the editor checks open files again when a stylesheet changes.
+- Every theme variant is checked on its own: a `.dark` or `[data-theme]` rule, `prefers-color-scheme: dark`, and Tailwind's `dark:` classes in the variant `@custom-variant dark` names. A Finding says which variant fails, such as "Text contrast is 2.33:1 in the theme variant .dark".
+- A variable with different values in two stylesheets, one a component rule overrides, or one only a theme variant sets, stays Needs Review with the reason. A Tailwind v3 JavaScript config is not read.
+- `allyward/text-contrast` is a Proven rule in HTML, JSX, TSX and Vue, so its Findings now show as warnings there.
+- In Vue, text inside a `<template>` with a directive (`#header`, `v-if`, `v-for`) is checked for contrast; it was skipped as unrendered.
+
 ## 1.2.0
 
 ### Baseline in the editor

@@ -2,6 +2,7 @@ import type { AnalysisResult, Finding, NeedsReview, TextRange } from './analysis
 import { isControl, layoutNeedsReview, RenderedContent, SourceElement } from './needs-review';
 import { criterionUrl } from './wcag';
 import { contrast } from './contrast';
+import type { ContrastTheme } from './theme';
 import { demoteOpenElementFindings } from './open-element';
 
 // Allyward's own rules for WCAG 2.2 AA criteria no upstream engine checks. They read the elements every
@@ -12,6 +13,8 @@ const PREFIX = 'allyward/';
 export interface OwnRuleOptions {
     /** For languages whose upstream engine has no rule for 1.3.5. */
     inputPurpose?: boolean;
+    /** The Theme the document's colors resolve against. */
+    theme?: ContrastTheme;
 }
 
 /** An engine's Findings with the own Findings added, and the document's Needs Review entries. */
@@ -20,7 +23,7 @@ export function withOwnRules(findings: Finding[], content: RenderedContent, opti
         ...passwordAutocomplete(element),
         ...options.inputPurpose ? invalidAutocomplete(element) : []
     ]);
-    const contrasts = contrast(content);
+    const contrasts = contrast(content, options.theme?.theme, options.theme?.project);
     const demoted = demoteOpenElementFindings([...findings, ...own, ...contrasts.findings], content.elements);
     return {
         findings: demoted.findings,

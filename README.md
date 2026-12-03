@@ -1,8 +1,8 @@
 # Allyward – WCAG 2.2 Accessibility Checker
 
 [![Install in VS Code](https://img.shields.io/visual-studio-marketplace/v/aisu.allyward?label=VS%20Code%20Marketplace&logo=visualstudiocode&color=007ACC)](https://marketplace.visualstudio.com/items?itemName=aisu.allyward)
-[![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=allyward&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22allyward%401.2.0%22%2C%22mcp%22%5D%7D)
-[![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyward&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHl3YXJkQDEuMi4wIiwibWNwIl19)
+[![Install MCP in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=allyward&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22allyward%401.4.0%22%2C%22mcp%22%5D%7D)
+[![Install MCP in Cursor](https://img.shields.io/badge/Cursor-Install_MCP-000000?logo=cursor&logoColor=white)](https://cursor.com/en/install-mcp?name=allyward&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFsbHl3YXJkQDEuNC4wIiwibWNwIl19)
 [![npm](https://img.shields.io/npm/v/allyward?logo=npm&color=CB3837)](https://www.npmjs.com/package/allyward)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Website](https://img.shields.io/badge/website-allyward-1b2a4a)](https://notaisu.github.io/allyward/)
@@ -62,7 +62,7 @@ steps:
   - uses: actions/checkout@v7
     with:
       fetch-depth: 0
-  - uses: NotAisu/allyward@v1.2.0
+  - uses: NotAisu/allyward@v1.4.0
 ```
 
 **Allyward: Set Up Commit Check** in the editor adds the check to lefthook, Husky, lint-staged, pre-commit or a plain Git hook for you. Details: [Block inaccessible commits](#block-inaccessible-commits).
@@ -72,7 +72,7 @@ steps:
 Give your agent the Check as an MCP server, so it verifies its own fixes before writing them:
 
 ```sh
-npx -y allyward@1.2.0 mcp
+npx -y allyward@1.4.0 mcp
 ```
 
 Use the install badges above for VS Code and Cursor, or see [Use the Skill and MCP server in your own agent](#use-the-skill-and-mcp-server-in-your-own-agent) for Claude Code, Codex, Windsurf, Cline, Roo Code, Zed and Gemini CLI.
@@ -97,6 +97,7 @@ Allyward helps you find accessibility barriers early. It is not a WCAG conforman
 - **Check while you type**: Findings appear in the Problems panel for HTML, Vue, Svelte, JSX, TSX and Astro files and Angular component templates (`*.component.html` or an inline `template`). Each language runs its own accessibility linter. Only Proven rules report Findings: rules whose precision on labelled real code is at least 95 % at 95 % confidence; the others list their matches as likely failures under Needs Review. Every Finding names its WCAG 2.2 success criterion, and a hover explains why it is a problem and how to fix it, with links to the criterion. Your file is parsed, never executed, and your workspace's own lint config is never loaded.
 - **Needs Review instead of silent passes**: criteria the Check cannot decide from source, such as text contrast or target size, are listed per file in the Findings tree, not guessed.
 - **Static contrast**: where both colors are certain from literal values (inline styles, Tailwind's default palette and arbitrary values), a contrast below the WCAG 2.x ratio is reported with the measured ratio, under Needs Review until the rule is a Proven rule.
+- **Theme-aware contrast**: `var(--x)` and Tailwind v4 theme colors such as `bg-primary` resolve from the CSS custom properties and `@theme` tokens of the project's stylesheets (`.css`, `.scss`, `.less`, `.pcss`), read as data and never run. Every theme variant (a `.dark` class, a `[data-theme]` attribute, `prefers-color-scheme`, and Tailwind's `dark:` classes) is checked on its own, and a Finding names the variant it fails in. A variable with different values in different files or rules stays Needs Review. A Tailwind v3 JavaScript config is not read.
 - **Quick fixes**: deterministic fixes for problems with exactly one right edit, such as removing `aria-hidden` from `<body>`. Fix on save is opt-in (`allyward.check.fixOnSave`, off by default).
 - **Findings tree**: an Activity Bar view grouped by file and criterion, filtered by Check, AI and Needs Review, plus a status bar summary of the current file. **Check Workspace** checks every supported file in the project.
 - **Baseline in the editor**: the Findings that the committed `.allyward-baseline.json` covers (written by `npx allyward baseline`) are hidden in the editor and the Findings tree, as `allyward check` passes them, so only new Findings show. **Toggle Baselined Findings** in the Findings view's menu, or `allyward.hideBaselinedFindings`, shows them again. Export Check Report always lists them, marked baselined.
@@ -139,7 +140,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
   ```toml
   [mcp_servers.allyward]
   command = "npx"
-  args = ["-y", "allyward@1.2.0", "mcp"]
+  args = ["-y", "allyward@1.4.0", "mcp"]
   ```
 - **Cursor**: this repository is a Cursor plugin (`.cursor-plugin/plugin.json`, `.cursor/rules/allyward.mdc` and `skills/allyward/SKILL.md`) that bundles the pinned MCP server, the Skill and the check-first rule. Or use the one-click **Install MCP in Cursor** badge above, or add to `.cursor/mcp.json`:
   ```json
@@ -147,7 +148,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.2.0", "mcp"]
+        "args": ["-y", "allyward@1.4.0", "mcp"]
       }
     }
   }
@@ -158,7 +159,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.2.0", "mcp"]
+        "args": ["-y", "allyward@1.4.0", "mcp"]
       }
     }
   }
@@ -169,7 +170,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.2.0", "mcp"]
+        "args": ["-y", "allyward@1.4.0", "mcp"]
       }
     }
   }
@@ -180,7 +181,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "context_servers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.2.0", "mcp"]
+        "args": ["-y", "allyward@1.4.0", "mcp"]
       }
     }
   }
@@ -192,7 +193,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
       "allyward": {
         "type": "stdio",
         "command": "npx",
-        "args": ["-y", "allyward@1.2.0", "mcp"]
+        "args": ["-y", "allyward@1.4.0", "mcp"]
       }
     }
   }
@@ -203,7 +204,7 @@ For coding agents with browser automation tools (Playwright, preview tools or De
     "mcpServers": {
       "allyward": {
         "command": "npx",
-        "args": ["-y", "allyward@1.2.0", "mcp"]
+        "args": ["-y", "allyward@1.4.0", "mcp"]
       }
     }
   }
@@ -305,6 +306,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Astro | `astro/jsx-a11y/heading-has-content` | 2.4.6, 1.3.1 | 78 of 78 | 96.2 % |
 | Astro | `astro/jsx-a11y/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | Astro | `astro/jsx-a11y/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
+| HTML | `allyward/text-contrast` | 1.4.3 | 64 of 64 | 95.4 % |
 | HTML | `aria-allowed-attr` | 4.1.2 | 78 of 78 | 96.2 % |
 | HTML | `aria-hidden-body` | 1.3.1, 4.1.2 | 80 of 80 | 96.3 % |
 | HTML | `aria-valid-attr` | 4.1.2 | 77 of 77 | 96.1 % |
@@ -316,6 +318,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | HTML | `link-name` | 2.4.4, 4.1.2 | 108 of 108 | 97.2 % |
 | HTML | `valid-lang` | 3.1.2 | 80 of 80 | 96.3 % |
 | JSX | `allyward/button-name` | 4.1.2 | 86 of 86 | 96.5 % |
+| JSX | `allyward/text-contrast` | 1.4.3 | 116 of 116 | 97.4 % |
 | JSX | `jsx-a11y-x/alt-text` | 1.1.1 | 89 of 89 | 96.6 % |
 | JSX | `jsx-a11y-x/anchor-has-content` | 2.4.4, 4.1.2 | 84 of 84 | 96.4 % |
 | JSX | `jsx-a11y-x/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -333,6 +336,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Svelte | `svelte/a11y_role_supports_aria_props_implicit` | 4.1.2 | 79 of 79 | 96.2 % |
 | Svelte | `svelte/a11y_unknown_aria_attribute` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_unknown_role` | 4.1.2 | 80 of 80 | 96.3 % |
+| TSX | `allyward/text-contrast` | 1.4.3 | 89 of 89 | 96.6 % |
 | TSX | `jsx-a11y-x/alt-text` | 1.1.1 | 103 of 103 | 97.1 % |
 | TSX | `jsx-a11y-x/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/aria-proptypes` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -341,6 +345,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | TSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 63 of 63 | 95.3 % |
 | TSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
+| Vue | `allyward/text-contrast` | 1.4.3 | 84 of 84 | 96.4 % |
 | Vue | `vuejs-accessibility/alt-text` | 1.1.1 | 134 of 134 | 97.7 % |
 | Vue | `vuejs-accessibility/anchor-has-content` | 2.4.4, 4.1.2 | 86 of 86 | 96.5 % |
 | Vue | `vuejs-accessibility/aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
@@ -357,7 +362,7 @@ Allyward's own rules add what the engines miss, in every language and from liter
 | Criterion | Allyward |
 | --- | --- |
 | 1.3.5 Identify Input Purpose (Vue, Angular) | `allyward/autocomplete-valid`: an `autocomplete` value that is not an HTML autofill token sequence, such as `autocomplete="emal"`; the other languages' engines check 1.3.5 themselves |
-| 1.4.3 Contrast (Minimum) | `allyward/text-contrast`: text whose color and background are both certain from inline styles or Tailwind classes, on the element or a static ancestor, and fail 4.5:1 (3:1 for large text) |
+| 1.4.3 Contrast (Minimum) | `allyward/text-contrast`: text whose color and background are both certain from inline styles, Tailwind classes or the project's CSS custom properties and `@theme` tokens, on the element or a static ancestor, and fail 4.5:1 (3:1 for large text) in any theme variant |
 | 1.4.11 Non-text Contrast | `allyward/non-text-contrast`: a text field whose border and background are both certain and neither reaches 3:1 against its surroundings |
 | 3.3.8 Accessible Authentication (Minimum) | `allyward/password-autocomplete`: a password field with `autocomplete="off"` |
 | 4.1.2 Name, Role, Value (JSX, TSX, Astro) | `allyward/button-name`: a `<button>` with no visible text, accessible name attribute or potentially naming child |

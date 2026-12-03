@@ -6,6 +6,7 @@ import { eslintOffsetAt, lintSkippingCrashedRules } from '../eslint';
 import { hasSpread, isHiddenAt, renderedJsxContent, unnamedMarkup, type JsxSource } from './jsx-ast';
 import { buttonNameFinding, withOwnRules } from '../own-rules';
 import type { ComponentMapping } from '../components';
+import type { ContrastTheme } from '../theme';
 
 // The JSX/TSX engine as one chunk, loaded on the first React document.
 
@@ -143,7 +144,7 @@ export function addMarkupFindings(findings: Finding[], source: JsxSource, prefix
 }
 
 /** Plain JSX is parsed by espree, TypeScript only for `.tsx` (`typescript: true`). */
-export function checkJsx(text: string, typescript: boolean, components?: ComponentMapping): AnalysisResult {
+export function checkJsx(text: string, typescript: boolean, components?: ComponentMapping, theme?: ContrastTheme): AnalysisResult {
     const toOffset = eslintOffsetAt(text);
     const findings: Finding[] = [];
     for (const message of lintSkippingCrashedRules(linter, text, typescript ? 'document.tsx' : 'document.jsx', skip => config(skip, components))) {
@@ -170,5 +171,5 @@ export function checkJsx(text: string, typescript: boolean, components?: Compone
     const source = linter.getSourceCode();
     addMarkupFindings(findings, source, PREFIX, components);
     // Spread attributes can set the class or style
-    return withOwnRules(findings, renderedJsxContent(source, { textParents: ['JSXElement', 'JSXFragment'], bindsStyle: hasSpread, components }));
+    return withOwnRules(findings, renderedJsxContent(source, { textParents: ['JSXElement', 'JSXFragment'], bindsStyle: hasSpread, components }), { theme });
 }

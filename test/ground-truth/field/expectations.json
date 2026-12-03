@@ -5510,7 +5510,7 @@
     {
       "file": "KbWen_agent-virtual-office/src/components/NarrowRoster.jsx",
       "languageId": "javascriptreact",
-      "note": "https://github.com/KbWen/agent-virtual-office/blob/afe67524fabeb1f4ed30968d8bc02e8d18bfae8b/src/components/NarrowRoster.jsx (licence in KbWen_agent-virtual-office/LICENSE, MIT). The Check reported line 286 allyward/text-contrast, line 293 allyward/text-contrast, line 342 allyward/text-contrast, line 353 allyward/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 31, 49, 96, 97, 146, 147, 159, 274, 286, 293, 342, 353: text-red-500 (#EF4444) on bg-gray-50 (#F9FAFB) has 3.60:1 contrast (< 4.5:1) on line 286; text-gray-400 (#9CA3AF) on bg-gray-50/bg-white has 2.43-2.54:1 contrast (< 4.5:1) and dark:text-gray-500 (#6B7280) on dark:bg-gray-900 (#111827) has 3.68:1 contrast (< 4.5:1) on lines 31, 49, 96, 97, 146, 147, 159, 274, 293, 342, and 353, ACT afw4f7.",
+      "note": "https://github.com/KbWen/agent-virtual-office/blob/afe67524fabeb1f4ed30968d8bc02e8d18bfae8b/src/components/NarrowRoster.jsx (licence in KbWen_agent-virtual-office/LICENSE, MIT). The Check reported line 286 allyward/text-contrast, line 293 allyward/text-contrast, line 342 allyward/text-contrast, line 353 allyward/text-contrast. Labels agreed by two independent labellers: 1.4.3 fails at line 31, 49, 96, 97, 146, 147, 159, 274, 286, 293, 342, 353: text-red-500 (#EF4444) on bg-gray-50 (#F9FAFB) has 3.60:1 contrast (< 4.5:1) on line 286; text-gray-400 (#9CA3AF) on bg-gray-50/bg-white has 2.43-2.54:1 contrast (< 4.5:1) and dark:text-gray-500 (#6B7280) on dark:bg-gray-900 (#111827) has 3.68:1 contrast (< 4.5:1) on lines 31, 49, 96, 97, 146, 147, 159, 274, 293, 342, and 353, ACT afw4f7. Line 344 relabelled by two independent labellers (#38): text-gray-500 (#6B7280) has no dark: variant and sits on dark:bg-gray-900 (#111827) from line 266, 3.67:1 (< 4.5:1) in the dark scheme.",
       "expect": [
         {
           "criterion": "1.4.3",
@@ -5555,6 +5555,10 @@
         {
           "criterion": "1.4.3",
           "line": 342
+        },
+        {
+          "criterion": "1.4.3",
+          "line": 344
         },
         {
           "criterion": "1.4.3",

@@ -10,6 +10,7 @@ import { withOwnRules } from '../own-rules';
 import { mappedElement, writtenNames, type ComponentMapping } from '../components';
 import { inlineDisplayNone, inlineVisibilityHidden } from '../inline-visibility';
 import { styleObjectCss } from '../jsx/jsx-ast';
+import type { ContrastTheme } from '../theme';
 
 // The Vue engine as one chunk, loaded on the first Vue document.
 
@@ -122,7 +123,7 @@ function componentRoleOffsets(template: VueNode | undefined): Set<number> {
     return offsets;
 }
 
-export function checkVue(text: string, components?: ComponentMapping): AnalysisResult {
+export function checkVue(text: string, components?: ComponentMapping, theme?: ContrastTheme): AnalysisResult {
     const toOffset = eslintOffsetAt(text);
     const findings: Finding[] = [];
     const messages = lintSkippingCrashedRules(linter, text, 'document.vue', skip => config(skip, components));
@@ -155,7 +156,7 @@ export function checkVue(text: string, components?: ComponentMapping): AnalysisR
     const ast = linter.getSourceCode().ast as { templateBody?: VueNode };
     const content = renderedContent(ast.templateBody, findings);
     content.stylesheetColors = styleBlocksSetColors(text);
-    return withOwnRules(findings, content, { inputPurpose: true });
+    return withOwnRules(findings, content, { inputPurpose: true, theme });
 }
 
 interface VueNode {
@@ -266,6 +267,8 @@ function attributesOf(element: VueNode): Map<string, string | true> {
             continue;
         }
         const argument = key.argument as VueNode | null;
+        // A nested <template> with a directive (v-if, v-for, a slot) renders its children; a plain one stays inert
+        if (element.rawName === 'template' && (key.name as VueNode).name !== 'bind') attributes.set(`v-${(key.name as VueNode).name as string}`, true);
         if ((key.name as VueNode).name === 'bind' && argument?.type === 'VIdentifier') {
             const name = (argument.name as string).toLowerCase();
             const expression = (attribute.value as VueNode | null)?.expression as VueNode | undefined;

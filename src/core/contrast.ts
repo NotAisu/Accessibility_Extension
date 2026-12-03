@@ -2,11 +2,14 @@ import { parse, rgb, wcagContrast, type Color } from 'culori';
 import tailwindColors from 'tailwindcss/colors';
 import type { Finding, NeedsReview } from './analysis';
 import type { RenderedContent, SourceElement } from './needs-review';
+import { DARK_SCHEME, themeValue, type Theme, type ThemeValue, type ThemeVariant } from './theme';
 import { criterionUrl } from './wcag';
 
 // Static contrast (#33): text and background colors resolved from literal values only, the element's own or a
 // static ancestor's inline style and Tailwind default palette and arbitrary-value classes. A Finding only when
 // both colors are certain and the WCAG 2.x ratio fails; otherwise Needs Review with the reason. No APCA.
+// With a Theme (#38), CSS variables and Tailwind theme colors resolve from the project's stylesheets, and every
+// theme variant is checked on its own: a Finding names the variant it fails in.
 
 const PREFIX = 'allyward/';
 const NORMAL_TEXT_RATIO = 4.5;
@@ -45,20 +48,25 @@ interface Declared {
     unknownClass?: string;
 }
 
-export function contrast(content: RenderedContent): ContrastResult {
-    const context = new Context(content);
+/**
+ * `theme`: the project's Theme; `projectTheme`: whether it holds the project's stylesheets, or only the file's own
+ * `<style>` blocks, so a variable it lacks may still be set elsewhere.
+ */
+export function contrast(content: RenderedContent, theme?: Theme, projectTheme = false): ContrastResult {
+    const contexts = variantsOf(content, theme).map(variant => new Context(content, theme, variant, projectTheme));
     const findings: Finding[] = [];
     const reasons = new Map<string, number>();
     let allTextDecided = true;
     let elementText = false;
     for (const element of content.elements) {
-        const control = nonTextContrast(element, context);
+        const control = merged(contexts.map(context => nonTextContrast(element, context)));
         if ('finding' in control) findings.push(control.finding);
         else if ('uncertain' in control) reasons.set(control.uncertain, (reasons.get(control.uncertain) ?? 0) + 1);
 
         if (element.text !== undefined || element.boundText) elementText = true;
-        if (!hasHumanText(element) || context.inapplicable(element)) continue;
-        const text = textContrast(element, context);
+        if (!hasHumanText(element)) continue;
+        const text = merged(contexts.map(context => context.inapplicable(element) ? { none: true as const } : textContrast(element, context)));
+        if ('none' in text) continue;
         if ('finding' in text) findings.push(text.finding);
         else if ('uncertain' in text) {
             allTextDecided = false;
@@ -77,6 +85,34 @@ const NON_TEXT = 'non-text:';
 
 type Outcome = { finding: Finding } | { pass: true } | { unknown: true } | { uncertain: string };
 
+/** The default theme, then each variant of the Theme, and the dark variant Tailwind's `dark:` classes need. */
+function variantsOf(content: RenderedContent, theme: Theme | undefined): (ThemeVariant | undefined)[] {
+    const variants: (ThemeVariant | undefined)[] = [undefined, ...theme?.variants ?? []];
+    const darkClasses = content.elements.some(element => /(^|\s)!?dark:/.test(classes(element)));
+    const tailwindDark = theme?.tailwindDark ?? DARK_SCHEME;
+    if (darkClasses && !variants.some(variant => variant?.name === tailwindDark)) variants.push({ name: tailwindDark, variables: {} });
+    return variants;
+}
+
+// One outcome from every variant's: the first Finding, else the first uncertainty, else unknown, else a pass
+function merged(outcomes: (Outcome | { none: true })[]): Outcome | { none: true } {
+    return outcomes.find(outcome => 'finding' in outcome)
+        ?? outcomes.find(outcome => 'uncertain' in outcome)
+        ?? outcomes.find(outcome => 'unknown' in outcome)
+        ?? outcomes.find(outcome => 'pass' in outcome)
+        ?? { none: true };
+}
+
+// A reason in a variant
+function uncertainIn(context: Context, what: string, reason: string): Outcome {
+    return { uncertain: `${what}${inVariant(context)}: ${reason}.` };
+}
+
+// Where a variant's Finding or reason applies
+function inVariant(context: Context): string {
+    return context.variant ? ` in the theme variant ${context.variant.name}` : '';
+}
+
 function textContrast(element: SourceElement, context: Context): Outcome {
     // Nothing in this file colors the text: stylesheets decide it, which the general entry already says
     if (!context.colorsDeclared(element)) return { unknown: true };
@@ -86,8 +122,8 @@ function textContrast(element: SourceElement, context: Context): Outcome {
     const background = context.background(element);
     if ('unknown' in color && 'unknown' in background) return { unknown: true };
     if (effect) return { uncertain: `text contrast is uncertain: ${effect} changes the rendered colors.` };
-    if ('uncertain' in color) return { uncertain: `text contrast is uncertain: ${color.uncertain}.` };
-    if ('uncertain' in background) return { uncertain: `text contrast is uncertain: ${background.uncertain}.` };
+    if ('uncertain' in color) return uncertainIn(context, 'text contrast is uncertain', color.uncertain);
+    if ('uncertain' in background) return uncertainIn(context, 'text contrast is uncertain', background.uncertain);
     if ('unknown' in color) return { uncertain: 'text contrast is uncertain: the text color is not set in this file.' };
     if ('unknown' in background) return { uncertain: 'text contrast is uncertain: the background color is not set in this file.' };
     const ratio = wcagContrast(color.value, background.value);
@@ -95,7 +131,7 @@ function textContrast(element: SourceElement, context: Context): Outcome {
     if (ratio === 1 || ratio >= NORMAL_TEXT_RATIO) return { pass: true };
     const large = context.isLargeText(element);
     if (ratio >= LARGE_TEXT_RATIO && large === undefined) {
-        return { uncertain: `text contrast of ${format(ratio)}:1 passes only as large text, and the font size is not known.` };
+        return { uncertain: `text contrast of ${format(ratio)}:1${inVariant(context)} passes only as large text, and the font size is not known.` };
     }
     const required = large ? LARGE_TEXT_RATIO : NORMAL_TEXT_RATIO;
     if (ratio >= required) return { pass: true };
@@ -107,8 +143,8 @@ function textContrast(element: SourceElement, context: Context): Outcome {
             ruleId: `${PREFIX}text-contrast`,
             layer: 'check',
             severity: 'warning',
-            message: `Text contrast is ${format(ratio)}:1, below the required ${required}:1`,
-            explanation: `The ${size}text color ${hex(color.value)} on the background ${hex(background.value)} has a contrast ratio of `
+            message: `Text contrast is ${format(ratio)}:1${inVariant(context)}, below the required ${required}:1`,
+            explanation: `The ${size}text color ${hex(color.value)} on the background ${hex(background.value)}${inVariant(context)} has a contrast ratio of `
                 + `${format(ratio)}:1; WCAG 1.4.3 requires ${required}:1 (${NORMAL_TEXT_RATIO}:1 for normal text, ${LARGE_TEXT_RATIO}:1 for `
                 + 'text of at least 24 px, or 18.66 px bold). Darken the text or lighten the background, or the other way round.',
             helpUrl: criterionUrl('1.4.3')
@@ -131,7 +167,7 @@ function nonTextContrast(element: SourceElement, context: Context): Outcome | { 
     if (unknownClass) return { uncertain: `${NON_TEXT}the field's boundary contrast is uncertain: ${unknownClass}.` };
     if (effect) return { uncertain: `${NON_TEXT}the field's boundary contrast is uncertain: ${effect} changes the rendered colors.` };
     const uncertain = resolved.find((r): r is { uncertain: string } => 'uncertain' in r);
-    if (uncertain) return { uncertain: `${NON_TEXT}the field's boundary contrast is uncertain: ${uncertain.uncertain}.` };
+    if (uncertain) return uncertainIn(context, `${NON_TEXT}the field's boundary contrast is uncertain`, uncertain.uncertain);
     const [border, around, inside] = resolved as { value: Rgb }[];
     const borderRatio = wcagContrast(border.value, around.value);
     const fieldRatio = wcagContrast(inside.value, around.value);
@@ -143,7 +179,7 @@ function nonTextContrast(element: SourceElement, context: Context): Outcome | { 
             ruleId: `${PREFIX}non-text-contrast`,
             layer: 'check',
             severity: 'warning',
-            message: `Field boundary contrast is ${format(Math.max(borderRatio, fieldRatio))}:1, below the required ${NON_TEXT_RATIO}:1`,
+            message: `Field boundary contrast is ${format(Math.max(borderRatio, fieldRatio))}:1${inVariant(context)}, below the required ${NON_TEXT_RATIO}:1`,
             explanation: `The border ${hex(border.value)} has a contrast ratio of ${format(borderRatio)}:1 and the field's background `
                 + `${hex(inside.value)} ${format(fieldRatio)}:1 against the surrounding ${hex(around.value)}; WCAG 1.4.11 requires `
                 + `${NON_TEXT_RATIO}:1 for at least one of them, so the field can be found. Darken the border.`,
@@ -186,10 +222,16 @@ const OWN_UA_BACKGROUND = new Set(['button', 'input', 'select', 'textarea', 'mar
 
 class Context {
     private readonly cache = new Map<SourceElement, Declared>();
+    private readonly variableCache = new Map<SourceElement, Map<string, string>>();
     // Ids an element with a disabled state names as its label
     private readonly disabledLabels = new Set<string>();
 
-    constructor(readonly content: RenderedContent) {
+    constructor(
+        readonly content: RenderedContent,
+        private readonly theme: Theme | undefined,
+        readonly variant: ThemeVariant | undefined,
+        private readonly projectTheme: boolean
+    ) {
         for (const element of content.elements) {
             if (!isDisabled(element)) continue;
             const labelledBy = element.attributes.get('aria-labelledby');
@@ -202,16 +244,73 @@ class Context {
     declared(element: SourceElement): Declared {
         let declared = this.cache.get(element);
         if (!declared) {
-            declared = { ...tailwind(this.content.userAgentStylesOnly ? '' : classes(element)), ...inlineStyle(element) };
+            const resolver = this.resolver(element);
+            declared = { ...tailwind(this.content.userAgentStylesOnly ? '' : classes(element), resolver, this.dark()), ...inlineStyle(element, resolver) };
             this.cache.set(element, declared);
         }
         return declared;
     }
 
+    // Tailwind's dark: classes apply in its dark variant only
+    private dark(): boolean {
+        return this.variant !== undefined && this.variant.name === (this.theme?.tailwindDark ?? DARK_SCHEME);
+    }
+
+    // Custom properties resolve at the element: its own and its ancestors' inline ones first, then the Theme
+    private resolver(element: SourceElement): Resolver {
+        const variable = (name: string): ThemeValue | undefined => {
+            for (const e of chain(element)) {
+                const own = this.ownVariables(e).get(name);
+                if (own !== undefined) return { value: own };
+            }
+            return themeValue(this.theme, this.variant, name) ?? this.defaultColor(name);
+        };
+        const missing = (name: string, written: string): string => {
+            const setIn = this.variant ? [] : this.theme?.variants.filter(v => v.variables[name] !== undefined).map(v => v.name) ?? [];
+            if (setIn.length > 0) return `the CSS variable ${name} is set only in the theme variant ${setIn.join(', ')}`;
+            return this.projectTheme ? `the CSS variable ${name} is not set in the project's stylesheets` : `the color ${written} is a CSS variable`;
+        };
+        // Tailwind makes a color utility of a --color-* variable @theme declares, or of its default palette
+        const themeColor = (base: string): ThemeValue | undefined => {
+            const name = `--color-${base}`;
+            return this.theme?.colors.includes(name) || this.defaultColor(name) ? variable(name) : undefined;
+        };
+        return { variable, themeColor, substitute: value => substitute(value, variable, missing) };
+    }
+
+    // Tailwind's default colors are variables too, unless the Theme removes them
+    private defaultColor(name: string): ThemeValue | undefined {
+        if (this.theme?.noDefaultColors) return undefined;
+        const value = paletteColor(/^--color-(.+)$/.exec(name)?.[1] ?? '');
+        return value === undefined ? undefined : { value };
+    }
+
+    private ownVariables(element: SourceElement): Map<string, string> {
+        let variables = this.variableCache.get(element);
+        if (!variables) {
+            variables = new Map();
+            for (const raw of (this.content.userAgentStylesOnly ? '' : classes(element)).split(/\s+/)) {
+                const name = tailwindBase(raw, this.dark());
+                const arbitrary = name === undefined ? undefined : /^\[(--[\w-]+):(.+)\]$/.exec(name);
+                if (arbitrary) variables.set(arbitrary[1], arbitrary[2].replace(/_/g, ' '));
+            }
+            const style = element.attributes.get('style');
+            if (typeof style === 'string') {
+                for (const declaration of style.split(';')) {
+                    const index = declaration.indexOf(':');
+                    const property = declaration.slice(0, index).trim();
+                    if (index !== -1 && property.startsWith('--')) variables.set(property, declaration.slice(index + 1).trim().replace(/\s*!important$/i, ''));
+                }
+            }
+            this.variableCache.set(element, variables);
+        }
+        return variables;
+    }
+
     /** Not rendered, off screen, disabled or the label of a disabled control: contrast does not apply. */
     inapplicable(element: SourceElement): boolean {
         for (const e of chain(element)) {
-            if (NOT_RENDERED.has(e.tag) || this.declared(e).hidden || e.attributes.has('hidden') || literal(e, 'aria-hidden') === 'true' || isDisabled(e)) return true;
+            if (notRendered(e) || this.declared(e).hidden || e.attributes.has('hidden') || literal(e, 'aria-hidden') === 'true' || isDisabled(e)) return true;
             if (e.tag === 'label' && (this.disabledLabels.has(`for:${literal(e, 'for') ?? ''}`)
                 || this.content.elements.some(other => other.parent === e && isDisabled(other)))) return true;
             const id = literal(e, 'id');
@@ -348,6 +447,11 @@ function isComponent({ tag, component }: SourceElement): boolean {
 // Elements whose text is never rendered as page text
 const NOT_RENDERED = new Set(['head', 'title', 'script', 'style', 'template', 'noscript', 'svg']);
 
+function notRendered(element: SourceElement): boolean {
+    // A Vue <template> with a directive renders its children
+    return NOT_RENDERED.has(element.tag) && !(element.tag === 'template' && [...element.attributes.keys()].some(name => name.startsWith('v-')));
+}
+
 const DISABLEABLE = new Set(['button', 'input', 'select', 'textarea', 'fieldset', 'optgroup', 'option']);
 
 function isDisabled(element: SourceElement): boolean {
@@ -375,11 +479,55 @@ function clamp(channel: number): number {
     return Math.min(1, Math.max(0, channel || 0));
 }
 
+/** Resolves the CSS variables of a value at one element in one theme variant. */
+interface Resolver {
+    variable(name: string): ThemeValue | undefined;
+    themeColor(base: string): ThemeValue | undefined;
+    substitute(value: string): { value: string } | { uncertain: string };
+}
+
+const MAX_VARIABLE_DEPTH = 10;
+
+// Every var() of a value replaced by its value, or its fallback where it has none; a variable without either,
+// or with an ambiguous value, makes the whole value uncertain
+function substitute(
+    value: string,
+    variable: (name: string) => ThemeValue | undefined,
+    missing: (name: string, written: string) => string,
+    depth = 0
+): { value: string } | { uncertain: string } {
+    const start = value.indexOf('var(');
+    if (start === -1) return { value };
+    if (depth > MAX_VARIABLE_DEPTH) return { uncertain: `the variables of ${value.trim()} refer to each other` };
+    let end = start + 4;
+    for (let open = 1; end < value.length && open > 0; end++) {
+        if (value[end] === '(') open++;
+        else if (value[end] === ')') open--;
+    }
+    const inner = value.slice(start + 4, end - 1);
+    const comma = inner.indexOf(',');
+    const name = (comma === -1 ? inner : inner.slice(0, comma)).trim();
+    const fallback = comma === -1 ? undefined : inner.slice(comma + 1).trim();
+    const found = variable(name);
+    let replacement: { value: string } | { uncertain: string };
+    if (found && 'ambiguous' in found) replacement = { uncertain: found.ambiguous };
+    else if (found) replacement = substitute(found.value, variable, missing, depth + 1);
+    else if (fallback !== undefined) replacement = substitute(fallback, variable, missing, depth + 1);
+    else replacement = { uncertain: missing(name, value.trim()) };
+    if ('uncertain' in replacement) return replacement;
+    return substitute(value.slice(0, start) + replacement.value + value.slice(end), variable, missing, depth + 1);
+}
+
 // A literal CSS color; variables, keywords that depend on other styles and semi-transparent colors are uncertain
-function color(value: string): Resolved<Rgb> | 'transparent' {
-    const v = value.trim().toLowerCase().replace(/\s*!important$/, '');
+function color(value: string, resolver?: Resolver): Resolved<Rgb> | 'transparent' {
+    let v = value.trim().toLowerCase().replace(/\s*!important$/, '');
+    if (v.includes('var(')) {
+        if (!resolver) return { uncertain: `the color ${value.trim()} is a CSS variable` };
+        const substituted = resolver.substitute(value.trim().replace(/\s*!important$/i, ''));
+        if ('uncertain' in substituted) return substituted;
+        v = substituted.value.trim().toLowerCase();
+    }
     if (v === 'transparent') return 'transparent';
-    if (v.includes('var(')) return { uncertain: `the color ${value.trim()} is a CSS variable` };
     if (['currentcolor', 'inherit', 'initial', 'unset', 'revert', 'revert-layer'].includes(v)) return { uncertain: `the color is ${v}` };
     const parsed = parse(v);
     if (!parsed) return { uncertain: `the color ${value.trim()} is not a literal color` };
@@ -393,7 +541,7 @@ function px(value: string): number | 'relative' | undefined {
     return Number(match[1]) * (match[2] === 'pt' ? 4 / 3 : match[2] === 'rem' ? REM_PX : 1);
 }
 
-function inlineStyle(element: SourceElement): Declared {
+function inlineStyle(element: SourceElement, resolver: Resolver): Declared {
     const style = element.attributes.get('style');
     const declared: Declared = {};
     if (typeof style !== 'string') return declared;
@@ -405,13 +553,13 @@ function inlineStyle(element: SourceElement): Declared {
         const lower = value.toLowerCase();
         switch (property) {
             case 'color':
-                declared.color = color(value);
+                declared.color = color(value, resolver);
                 break;
             case 'background-color':
-                declared.background = color(value);
+                declared.background = color(value, resolver);
                 break;
             case 'background':
-                declared.background = /url\(|gradient\(/.test(lower) ? { uncertain: 'the background is an image or gradient' } : color(value);
+                declared.background = /url\(|gradient\(/.test(lower) ? { uncertain: 'the background is an image or gradient' } : color(value, resolver);
                 break;
             case 'background-image':
                 if (lower !== 'none') declared.background = { uncertain: 'the background is an image or gradient' };
@@ -443,7 +591,7 @@ function inlineStyle(element: SourceElement): Declared {
                 if (property !== 'border-color') declared.border = !parts.some(part => ['none', 'hidden', '0', '0px'].includes(part));
                 const colorPart = property === 'border-color' ? lower : parts.find(part => !/^(\d|solid|dashed|dotted|double|groove|ridge|inset|outset|none|hidden|thin|medium|thick)/.test(part));
                 if (colorPart) {
-                    const resolved = color(colorPart);
+                    const resolved = color(colorPart, resolver);
                     declared.borderColor = resolved === 'transparent' ? { uncertain: 'the border is transparent' } : resolved;
                 }
                 break;
@@ -501,35 +649,63 @@ function isUtility(name: string): boolean {
     return false;
 }
 
-// A Tailwind color name: `white`, `red-500`, or an arbitrary value `[#aaa]`; with an opacity modifier it is semi-transparent
-function tailwindColor(name: string): Resolved<Rgb> | 'transparent' | undefined {
-    if (name === 'transparent') return 'transparent';
-    if (name === 'inherit' || name === 'current') return { uncertain: `the color is ${name}` };
-    const [base, opacity] = name.split('/');
-    let value: string | undefined;
-    const arbitrary = /^\[(.+)\]$/.exec(base)?.[1];
-    if (arbitrary) {
-        if (arbitrary.startsWith('var(') || arbitrary.startsWith('--')) return { uncertain: `the color ${base} is a CSS variable` };
-        value = arbitrary.replace(/^color:/, '').replace(/_/g, ' ');
-        // An arbitrary value that is not a color is another utility, such as a font size
-        if (!parse(value)) return undefined;
-    } else {
-        const dash = base.lastIndexOf('-');
-        const family = dash === -1 ? palette[base] : palette[base.slice(0, dash)];
-        value = typeof family === 'string' ? family : dash === -1 ? undefined : family?.[base.slice(dash + 1)];
-        if (value === undefined || ['inherit', 'currentcolor', 'transparent'].includes(value.toLowerCase())) return undefined;
-    }
-    if (opacity !== undefined && opacity !== '100') return { uncertain: `the color ${name} is semi-transparent` };
-    return color(value);
+// A color of Tailwind's default palette: `white`, `red-500`
+function paletteColor(name: string): string | undefined {
+    const dash = name.lastIndexOf('-');
+    const family = dash === -1 ? palette[name] : palette[name.slice(0, dash)];
+    const value = typeof family === 'string' ? family : dash === -1 ? undefined : family?.[name.slice(dash + 1)];
+    return value === undefined || ['inherit', 'currentcolor', 'transparent'].includes(value.toLowerCase()) ? undefined : value;
 }
 
-// Only classes without a variant: hover:, md: or dark: apply in some states only, and the base state is what is judged
-function tailwind(classList: string): Declared {
+// A Tailwind color: a theme color `primary` or `red-500` (the variable --color-<name>, which Tailwind's default
+// palette sets unless the Theme changes it), an arbitrary value `[#aaa]` or `[var(--x)]`, or a variable `(--x)`.
+// With an opacity modifier it is semi-transparent
+function tailwindColor(name: string, resolver: Resolver): Resolved<Rgb> | 'transparent' | undefined {
+    if (name === 'transparent') return 'transparent';
+    if (name === 'inherit' || name === 'current') return { uncertain: `the color is ${name}` };
+    const slash = name.search(/\/(?![^[(]*[\])])/);
+    const [base, opacity] = slash === -1 ? [name, undefined] : [name.slice(0, slash), name.slice(slash + 1)];
+    let value: string | undefined;
+    const arbitrary = /^\[(.+)\]$/.exec(base)?.[1];
+    const variable = /^\((?:color:)?(--[\w-]+)\)$/.exec(base)?.[1];
+    if (variable) {
+        value = `var(${variable})`;
+    } else if (arbitrary) {
+        value = arbitrary.replace(/^color:/, '').replace(/_/g, ' ');
+        if (value.startsWith('--')) value = `var(${value})`;
+        // An arbitrary value that is not a color is another utility, such as a font size
+        if (!value.includes('var(') && !parse(value)) return undefined;
+    } else {
+        const themed = resolver.themeColor(base);
+        if (themed === undefined) return undefined;
+        if ('ambiguous' in themed) return { uncertain: themed.ambiguous };
+        value = themed.value;
+    }
+    if (opacity !== undefined && opacity !== '100') return { uncertain: `the color ${name} is semi-transparent` };
+    const resolved = color(value, resolver);
+    // A variable that holds something other than a color, such as a length, is not a color utility
+    if (variable && typeof resolved === 'object' && 'uncertain' in resolved && /is not a literal color/.test(resolved.uncertain)) return undefined;
+    return resolved;
+}
+
+// A class as it applies in the base state, without `!`; a `dark:` class only in the dark variant; undefined for
+// any other variant, which applies in some states only
+function tailwindBase(raw: string, dark: boolean): string | undefined {
+    let name = raw.replace(/^!|!$/g, '');
+    if (dark && name.startsWith('dark:')) name = name.slice('dark:'.length).replace(/^!/, '');
+    return !name || /^[^[(]*:/.test(name) ? undefined : name;
+}
+
+// Only classes without a variant: hover: or md: apply in some states only, and the base state is what is judged;
+// dark: classes apply in the dark variant, after the base classes
+function tailwind(classList: string, resolver: Resolver, dark: boolean): Declared {
     const declared: Declared = {};
     const unknown = (name: string) => { declared.unknownClass ??= name; };
-    for (const raw of classList.split(/\s+/)) {
-        const name = raw.replace(/^!|!$/g, '');
-        if (!name || /^[^[]*:/.test(name)) continue;
+    const all = classList.split(/\s+/);
+    const ordered = dark ? [...all.filter(raw => !/^!?dark:/.test(raw)), ...all.filter(raw => /^!?dark:/.test(raw))] : all;
+    for (const raw of ordered) {
+        const name = tailwindBase(raw, dark);
+        if (name === undefined) continue;
         if (name === 'hidden' || name === 'invisible' || name === 'sr-only') declared.hidden = true;
         else if (/^opacity-(\d+)$/.test(name) && name !== 'opacity-100') declared.effect = name;
         else if (/^(text-shadow|drop-shadow|mix-blend|blur|brightness|contrast|grayscale|invert|sepia|saturate|hue-rotate|filter|backdrop)(-|$)/.test(name)) declared.effect = name;
@@ -540,15 +716,16 @@ function tailwind(classList: string): Declared {
             const value = name.slice('text-'.length);
             const arbitrarySize = /^\[(.+)\]$/.exec(value)?.[1];
             if (TAILWIND_TEXT_PX[value.split('/')[0]] !== undefined) declared.fontSizePx = TAILWIND_TEXT_PX[value.split('/')[0]];
-            else if (arbitrarySize && !parse(arbitrarySize.replace(/_/g, ' '))) declared.fontSizePx = px(arbitrarySize);
+            else if (arbitrarySize && !arbitrarySize.includes('var(') && !arbitrarySize.startsWith('--') && !parse(arbitrarySize.replace(/_/g, ' '))) declared.fontSizePx = px(arbitrarySize);
+            else if (/^\(length:/.test(value)) declared.fontSizePx = 'relative';
             else {
-                const resolved = tailwindColor(value);
+                const resolved = tailwindColor(value, resolver);
                 if (resolved) declared.color = resolved;
                 else if (!TEXT_VALUES.has(value)) unknown(name);
             }
         } else if (name.startsWith('bg-')) {
             const value = name.slice('bg-'.length);
-            const resolved = tailwindColor(value);
+            const resolved = tailwindColor(value, resolver);
             if (resolved) declared.background = resolved;
             else if (value === 'clip-text') declared.effect = name;
             else if (!BG_VALUES.test(value)) unknown(name);
@@ -557,7 +734,7 @@ function tailwind(classList: string): Declared {
         } else if (/^border(-[0-9]+)?$/.test(name)) {
             declared.border = name !== 'border-0';
         } else if (name.startsWith('border-')) {
-            const resolved = tailwindColor(name.slice('border-'.length));
+            const resolved = tailwindColor(name.slice('border-'.length), resolver);
             if (resolved) declared.borderColor = resolved === 'transparent' ? { uncertain: 'the border is transparent' } : resolved;
         } else if (!isUtility(name)) {
             unknown(name);
