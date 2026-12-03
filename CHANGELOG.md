@@ -9,6 +9,12 @@ Pre-releases use odd minor versions, stable releases even ones.
 - New rule `allyward/label-in-name` (2.5.3) in every language: a link, button or other widget whose `aria-label` or `aria-labelledby` name leaves out its visible text, as in ACT rule 2ee8b8, such as `<button aria-label="Submit form">Send</button>`. Only text that is literal in the source counts; text from expressions, slots, child components or blocks is never guessed.
 - New rule `allyward/text-spacing` (1.4.12) in HTML, Vue, Svelte, Astro and Angular: text whose own `style` attribute holds `letter-spacing`, `word-spacing` or `line-height` below the minimum with `!important`, as in ACT rules 24afc2, 9e45ec and 78fd32. JSX and TSX are left out, because React drops `!important` from style objects.
 
+### Zoom, time limits and moving content in the Check
+
+- `meta-viewport` (1.4.4) and `meta-refresh` (2.2.1) are now Proven in HTML: a viewport `<meta>` that blocks zooming with `user-scalable=no` or a low `maximum-scale`, and a `<meta http-equiv="refresh">` that reloads or redirects the page after a delay. Both stay HTML only: the Astro and Angular engines do not check `<meta>`, so their cases are misses, and Vue and Svelte components almost never hold a `<meta>`.
+- `meta-refresh` judges only the first `<meta http-equiv="refresh">` with a valid `content`, the one a browser follows, as in ACT rule bc659a. A later refresh no longer gives a Finding.
+- The rules against moving `<marquee>` text (2.2.2) are now Proven in every language: `marquee` in HTML, `no-distracting-elements` in JSX, TSX, Astro, Vue and Angular, and `a11y_distracting_elements` in Svelte.
+
 ## 1.4.0
 
 ### Contrast from the project's theme

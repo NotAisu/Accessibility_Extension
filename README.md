@@ -295,6 +295,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | --- | --- | --- | --- | --- |
 | Angular | `@angular-eslint/template/alt-text` | 1.1.1 | 108 of 108 | 97.2 % |
 | Angular | `@angular-eslint/template/elements-content` | 2.4.4, 4.1.2, 2.4.6, 1.3.1 | 166 of 166 | 98.2 % |
+| Angular | `@angular-eslint/template/no-distracting-elements` | 2.2.2 | 80 of 80 | 96.3 % |
 | Angular | `@angular-eslint/template/role-has-required-aria` | 4.1.2 | 80 of 80 | 96.3 % |
 | Angular | `allyward/autocomplete-valid` | 1.3.5 | 78 of 78 | 96.2 % |
 | Angular | `allyward/label-in-name` | 2.5.3 | 80 of 80 | 96.3 % |
@@ -308,6 +309,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Astro | `astro/jsx-a11y/aria-proptypes` | 4.1.2 | 80 of 80 | 96.3 % |
 | Astro | `astro/jsx-a11y/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | Astro | `astro/jsx-a11y/heading-has-content` | 2.4.6, 1.3.1 | 78 of 78 | 96.2 % |
+| Astro | `astro/jsx-a11y/no-distracting-elements` | 2.2.2 | 80 of 80 | 96.3 % |
 | Astro | `astro/jsx-a11y/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | Astro | `astro/jsx-a11y/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | HTML | `allyward/label-in-name` | 2.5.3 | 92 of 92 | 96.7 % |
@@ -322,6 +324,9 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | HTML | `image-alt` | 1.1.1 | 205 of 205 | 98.5 % |
 | HTML | `label` | 4.1.2 | 85 of 85 | 96.5 % |
 | HTML | `link-name` | 2.4.4, 4.1.2 | 108 of 108 | 97.2 % |
+| HTML | `marquee` | 2.2.2 | 81 of 81 | 96.3 % |
+| HTML | `meta-refresh` | 2.2.1 | 84 of 84 | 96.4 % |
+| HTML | `meta-viewport` | 1.4.4 | 84 of 84 | 96.4 % |
 | HTML | `valid-lang` | 3.1.2 | 80 of 80 | 96.3 % |
 | JSX | `allyward/button-name` | 4.1.2 | 86 of 86 | 96.5 % |
 | JSX | `allyward/label-in-name` | 2.5.3 | 72 of 72 | 95.9 % |
@@ -333,11 +338,13 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | JSX | `jsx-a11y-x/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/autocomplete-valid` | 1.3.5 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 76 of 76 | 96.1 % |
+| JSX | `jsx-a11y-x/no-distracting-elements` | 2.2.2 | 80 of 80 | 96.3 % |
 | JSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | JSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `allyward/label-in-name` | 2.5.3 | 61 of 61 | 95.2 % |
 | Svelte | `allyward/text-spacing` | 1.4.12 | 151 of 151 | 98.0 % |
 | Svelte | `svelte/a11y_consider_explicit_label` | 4.1.2, 2.4.4 | 119 of 119 | 97.5 % |
+| Svelte | `svelte/a11y_distracting_elements` | 2.2.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_incorrect_aria_attribute_type_token` | 4.1.2 | 80 of 80 | 96.3 % |
 | Svelte | `svelte/a11y_missing_attribute` | 1.1.1, 2.1.1, 3.1.1, 4.1.2 | 81 of 81 | 96.3 % |
 | Svelte | `svelte/a11y_missing_content` | 2.4.6, 1.3.1 | 80 of 80 | 96.3 % |
@@ -353,6 +360,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | TSX | `jsx-a11y-x/aria-role` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/autocomplete-valid` | 1.3.5 | 65 of 65 | 95.4 % |
 | TSX | `jsx-a11y-x/heading-has-content` | 2.4.6, 1.3.1 | 63 of 63 | 95.3 % |
+| TSX | `jsx-a11y-x/no-distracting-elements` | 2.2.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 | TSX | `jsx-a11y-x/role-supports-aria-props` | 4.1.2 | 81 of 81 | 96.3 % |
 | Vue | `allyward/label-in-name` | 2.5.3 | 78 of 78 | 96.2 % |
@@ -365,6 +373,7 @@ A rule reports Findings only once it has proven its precision on real code: on i
 | Vue | `vuejs-accessibility/heading-has-content` | 2.4.6, 1.3.1 | 79 of 79 | 96.2 % |
 | Vue | `vuejs-accessibility/iframe-has-title` | 4.1.2 | 69 of 69 | 95.7 % |
 | Vue | `vuejs-accessibility/no-aria-hidden-on-focusable` | 4.1.2 | 82 of 82 | 96.4 % |
+| Vue | `vuejs-accessibility/no-distracting-elements` | 2.2.2 | 80 of 80 | 96.3 % |
 | Vue | `vuejs-accessibility/role-has-required-aria-props` | 4.1.2 | 80 of 80 | 96.3 % |
 
 The evidence of every rule, proven or not, is in [`src/core/proof-status.json`](src/core/proof-status.json), and the labelled files are in [`test/ground-truth`](test/ground-truth).

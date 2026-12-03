@@ -10,9 +10,9 @@ import type { CheckOutput } from '../../src/cli/output';
 const CLI = path.resolve(process.env.ALLYWARD_CLI ?? path.join(__dirname, '..', '..', 'dist', 'cli.mjs'));
 const SCHEMA = path.join(__dirname, '..', '..', 'schema', 'check-result.v1.json');
 
-// vuejs-accessibility/alt-text is a Proven rule in Vue, no-distracting-elements is Unproven.
+// vuejs-accessibility/alt-text is a Proven rule in Vue, media-has-caption is Unproven.
 const FAILING = '<template>\n  <img :src="chart">\n</template>\n';
-const UNPROVEN_ONLY = '<template>\n  <marquee>Text</marquee>\n</template>\n';
+const UNPROVEN_ONLY = '<template>\n  <video src="clip.mp4"></video>\n</template>\n';
 const CLEAN = '<template>\n  <img :src="chart" alt="Sales by month">\n</template>\n';
 
 function repository(files: Record<string, string>): string {
@@ -96,7 +96,7 @@ describe('allyward check', function () {
         assert.strictEqual(result.code, 0, result.stderr);
         const [file] = json(result.stdout).files;
         assert.deepStrictEqual(file.findings, []);
-        assert.ok(file.needsReview.some(e => e.ruleId === 'vuejs-accessibility/no-distracting-elements' && e.proof === 'unproven' && e.range?.start.line === 2));
+        assert.ok(file.needsReview.some(e => e.ruleId === 'vuejs-accessibility/media-has-caption' && e.proof === 'unproven' && e.range?.start.line === 2));
     });
 
     it('writes JSON that validates against the published schema, every Finding of a Proven rule', () => {
@@ -235,7 +235,7 @@ describe('allyward check', function () {
         assert.ok(result.stdout.includes('| Date | 2026-12-01 |'), result.stdout);
         assert.ok(result.stdout.includes('| Files checked | 3 |'), result.stdout);
         assert.ok(result.stdout.includes('| `src/Chart.vue:2` | warning | `vuejs-accessibility/alt-text` |'), result.stdout);
-        assert.ok(result.stdout.includes('| `src/Map.vue:2` | `vuejs-accessibility/no-distracting-elements` |'), result.stdout);
+        assert.ok(result.stdout.includes('| `src/Map.vue:2` | `vuejs-accessibility/media-has-caption` |'), result.stdout);
         assert.ok(result.stdout.includes('1 Finding is ignored by an `allyward-ignore` comment'), result.stdout);
     });
 
@@ -246,7 +246,7 @@ describe('allyward check', function () {
         assert.strictEqual(sarif.version, '2.1.0');
         const levels = sarif.runs[0].results.map(r => `${r.ruleId} ${r.level}`);
         assert.ok(levels.includes('vuejs-accessibility/alt-text warning'), levels.join('\n'));
-        assert.ok(levels.includes('vuejs-accessibility/no-distracting-elements note'), levels.join('\n'));
+        assert.ok(levels.includes('vuejs-accessibility/media-has-caption note'), levels.join('\n'));
     });
 });
 

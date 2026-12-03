@@ -2,7 +2,7 @@
 
 > Local, offline WCAG 2.2 A/AA static accessibility checker for HTML, React (JSX/TSX), Vue, Svelte, Angular, and Astro. Version 1.4.0, MIT-licensed, zero telemetry, zero accounts, and zero workspace code execution.
 
-Allyward checks source code statically while you write, in CI, or inside coding agents. Only Proven rules (73 Proven rules across 7 formats; 6,645 of 6,645 correct = 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence) report blocking Findings. Unproven rules and runtime-only criteria (contrast, target size) are listed under Needs Review instead of silent passes.
+Allyward checks source code statically while you write, in CI, or inside coding agents. Only Proven rules (82 Proven rules across 7 formats; 7,374 of 7,374 correct = 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence) report blocking Findings. Unproven rules and runtime-only criteria (contrast, target size) are listed under Needs Review instead of silent passes.
 
 ## Guarantees
 
@@ -58,7 +58,7 @@ Allyward checks source code statically while you write, in CI, or inside coding 
 
 ## Proof & Reproducible Agent Eval
 
-- Ground-truth evidence: `src/core/proof-status.json` and `test/ground-truth/` (73 Proven rules, 6,645/6,645 correct, 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence).
+- Ground-truth evidence: `src/core/proof-status.json` and `test/ground-truth/` (82 Proven rules, 7,374/7,374 correct, 100% measured precision, >= 95% Clopper-Pearson lower bound at 95% confidence).
 - Local agent evaluation harness (without vs. with Allyward MCP + Skill):
   - `npm run bundle`
   - `npm run eval:agent -- --dry-run --limit 1`
@@ -67,7 +67,7 @@ Allyward checks source code statically while you write, in CI, or inside coding 
 
 ## Coverage Map (WCAG 2.2 A & AA)
 
-All 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing), each assigned to one primary layer (13 Check, 9 AI Review, 14 Browser audit, 19 Person). Non-Check layers report `evidence pending`; Best-practice rules stay Needs Review and are never Proven.
+All 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing), each assigned to one primary layer (16 Check, 9 AI Review, 12 Browser audit, 18 Person). Non-Check layers report `evidence pending`; Best-practice rules stay Needs Review and are never Proven.
 
 - **1.1.1 Non-text Content** (Level A) — Primary layer: Check — Proven: Angular: `@angular-eslint/template/alt-text` (correct: 108, wrong: 0, lowerBound: 0.972); Astro: `astro/jsx-a11y/alt-text` (correct: 109, wrong: 0, lowerBound: 0.972); HTML: `image-alt` (correct: 205, wrong: 0, lowerBound: 0.985); JSX: `jsx-a11y-x/alt-text` (correct: 89, wrong: 0, lowerBound: 0.966); Svelte: `svelte/a11y_missing_attribute` (correct: 81, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/alt-text` (correct: 103, wrong: 0, lowerBound: 0.971); Vue: `vuejs-accessibility/alt-text` (correct: 134, wrong: 0, lowerBound: 0.977) | Best-practice (Needs Review): Astro: `astro/jsx-a11y/img-redundant-alt`; JSX: `jsx-a11y-x/img-redundant-alt`; Svelte: `svelte/a11y_img_redundant_alt`; TSX: `jsx-a11y-x/img-redundant-alt`
 - **1.2.1 Audio-only and Video-only (Prerecorded)** (Level A) — Primary layer: Person — evidence pending
@@ -83,7 +83,7 @@ All 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing), each
 - **1.4.1 Use of Color** (Level A) — Primary layer: AI Review — evidence pending
 - **1.4.2 Audio Control** (Level A) — Primary layer: Browser audit — evidence pending
 - **1.4.3 Contrast (Minimum)** (Level AA) — Primary layer: Browser audit — evidence pending
-- **1.4.4 Resize Text** (Level AA) — Primary layer: Browser audit — evidence pending
+- **1.4.4 Resize Text** (Level AA) — Primary layer: Check — Proven: HTML: `meta-viewport` (correct: 84, wrong: 0, lowerBound: 0.964)
 - **1.4.5 Images of Text** (Level AA) — Primary layer: Person — evidence pending
 - **1.4.10 Reflow** (Level AA) — Primary layer: Browser audit — evidence pending
 - **1.4.11 Non-text Contrast** (Level AA) — Primary layer: Browser audit — evidence pending
@@ -92,8 +92,8 @@ All 55 WCAG 2.2 Level A and AA criteria (excluding obsolete 4.1.1 Parsing), each
 - **2.1.1 Keyboard** (Level A) — Primary layer: Check — Proven: Svelte: `svelte/a11y_missing_attribute` (correct: 81, wrong: 0, lowerBound: 0.963)
 - **2.1.2 No Keyboard Trap** (Level A) — Primary layer: Browser audit — evidence pending
 - **2.1.4 Character Key Shortcuts** (Level A) — Primary layer: Person — evidence pending
-- **2.2.1 Timing Adjustable** (Level A) — Primary layer: Person — evidence pending
-- **2.2.2 Pause, Stop, Hide** (Level A) — Primary layer: Browser audit — evidence pending
+- **2.2.1 Timing Adjustable** (Level A) — Primary layer: Check — Proven: HTML: `meta-refresh` (correct: 84, wrong: 0, lowerBound: 0.964)
+- **2.2.2 Pause, Stop, Hide** (Level A) — Primary layer: Check — Proven: Angular: `@angular-eslint/template/no-distracting-elements` (correct: 80, wrong: 0, lowerBound: 0.963); Astro: `astro/jsx-a11y/no-distracting-elements` (correct: 80, wrong: 0, lowerBound: 0.963); HTML: `marquee` (correct: 81, wrong: 0, lowerBound: 0.963); JSX: `jsx-a11y-x/no-distracting-elements` (correct: 80, wrong: 0, lowerBound: 0.963); Svelte: `svelte/a11y_distracting_elements` (correct: 80, wrong: 0, lowerBound: 0.963); TSX: `jsx-a11y-x/no-distracting-elements` (correct: 80, wrong: 0, lowerBound: 0.963); Vue: `vuejs-accessibility/no-distracting-elements` (correct: 80, wrong: 0, lowerBound: 0.963)
 - **2.3.1 Three Flashes or Below Threshold** (Level A) — Primary layer: Person — evidence pending
 - **2.4.1 Bypass Blocks** (Level A) — Primary layer: Browser audit — evidence pending
 - **2.4.2 Page Titled** (Level A) — Primary layer: Check — Proven: none

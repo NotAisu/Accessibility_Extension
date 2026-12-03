@@ -103,6 +103,26 @@ describe('analyse (HTML)', () => {
         );
         assert.deepStrictEqual(needsReview.filter(entry => entry.ruleId), []);
     });
+
+    it('judges only the first valid meta refresh, the one a browser follows (ACT bc659a)', async () => {
+        const head = (...metas: string[]) => `<!DOCTYPE html>\n<html lang="en">\n<head>\n<title>Redirect</title>\n${metas.join('\n')}\n</head>\n<body><p>Moved</p></body>\n</html>\n`;
+        const refreshes = async (text: string) => (await analyse({ languageId: 'html', text })).findings
+            .filter(f => f.ruleId === 'meta-refresh').map(f => text.slice(f.range.start, f.range.end));
+
+        assert.deepStrictEqual(await refreshes(head(
+            '<meta http-equiv="refresh" content="0; https://w3.org" />',
+            '<meta http-equiv="refresh" content="5; https://w3.org" />'
+        )), []);
+        // An invalid content value is no refresh, so the next one is the first
+        assert.deepStrictEqual(await refreshes(head(
+            '<meta http-equiv="refresh" content="soon; https://w3.org" />',
+            '<meta http-equiv="refresh" content="5; https://w3.org" />'
+        )), ['<meta http-equiv="refresh" content="5; https://w3.org" />']);
+        assert.deepStrictEqual(await refreshes(head(
+            '<meta http-equiv="refresh" content="30" />',
+            '<meta http-equiv="refresh" content="0" />'
+        )), ['<meta http-equiv="refresh" content="30" />']);
+    });
 });
 
 describe('analyse (JSX/TSX)', () => {

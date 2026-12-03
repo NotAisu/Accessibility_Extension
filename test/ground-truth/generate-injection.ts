@@ -349,6 +349,53 @@ const MUTATIONS: Mutation[] = [
         criteria: ['1.4.12'],
         languages: ['html', 'vue', 'svelte', 'astro', 'angular'],
         apply: (lines, i, _markup, languageId) => tightSpacing(lines, i, languageId, 'word-spacing: 0.05em !important', 2)
+    },
+    {
+        // A viewport meta element that turns off zooming (ACT b4f0c3 failed example 1, 1.4.4)
+        kind: 'meta-viewport-no-zoom',
+        criteria: ['1.4.4'],
+        languages: ['html', 'vue', 'svelte', 'astro', 'angular'],
+        apply: (lines, i) => {
+            const meta = /<meta\b[^<>]*\sname=(["'])viewport\1[^<>]*>/i.exec(lines[i])?.[0];
+            if (!meta || inQuotes(lines[i].slice(0, lines[i].indexOf(meta))) || /[{}]|\s[:[(@]|v-bind/.test(meta)) return undefined;
+            if ((lines.join('\n').match(/\sname=(["'])viewport\1/gi) ?? []).length !== 1 || templated(lines)) return undefined;
+            if (insideInert(lines, i, lines[i].indexOf(meta), ['textarea', 'noscript', 'template'])) return undefined;
+            const content = /(\scontent=)(["'])([^"']*)\2/i.exec(meta);
+            if (!content || /user-scalable|maximum-scale/i.test(content[3])) return undefined;
+            const zoomless = `${content[1]}${content[2]}${[content[3].trim(), 'user-scalable=no'].filter(Boolean).join(', ')}${content[2]}`;
+            return { editLine: i, mutated: lines[i].replace(meta, meta.replace(content[0], zoomless)) };
+        }
+    },
+    {
+        // A page that refreshes itself after 30 seconds (ACT bc659a failed example 1, 2.2.1)
+        kind: 'meta-refresh-delay',
+        criteria: ['2.2.1'],
+        languages: ['html', 'vue', 'svelte', 'astro', 'angular'],
+        apply: (lines, i) => {
+            const charset = /<meta\b[^<>{}]*\scharset=[^<>{}]*>/i.exec(lines[i])?.[0];
+            if (!charset || inQuotes(lines[i].slice(0, lines[i].indexOf(charset))) || templated(lines)) return undefined;
+            if (lines.some(line => /http-equiv/i.test(line)) || (lines.join('\n').match(/<meta\b[^<>]*\scharset=/gi) ?? []).length !== 1) return undefined;
+            if (insideInert(lines, i, lines[i].indexOf(charset), ['textarea', 'noscript', 'template'])) return undefined;
+            return { editLine: i, mutated: lines[i].replace(charset, `${charset}<meta http-equiv="refresh" content="30">`) };
+        }
+    },
+    {
+        // Plain text that scrolls in a marquee element, with no way to pause it (2.2.2)
+        kind: 'marquee',
+        criteria: ['2.2.2'],
+        apply: (lines, i, _markup, languageId) => {
+            const line = lines[i];
+            if (languageId === 'html') {
+                if (templated(lines)) return undefined;
+                const bodyLine = lines.findIndex(l => /<body\b/i.test(l));
+                if (bodyLine === -1 || i <= bodyLine) return undefined;
+            }
+            const match = /(<(p|li|span|strong|em|small|td|dd|figcaption)\b(?:[^<>{}"']|"[^"{}]*"|'[^'{}]*')*>)([^<>{}&@]*[A-Za-z][^<>{}&@]*)(<\/\2>)/.exec(line);
+            if (!match || inQuotes(line.slice(0, match.index)) || /<marquee\b/i.test(lines.join('\n'))) return undefined;
+            if (insideInert(lines, i, match.index, languageId === 'html' ? ['textarea', 'noscript', 'template'] : ['textarea', 'noscript'])) return undefined;
+            if (insideHidden(lines, i, match.index + match[1].length, languageId)) return undefined;
+            return { editLine: i, mutated: line.replace(match[0], `${match[1]}<marquee>${match[3]}</marquee>${match[4]}`) };
+        }
     }
 ];
 
@@ -419,6 +466,42 @@ function tightSpacing(lines: string[], i: number, languageId: string, declaratio
     const text = match[4];
     if (!PLAIN_TEXT.test(text) || words(text).length < minimumWords) return undefined;
     return { editLine: i, mutated: line.replace(tag, `${match[1]} style="${declaration}"${match[3]}`) };
+}
+
+// Whether a position sits in an element whose content is text or not rendered: a textarea's, a noscript's when
+// scripts run, or an HTML template's
+function insideInert(lines: string[], i: number, column: number, tags: string[]): boolean {
+    const before = [...lines.slice(0, i), lines[i].slice(0, column)].join('\n');
+    return tags.some(tag => (before.match(new RegExp(`<${tag}\\b`, 'gi'))?.length ?? 0) > (before.match(new RegExp(`</${tag}\\s*>`, 'gi'))?.length ?? 0));
+}
+
+const VOID_ELEMENTS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+// Attributes and classes that hide an element or render it only on a condition
+const MAY_NOT_SHOW = /\s(?:hidden|popover|inert)(?=[\s=>/]|$)|display\s*:\s*none|visibility\s*:\s*hidden|\sv-(?:if|else-if|else|show)\b|\s\*ng(?:If|Switch\w*)\b|\b(?:sr-only|visually-hidden|visuallyhidden|screen-reader-text|screen-reader-only|d-none|hidden|invisible|is-hidden|collapse|offcanvas|modal|tab-pane|dropdown-menu)\b|[{}]/i;
+
+// Whether a position sits in content that may not show, so that a marquee there is a close call and left out: in a
+// closed details or dialog, under an element hidden by an attribute, class or inline style or rendered only on a
+// condition, or under a component or custom element, which decides whether and where its children show
+function insideHidden(lines: string[], i: number, column: number, languageId: string): boolean {
+    const before = [...lines.slice(0, i), lines[i].slice(0, column)].join('\n').replace(/<!--[\s\S]*?-->/g, '');
+    const open: { name: string; attributes: string }[] = [];
+    for (const [, closing, name, attributes] of before.matchAll(/<(\/?)([a-zA-Z][\w.:-]*)((?:[^<>"'{}]|"[^"]*"|'[^']*'|\{[^{}]*\})*)>/g)) {
+        if (closing) {
+            const index = open.map(element => element.name).lastIndexOf(name);
+            if (index !== -1) open.length = index;
+        } else if (!VOID_ELEMENTS.has(name.toLowerCase()) && !attributes.trimEnd().endsWith('/')) {
+            open.push({ name, attributes });
+        }
+    }
+    // HTML names are case-insensitive, so only a hyphen marks a custom element there
+    const component = languageId === 'html' ? /-/ : /^[A-Z]|[.:-]/;
+    return open.some(({ name, attributes }) => ['details', 'dialog'].includes(name.toLowerCase()) || component.test(name)
+        || MAY_NOT_SHOW.test(attributes));
+}
+
+// A page with template syntax that the HTML engine reads as text
+function templated(lines: string[]): boolean {
+    return lines.some(line => /%sveltekit\.|\{\{/.test(line));
 }
 
 function inQuotes(prefix: string): boolean {

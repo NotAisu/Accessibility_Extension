@@ -27,6 +27,13 @@
     "fp": 2,
     "fn": 0
   },
+  "1.4.4": {
+    "precision": null,
+    "recall": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 27
+  },
   "1.4.11": {
     "precision": 1,
     "recall": 1,
@@ -46,6 +53,20 @@
     "recall": 1,
     "tp": 2,
     "fp": 1,
+    "fn": 0
+  },
+  "2.2.1": {
+    "precision": null,
+    "recall": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 27
+  },
+  "2.2.2": {
+    "precision": 1,
+    "recall": 1,
+    "tp": 80,
+    "fp": 0,
     "fn": 0
   },
   "2.4.3": {

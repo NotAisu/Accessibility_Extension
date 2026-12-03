@@ -99,8 +99,8 @@
   },
   "1.4.4": {
     "precision": 1,
-    "recall": 0.625,
-    "tp": 5,
+    "recall": 0.966,
+    "tp": 85,
     "fp": 0,
     "fn": 3
   },
@@ -147,16 +147,16 @@
     "fn": 2
   },
   "2.2.1": {
-    "precision": 0.8,
+    "precision": 1,
     "recall": 1,
-    "tp": 4,
-    "fp": 1,
+    "tp": 84,
+    "fp": 0,
     "fn": 0
   },
   "2.2.2": {
     "precision": 1,
-    "recall": 0.5,
-    "tp": 1,
+    "recall": 0.988,
+    "tp": 81,
     "fp": 0,
     "fn": 1
   },
