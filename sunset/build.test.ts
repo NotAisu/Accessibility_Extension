@@ -56,16 +56,17 @@ describe('sunset stubs (#164)', function () {
     });
 
     describe('VSIX aisu.allyproof@1.0.0', () => {
-        it('is renamed and packs aisu.allyward, with no contributions', () => {
+        it('is renamed and brings nothing along: no extension pack, no dependencies, no contributions', () => {
             assert.strictEqual(path.basename(built.vsix), 'allyproof-1.0.0.vsix');
             const manifest = JSON.parse(fs.readFileSync(path.join(vsix, 'extension', 'package.json'), 'utf-8')) as Record<string, unknown>;
             assert.strictEqual(`${String(manifest.publisher)}.${String(manifest.name)}`, 'aisu.allyproof');
             assert.strictEqual(manifest.version, '1.0.0');
             assert.strictEqual(manifest.displayName, 'Allyproof (renamed to Allyward)');
-            assert.deepStrictEqual(manifest.extensionPack, ['aisu.allyward']);
-            for (const field of ['contributes', 'extensionDependencies', 'dependencies']) {
+            // A pack member is uninstalled with the pack: uninstalling Allyproof would remove Allyward too
+            for (const field of ['extensionPack', 'extensionDependencies', 'contributes', 'dependencies']) {
                 assert.ok(!(field in manifest), `${field} must not be set`);
             }
+            assert.ok(!(manifest.categories as string[]).includes('Extension Packs'));
         });
 
         it('has a README that only explains the move', () => {
@@ -73,22 +74,61 @@ describe('sunset stubs (#164)', function () {
             assert.ok(readme.includes(notice), readme);
         });
 
-        it('says once, on its first activation, that Allyproof is now Allyward and can be uninstalled', () => {
-            const extensionDir = path.join(vsix, 'extension');
-            const fakeVscode = path.join(extensionDir, 'node_modules', 'vscode');
-            fs.mkdirSync(fakeVscode, { recursive: true });
-            fs.writeFileSync(path.join(fakeVscode, 'index.js'),
-                'exports.shown = []; exports.window = { showInformationMessage: async (message) => { exports.shown.push(message); } };');
-            const load = createRequire(__filename);
-            const shown = (load(fakeVscode) as { shown: string[] }).shown;
-            const extension = load(path.join(extensionDir, 'extension.js')) as { activate(context: unknown): void };
-            const state = new Map<string, unknown>();
-            const context = { globalState: { get: (key: string) => state.get(key), update: (key: string, value: unknown) => { state.set(key, value); return Promise.resolve(); } } };
+        describe('on activation', () => {
+            interface FakeVscode {
+                allywardInstalled: boolean;
+                answers: (string | undefined)[];
+                shown: { message: string; buttons: string[] }[];
+                executed: unknown[][];
+            }
+            let fake: FakeVscode;
+            let activate: (context: unknown) => Promise<void>;
+            let context: unknown;
 
-            extension.activate(context);
-            extension.activate(context);
+            before(() => {
+                const extensionDir = path.join(vsix, 'extension');
+                const fakeVscode = path.join(extensionDir, 'node_modules', 'vscode');
+                fs.mkdirSync(fakeVscode, { recursive: true });
+                fs.writeFileSync(path.join(fakeVscode, 'index.js'), `
+                    exports.extensions = { getExtension: (id) => id === 'aisu.allyward' && exports.allywardInstalled ? { id } : undefined };
+                    exports.window = { showInformationMessage: async (message, ...buttons) => { exports.shown.push({ message, buttons }); return exports.answers.shift(); } };
+                    exports.commands = { executeCommand: async (...args) => { exports.executed.push(args); if (args[0] === 'workbench.extensions.installExtension') exports.allywardInstalled = true; } };`);
+                const load = createRequire(__filename);
+                fake = load(fakeVscode) as FakeVscode;
+                activate = (load(path.join(extensionDir, 'extension.js')) as { activate: typeof activate }).activate;
+            });
 
-            assert.deepStrictEqual(shown, ['Allyproof is now Allyward; you can uninstall Allyproof.']);
+            beforeEach(() => {
+                Object.assign(fake, { allywardInstalled: false, answers: [], shown: [], executed: [] });
+                const state = new Map<string, unknown>();
+                context = { globalState: { get: (key: string) => state.get(key), update: (key: string, value: unknown) => { state.set(key, value); return Promise.resolve(); } } };
+            });
+
+            it('offers to install Allyward when it is missing, then to uninstall Allyproof', async () => {
+                fake.answers = ['Install Allyward', 'Uninstall Allyproof'];
+                await activate(context);
+                assert.deepStrictEqual(fake.shown.map((shown) => shown.buttons), [['Install Allyward', 'Not now'], ['Uninstall Allyproof', 'Not now']]);
+                assert.deepStrictEqual(fake.executed, [
+                    ['workbench.extensions.installExtension', 'aisu.allyward'],
+                    ['workbench.extensions.uninstallExtension', 'aisu.allyproof']
+                ]);
+            });
+
+            it('only offers to uninstall Allyproof when Allyward is already installed', async () => {
+                fake.allywardInstalled = true;
+                fake.answers = ['Uninstall Allyproof'];
+                await activate(context);
+                assert.deepStrictEqual(fake.shown, [{ message: 'Allyproof is now Allyward; you can uninstall Allyproof.', buttons: ['Uninstall Allyproof', 'Not now'] }]);
+                assert.deepStrictEqual(fake.executed, [['workbench.extensions.uninstallExtension', 'aisu.allyproof']]);
+            });
+
+            it('runs nothing when dismissed, and never asks again', async () => {
+                fake.answers = ['Not now'];
+                await activate(context);
+                await activate(context);
+                assert.strictEqual(fake.shown.length, 1);
+                assert.deepStrictEqual(fake.executed, []);
+            });
         });
     });
 });

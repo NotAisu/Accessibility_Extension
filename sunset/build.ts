@@ -1,4 +1,4 @@
-// Builds the final versions of the old Allyproof listings (#164) into out/sunset: the npm stub allyproof@1.0.0 as a
+// Builds the final versions of the old Allyproof listings (#164) into out/sunset-dist: the npm stub allyproof@1.0.0 as a
 // tarball and the VS Code stub aisu.allyproof@1.0.0 as a VSIX. Publishing them is a manual step (runbook on #164).
 //   npx ts-node sunset/build.ts
 import { execFileSync } from 'child_process';
@@ -33,6 +33,6 @@ export function buildSunset(outDir: string): SunsetBuild {
 }
 
 if (require.main === module) {
-    const built = buildSunset(path.join(root, 'out', 'sunset'));
+    const built = buildSunset(path.join(root, 'out', 'sunset-dist'));
     console.log(`Wrote ${path.relative(root, built.npmTarball)} and ${path.relative(root, built.vsix)}`);
 }

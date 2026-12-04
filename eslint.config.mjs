@@ -1,4 +1,5 @@
 import tseslint from 'typescript-eslint';
+import globals from 'globals';
 
 export default tseslint.config(
     // Ground-truth cases and typical files are checked code, not project code
@@ -27,5 +28,12 @@ export default tseslint.config(
                 paths: [{ name: 'vscode', message: 'The analysis core has no VS Code dependency; adapt in the extension layer.' }]
             }]
         }
-    }
+    },
+    {
+        // The shipped JavaScript of the Allyproof stubs (#164), removed with sunset/ (#165)
+        files: ['sunset/**/*.js', 'sunset/**/*.mjs'],
+        languageOptions: { globals: globals.node },
+        rules: { 'no-undef': 'error', 'no-unused-vars': 'error', eqeqeq: 'error', 'no-unreachable': 'error' }
+    },
+    { files: ['sunset/**/*.js'], languageOptions: { sourceType: 'commonjs' } }
 );
