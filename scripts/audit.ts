@@ -8,11 +8,8 @@ interface Allowed {
     why: string;
 }
 
-export const ALLOWED: Record<string, Allowed> = {
-    // No patched picomatch exists yet. It ships only through astro-eslint-parser, which globs the bundled parser
-    // options' `project` patterns, never a pattern from the checked file or the workspace
-    'GHSA-fc5q-39xc-vjpf': { until: '2026-12-31', why: 'picomatch ReDoS, unreachable from the checked file' }
-};
+// Each entry: an advisory id, the date it is allowed until, and why it cannot reach the checked file
+export const ALLOWED: Record<string, Allowed> = {};
 
 interface Advisory {
     url: string;

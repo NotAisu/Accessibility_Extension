@@ -2,7 +2,15 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
-## Unreleased
+## 1.4.0
+
+### Contrast from the project's theme
+
+- Static contrast resolves `var(--x)`, Tailwind v4 theme colors (`text-muted`, `bg-primary`), `text-(--x)` and `bg-[var(--x)]` from the CSS custom properties and `@theme` tokens of the project's stylesheets and the file's own `<style>` blocks. The stylesheets are read as data, in the editor, `allyward check` and `allyward mcp` alike, and the editor checks open files again when a stylesheet changes.
+- Every theme variant is checked on its own: a `.dark` or `[data-theme]` rule, `prefers-color-scheme: dark`, and Tailwind's `dark:` classes in the variant `@custom-variant dark` names. A Finding says which variant fails, such as "Text contrast is 2.33:1 in the theme variant .dark".
+- A variable with different values in two stylesheets, one a component rule overrides, or one only a theme variant sets, stays Needs Review with the reason. A Tailwind v3 JavaScript config is not read.
+- `allyward/text-contrast` is a Proven rule in HTML, JSX, TSX and Vue, so its Findings now show as warnings there.
+- In Vue, text inside a `<template>` with a directive (`#header`, `v-if`, `v-for`) is checked for contrast; it was skipped as unrendered.
 
 ### Label in Name and Text Spacing in the Check
 
@@ -14,16 +22,6 @@ Pre-releases use odd minor versions, stable releases even ones.
 - `meta-viewport` (1.4.4) and `meta-refresh` (2.2.1) are now Proven in HTML: a viewport `<meta>` that blocks zooming with `user-scalable=no` or a low `maximum-scale`, and a `<meta http-equiv="refresh">` that reloads or redirects the page after a delay. Both stay HTML only: the Astro and Angular engines do not check `<meta>`, so their cases are misses, and Vue and Svelte components almost never hold a `<meta>`.
 - `meta-refresh` judges only the first `<meta http-equiv="refresh">` with a valid `content`, the one a browser follows, as in ACT rule bc659a. A later refresh no longer gives a Finding.
 - The rules against moving `<marquee>` text (2.2.2) are now Proven in every language: `marquee` in HTML, `no-distracting-elements` in JSX, TSX, Astro, Vue and Angular, and `a11y_distracting_elements` in Svelte.
-
-## 1.4.0
-
-### Contrast from the project's theme
-
-- Static contrast resolves `var(--x)`, Tailwind v4 theme colors (`text-muted`, `bg-primary`), `text-(--x)` and `bg-[var(--x)]` from the CSS custom properties and `@theme` tokens of the project's stylesheets and the file's own `<style>` blocks. The stylesheets are read as data, in the editor, `allyward check` and `allyward mcp` alike, and the editor checks open files again when a stylesheet changes.
-- Every theme variant is checked on its own: a `.dark` or `[data-theme]` rule, `prefers-color-scheme: dark`, and Tailwind's `dark:` classes in the variant `@custom-variant dark` names. A Finding says which variant fails, such as "Text contrast is 2.33:1 in the theme variant .dark".
-- A variable with different values in two stylesheets, one a component rule overrides, or one only a theme variant sets, stays Needs Review with the reason. A Tailwind v3 JavaScript config is not read.
-- `allyward/text-contrast` is a Proven rule in HTML, JSX, TSX and Vue, so its Findings now show as warnings there.
-- In Vue, text inside a `<template>` with a directive (`#header`, `v-if`, `v-for`) is checked for contrast; it was skipped as unrendered.
 
 ## 1.2.0
 
