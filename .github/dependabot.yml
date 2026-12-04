@@ -35,3 +35,7 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # One PR for all action updates instead of one per action
+    groups:
+      actions:
+        patterns: ["*"]
