@@ -2,6 +2,10 @@
 
 Pre-releases use odd minor versions, stable releases even ones.
 
+## 1.4.1
+
+- `npx allyward` on Node older than 24.15 now says which Node it needs and exits 2. Before, npm fell back to the empty `0.0.0` placeholder and failed with "could not determine executable to run". The npm package no longer declares `engines`; its `cli.mjs` checks the Node version before the CLI loads (#192). Node 24.15 stays the lowest supported runtime.
+
 ## 1.4.0
 
 ### Contrast from the project's theme
