@@ -1,0 +1,47 @@
+import * as assert from 'assert';
+import { spawnSync } from 'child_process';
+import * as fs from 'fs';
+import * as os from 'os';
+import * as path from 'path';
+import { buildNpmManifest } from '../../scripts/npm-package';
+
+// The npm package declares no engines, so npx never falls back to the bin-less 0.0.0 placeholder; its launcher
+// keeps Node 24.15 as the floor instead (#192)
+const launcher = path.join(__dirname, '..', '..', 'scripts', 'npm-launcher.mjs');
+
+function runOn(nodeVersion: string | undefined) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-launcher-'));
+    try {
+        fs.copyFileSync(launcher, path.join(dir, 'cli.mjs'));
+        fs.writeFileSync(path.join(dir, 'main.mjs'), "process.stdout.write('main ran\\n');\n");
+        const fake = nodeVersion === undefined ? [] : ['--import', `data:text/javascript,Object.defineProperty(process.versions, 'node', { value: '${nodeVersion}' })`];
+        return spawnSync(process.execPath, [...fake, path.join(dir, 'cli.mjs')], { encoding: 'utf-8' });
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+}
+
+describe('npm launcher', () => {
+    it('declares no engines in the npm manifest', () => {
+        const manifest = buildNpmManifest({ name: 'allyward', version: '9.9.9', license: 'MIT' });
+        assert.ok(!('engines' in manifest));
+        assert.ok(manifest.files.includes('main.mjs'));
+    });
+
+    it('runs the CLI on Node 24.15 and newer', () => {
+        for (const version of [undefined, '24.15.0', '24.16.1', '26.0.0']) {
+            const run = runOn(version);
+            assert.strictEqual(run.status, 0, `${version}: ${run.stderr}`);
+            assert.strictEqual(run.stdout, 'main ran\n');
+        }
+    });
+
+    it('stops below Node 24.15 with the version it needs and exit code 2', () => {
+        for (const version of ['24.14.1', '22.23.2', '20.0.0']) {
+            const run = runOn(version);
+            assert.strictEqual(run.status, 2);
+            assert.strictEqual(run.stdout, '');
+            assert.strictEqual(run.stderr, `Allyward needs Node 24.15 or newer; this is Node ${version}. https://nodejs.org\n`);
+        }
+    });
+});

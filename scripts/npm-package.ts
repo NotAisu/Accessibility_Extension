@@ -1,5 +1,6 @@
-// Writes the npm package of the command line (#79) to out/npm from the bundle: the CLI, the worker and the engine
-// chunks it loads, the JSON Schema of its output and the notices. Every dependency is bundled, so it has none.
+// Writes the npm package of the command line (#79) to out/npm from the bundle: the launcher that checks the Node
+// version (#192), the CLI, the worker and the engine chunks it loads, the JSON Schema of its output and the notices.
+// Every dependency is bundled, so it has none.
 //   npm run bundle && npx ts-node scripts/npm-package.ts && npm publish out/npm --provenance
 import * as fs from 'fs';
 import * as path from 'path';
@@ -30,8 +31,8 @@ export function buildNpmManifest(manifest: RootManifest) {
         type: 'module',
         bin: { allyward: 'cli.mjs' },
         exports: { './schema/check-result.v1.json': './schema/check-result.v1.json' },
-        engines: { node: '>=24.15.0' },
-        files: ['cli.mjs', 'worker.mjs', 'chunks', 'schema', 'LICENSE', 'THIRD-PARTY-NOTICES.txt', 'README.md']
+        // No engines: cli.mjs checks the Node version itself (#192)
+        files: ['cli.mjs', 'main.mjs', 'worker.mjs', 'chunks', 'schema', 'LICENSE', 'THIRD-PARTY-NOTICES.txt', 'README.md']
     };
 }
 
@@ -44,7 +45,9 @@ function main(): void {
     fs.mkdirSync(path.join(out, 'schema'), { recursive: true });
     fs.cpSync(path.join(root, 'dist', 'chunks'), path.join(out, 'chunks'), { recursive: true });
     fs.copyFileSync(path.join(root, 'dist', 'worker.mjs'), path.join(out, 'worker.mjs'));
-    fs.writeFileSync(path.join(out, 'cli.mjs'), `#!/usr/bin/env node\n${fs.readFileSync(path.join(root, 'dist', 'cli.mjs'), 'utf-8')}`, { mode: 0o755 });
+    fs.copyFileSync(path.join(root, 'dist', 'cli.mjs'), path.join(out, 'main.mjs'));
+    fs.copyFileSync(path.join(root, 'scripts', 'npm-launcher.mjs'), path.join(out, 'cli.mjs'));
+    fs.chmodSync(path.join(out, 'cli.mjs'), 0o755);
     fs.copyFileSync(path.join(root, 'schema', 'check-result.v1.json'), path.join(out, 'schema', 'check-result.v1.json'));
     for (const file of ['LICENSE', 'dist/THIRD-PARTY-NOTICES.txt']) fs.copyFileSync(path.join(root, file), path.join(out, path.basename(file)));
     fs.writeFileSync(path.join(out, 'README.md'), [
