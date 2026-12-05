@@ -7,7 +7,8 @@ import { buildNpmManifest } from '../../scripts/npm-package';
 
 // The npm package declares no engines, so npx never falls back to the bin-less 0.0.0 placeholder; its launcher
 // keeps Node 24.15 as the floor instead (#192)
-const launcher = path.join(__dirname, '..', '..', 'scripts', 'npm-launcher.mjs');
+const root = path.join(__dirname, '..', '..');
+const launcher = path.join(root, 'scripts', 'npm-launcher.mjs');
 
 function runOn(nodeVersion: string | undefined) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'allyward-launcher-'));
@@ -26,6 +27,15 @@ describe('npm launcher', () => {
         const manifest = buildNpmManifest({ name: 'allyward', version: '9.9.9', license: 'MIT' });
         assert.ok(!('engines' in manifest));
         assert.ok(manifest.files.includes('main.mjs'));
+    });
+
+    it('stops below the runtime the bundle targets', () => {
+        const target = /const TARGET = 'node(\d+)\.(\d+)'/.exec(fs.readFileSync(path.join(root, 'esbuild.js'), 'utf-8'));
+        assert.ok(target, 'esbuild.js names its TARGET');
+        const [, major, minor] = target;
+        const source = fs.readFileSync(launcher, 'utf-8');
+        assert.ok(source.includes(`major < ${major} || (major === ${major} && minor < ${minor})`), 'the launcher checks the bundle target');
+        assert.ok(source.includes(`needs Node ${major}.${minor} or newer`), 'the message names the bundle target');
     });
 
     it('runs the CLI on Node 24.15 and newer', () => {
